@@ -1,0 +1,21 @@
+CXX = g++
+CFLAGS = -Wall -Wextra
+
+all: main.cpp tDocumento.o tParrafo.o tListaCaracteres.o 
+	$(CXX) $(CFLAGS) $^ -o tarea1
+
+tParrafo.o: tDocumento.cpp tDocumento.hpp
+	$(CXX) $(CFLAGS) -c $^
+
+tParrafo.o: tParrafo.cpp tParrafo.hpp
+	$(CXX) $(CFLAGS) -c $^
+
+tListaCaracteres.o: tListaCaracteres.cpp tListaCaracteres.hpp
+	$(CXX) $(CFLAGS) -c $^
+
+.PHONY: clean
+clean:
+	rm -f *.o
+
+run:
+	./tarea1
