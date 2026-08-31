@@ -5,13 +5,22 @@ class tListaCaracteres
 {
 	private:
 		char* listArray;
-		int listSize;
-		int maxSize;
-		int curr;
-		int resize();
+		size_t listSize;
+		size_t maxSize;
+		size_t curr;
+
+		bool resize();		// llamado interanmente, duplica tamaño
 
 	public:
+		tListaCaracteres(int);	// constructor con capacidad inicial dada
+		~tListaCaracteres();
+
+		bool insert(int, char);
+		char erase(int, char);
+
+		void concat(const char*, size_t);
 		
+		void clear();
 };
 
 struct tNodoLinea

@@ -11,6 +11,9 @@ class tDocumento
 		int totalParrafos;
 		
 	public:
-}
+		tDocumento();
+		tNodoParrafo* getOrCreatePar(int);
+		void clear();
+};
 
 #endif

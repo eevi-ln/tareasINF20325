@@ -11,6 +11,15 @@ class tParrafo
 		int cantLineas;
 
 	public:
+		tParrafo(int);
+
+		void append(const tListaCaracteres&);
+		void fuse(int, int);
+
+		void reflowInsert(tNodoLinea*);
+		void reflowErase(tNodoLinea*);
+
+		void clear();
 };
 
 struct tNodoParrafo
