@@ -1,6 +1,11 @@
 #ifndef T_LISTA_CARACTERES_HPP
 #define T_LISTA_CARACTERES_HPP
 
+#define DEFAULT_CAPACITY 1
+
+#include <string>
+
+//lista en base a arreglos
 class tListaCaracteres
 {
 	private:
@@ -9,18 +14,25 @@ class tListaCaracteres
 		size_t maxSize;
 		size_t curr;
 
-		bool resize();		// llamado interanmente, duplica tamaño
+		bool resize();				/*x*/
 
 	public:
-		tListaCaracteres(int);	// constructor con capacidad inicial dada
-		~tListaCaracteres();
+		tListaCaracteres();			/* */
+		tListaCaracteres(size_t);		/* */
+		~tListaCaracteres();			/* */
 
-		bool insert(int, char);
-		char erase(int, char);
+		bool moveToPos(size_t);			/* */
+		void moveToStart();			/* */
+		void moveToEnd();			/* */
+		char get() const;			/* */
 
-		void concat(const char*, size_t);
+		bool insert(const char);		/* */
+		bool erase();				/* */
+
+		void append(const char);		/* */
+		void concat(const std::string&);	/* */
 		
-		void clear();
+		void clear();				/* */
 };
 
 struct tNodoLinea

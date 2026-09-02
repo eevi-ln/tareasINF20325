@@ -8,8 +8,8 @@
 * Input:
 * 	None.  *
 * Output:
-*	true si logra alocar la memoria.
-*	false si falla al solicitar el bloque de memoria.
+*	true  : logra alocar la memoria.
+*	false : falla al solicitar el bloque de memoria.
 */
 bool tListaCaracteres::resize()
 {
@@ -30,6 +30,23 @@ bool tListaCaracteres::resize()
 //tListaCaracteres::tListaCaracteres()
 /* 
 * Resumen:
+*	Constructor por defecto, da capacidad máxima inicial 1.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+tListaCaracteres::tListaCaracteres()
+	: listSize(0), maxSize(DEFAULT_CAPACITY)
+{
+	listArray = new char[maxSize];
+}
+
+//tListaCaracteres::tListaCaracteres(size_t)
+/* 
+* Resumen:
 *	Constructor con capacidad máxima inicial.
 *
 * Input:
@@ -39,7 +56,123 @@ bool tListaCaracteres::resize()
 *	None.
 */
 tListaCaracteres::tListaCaracteres(size_t iMaxSize)
-	: listSize(iMaxSize), maxSize(iMaxSize)
+	: listSize(0), maxSize(iMaxSize)
 {
 	listArray = new char[maxSize];
 }
+
+//tListaCaracteres::~tListaCaracteres()
+/* 
+* Resumen:
+*	Constructor con capacidad máxima inicial.
+*
+* Input:
+*	size_t iMaxSize : capacidad máxima dada.
+*
+* Output:
+*	None.
+*/
+tListaCaracteres::~tListaCaracteres()
+{
+	delete[] listArray;
+}
+
+//tListaCaracteres::moveToPos()
+/* 
+* Resumen:
+*	Intenta mover el curr a la posición dada.
+*
+* Input:
+*	size_t nPos : nueva posición.
+*
+* Output:
+*	true  : logra actualizar curr
+*	false : nPos excede tamaño actual de la lista.
+*/
+bool tListaCaracteres::moveToPos(size_t nPos)
+{
+	if(nPos >= listSize) return false;
+	curr = nPos;
+
+	return true;
+}
+
+//tListaCaracteres::moveToStart()
+/* 
+* Resumen:
+*	Mueve curr a posición 0.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+bool tListaCaracteres::moveToStart(size_t nPos)
+
+//tListaCaracteres::moveToEnd()
+/* 
+* Resumen:
+*	Mueve curr a posición 0.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+bool tListaCaracteres::moveToEnd()
+{
+	this->moveToPos(listSize-1);
+}
+
+
+//tListaCaracteres::get()
+/* 
+* Resumen:
+*	Entrega el caracter en la posición del curr.
+*
+* Input:
+*	None.
+*
+* Output:
+*	char en la posición del curr.
+*/
+char tListaCaracteres::get() const
+{
+	return listArray[curr];
+}
+
+//tListaCaracteres::append()
+/* 
+* Resumen:
+*	Entrega el caracter en la posición del curr.
+*
+* Input:
+*	None.
+*
+* Output:
+*	char en la posición del curr.
+*/
+void append(const char nChar)
+{
+	this->moveToEnd();
+////	this->insert(nChar);
+}
+
+//tListaCaracteres::insert()
+/* 
+* Resumen:
+*	Entrega el caracter en la posición del curr.
+*
+* Input:
+*	None.
+*
+* Output:
+*	char en la posición del curr.
+*/
+//bool insert(const char nChar)
+//{
+
+}
+	

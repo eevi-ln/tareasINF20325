@@ -3,10 +3,11 @@
 
 #include "tListaCaracteres.hpp"
 
+//lista enlazada simple
 class tParrafo
 {
 	private:
-		tNodoLinea* headLinea;
+		tNodoLinea* headLinea;			
 		tNodoLinea* tailLinea;
 		int cantLineas;
 

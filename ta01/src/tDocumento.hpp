@@ -3,6 +3,7 @@
 
 #include "tParrafo.hpp"
 
+//lista doblemente enlazada
 class tDocumento
 {
 	private:
