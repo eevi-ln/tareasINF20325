@@ -25,8 +25,8 @@ class tListaCaracteres
 
 struct tNodoLinea
 {
-	struct tNodoLinea* sig;
-	int nro_linea_parrafo;
+	struct tNodoLinea* next;
+	int parNum;
 	tListaCaracteres info;
 };
 
