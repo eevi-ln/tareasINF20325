@@ -32,9 +32,24 @@ void tParrafo::append(const tListaCaracteres &linea){
 }
 
 
-void fuse(int, int);
+void fuse(int , int);
 
 void reflowInsert(tNodoLinea*);
 void reflowErase(tNodoLinea*);
 
 void clear();
+
+void inicializarParrafo(tParrafo &parrafo , int idParrafo){
+    tNodoParrafo nuevoParrafo = new tNodoParrafo;
+    nuevoParrafo->id_parrafo = idParrafo;
+    nuevoParrafo->info = parrafo;
+}
+
+
+
+
+void agregarLineaAlFinal(tParrafo &parrafo , const tListaCaracteres &linea);
+void fusionarLineas(tParrafo &parrafo, int nroL1, int nroL2);
+void reflowInsertar(tParrafo &parrafo , tNodoLinea* nodoActual);
+void reflowBorrar(tParrafo &parrafo , tNodoLinea* nodoActual);
+void liberarParrafo(tParrafo &parrafo);
