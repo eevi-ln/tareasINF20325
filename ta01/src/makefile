@@ -15,7 +15,7 @@ tListaCaracteres.o: tListaCaracteres.cpp tListaCaracteres.hpp
 
 .PHONY: clean
 clean:
-	rm -f *.o
+	rm -f *.o *.swp *pch main
 
 run:
 	./tarea1

@@ -10,22 +10,23 @@ class tListaCaracteres
 {
 	private:
 		char* listArray;
-		size_t listSize;
-		size_t maxSize;
-		size_t curr;
+		int listSize;
+		int  maxSize;
+		int  curr;
 
 		bool resize();				/*x*/
 
 	public:
 		tListaCaracteres();			/* */
-		tListaCaracteres(size_t);		/* */
+		tListaCaracteres(int);			/* */
+		tListaCaracteres(const char*, int);	/*x*/
 		~tListaCaracteres();			/* */
 
-		bool moveToPos(size_t);			/* */
+		bool moveToPos(int);			/* */
 		void moveToStart();			/* */
 		void moveToEnd();			/* */
 		char get() const;			/* */
-		size_t getsize();
+		int getsize();
 
 		bool insert(const char);		/* */
 		bool erase();				/* */

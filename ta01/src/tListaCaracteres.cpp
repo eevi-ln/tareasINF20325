@@ -39,35 +39,55 @@ bool tListaCaracteres::resize()
 *	None.
 */
 tListaCaracteres::tListaCaracteres()
-	: listSize(0), maxSize(DEFAULT_CAPACITY)
+	: listSize(0), maxSize(DEFAULT_CAPACITY), curr(0)
 {
 	listArray = new char[maxSize];
 }
 
-//tListaCaracteres::tListaCaracteres(size_t)
+//tListaCaracteres::tListaCaracteres(int)
 /* 
 * Resumen:
 *	Constructor con capacidad máxima inicial.
 *
 * Input:
-*	size_t iMaxSize : capacidad máxima dada.
+*	int iMaxSize : capacidad máxima dada.
 *
 * Output:
 *	None.
 */
-tListaCaracteres::tListaCaracteres(size_t iMaxSize)
-	: listSize(0), maxSize(iMaxSize)
+tListaCaracteres::tListaCaracteres(int iMaxSize)
+	: listSize(0), maxSize(iMaxSize), curr(0)
 {
 	listArray = new char[maxSize];
 }
 
+//tListaCaracteres::tListaCaracteres(const char*, int)
+/* 
+* Resumen:
+*	Constructor que inicializa el objeto con listArray
+*	como un arreglo de caracteres dado.
+*
+* Input:
+*	const char* cString : arreglo dinámico de caracteres.
+*	int nMaxSize : Capacidad máxima inicial, suficiente
+*		       para contener el cString dado.
+*
+* Output:
+*	None.
+*/
+tListaCaracteres::tListaCaracteres(const char* cString, int nMaxSize)
+	: listSize(nMaxSize), maxSize(nMaxSize), curr(0)
+{
+	listArray = new char[maxSize];
+	for(int i = 0; i < maxSize; i++) listArray[i] = cString[i];
+}
 //tListaCaracteres::~tListaCaracteres()
 /* 
 * Resumen:
 *	Constructor con capacidad máxima inicial.
 *
 * Input:
-*	size_t iMaxSize : capacidad máxima dada.
+*	int iMaxSize : capacidad máxima dada.
 *
 * Output:
 *	None.
@@ -83,13 +103,13 @@ tListaCaracteres::~tListaCaracteres()
 *	Intenta mover el curr a la posición dada.
 *
 * Input:
-*	size_t nPos : nueva posición.
+*	int nPos : nueva posición.
 *
 * Output:
 *	true  : logra actualizar curr
 *	false : nPos excede tamaño actual de la lista.
 */
-bool tListaCaracteres::moveToPos(size_t nPos)
+bool tListaCaracteres::moveToPos(int nPos)
 {
 	if(nPos >= listSize) return false;
 	curr = nPos;
@@ -108,7 +128,7 @@ bool tListaCaracteres::moveToPos(size_t nPos)
 * Output:
 *	None.
 */
-bool tListaCaracteres::moveToStart(size_t nPos)
+bool tListaCaracteres::moveToStart(int nPos)
 
 //tListaCaracteres::moveToEnd()
 /* 

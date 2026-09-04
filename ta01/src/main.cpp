@@ -53,16 +53,23 @@ bool loadBinaryChunks(/*tDocumento* doc, */const std::string& path)
 			char* contenido = new char[cantCaracteres];
 			for(int j = 0; j < cantCaracteres; j++, bytesUsed++)
 				binFile.read(&contenido[j], sizeof(char));
-
+			
+			tNodoLinea* temp = new tNodoLinea;
+			temp->info = tListaCaracteres(contenido, cantCaracteres);
 
 			std::cout << "idParrafo : " << idParrafo << "\n"
 				  << "cant      : " << cantCaracteres << "\n"
 				  << "contenido : ";
 			for(int j = 0; j < len; j++) std::cout << contenido[j];
 			std::cout << "\n";
-			for(int j = 0; j < 30; j++) std::cout << "*";
-			std::cout << "\n";
+			for(int j = 0; j < 15; j++) std::cout << "-";
+			std::cout << "\n\n";
+
+			delete[] contenido;
 		}
+		for(int j = 0; j < 30; j++) std::cout << "*";
+		std::cout << "\n";
+
 		binFile.ignore(chunkSize - bytesUsed);
 	}
 	return true;
