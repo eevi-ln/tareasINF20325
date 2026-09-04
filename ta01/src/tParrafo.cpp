@@ -110,20 +110,20 @@ void inicializarParrafo(tParrafo &parrafo , int idParrafo){
 * Output:
 *	None
 */
-void fusionarLineas(tParrafo &parrafo, int nroL1, int nroL2){ //numercion de lineas dentro de un parrafo?
+void fusionarLineas(int nroL1, int nroL2){
     tNodoLinea* L1 = parrafo->headLinea;
     tNodoLinea* L2 = parrafo->headLinea;
     tNodoLinea* aux;
-    for(int i = 0; i<nroL1; i++){
+    for(int i = 1; i<nroL1; i++){
         L1 = L1->next;
     }
-    for(int i = 0; i<nroL2; i++){
+    for(int i = 1; i<nroL2; i++){
         L2 = L2->next;
         if(i == nroL2-2){
             aux = L2;
         }
     }
-    for(int i = 0; i< L2->info->listSize; i++){
+    for(int i = 0; i< L2->info->listSize(); i++){
         if(L1->info->listSize == L1->info->maxSize){
             L1.resize();
         }

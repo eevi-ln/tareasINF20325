@@ -39,7 +39,7 @@ class tListaCaracteres
 struct tNodoLinea
 {
 	struct tNodoLinea* next;
-	int parNum;
+	int linNum;
 	tListaCaracteres info;
 };
 

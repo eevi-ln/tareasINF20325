@@ -18,6 +18,7 @@ class tParrafo
 
 		void reflowPush(tNodoLinea*);
 		void reflowPull(tNodoLinea*);
+		void fusionarLineas(int, int);
 
 		void clear();
 };
@@ -32,7 +33,7 @@ struct tNodoParrafo
 
 void inicializarParrafo(tParrafo &parrafo , int idParrafo);
 void agregarLineaAlFinal(tParrafo &parrafo , const tListaCaracteres &linea);
-void fusionarLineas(tParrafo &parrafo, int nroL1, int nroL2);
+
 void liberarParrafo(tParrafo &parrafo);
 
 #endif
