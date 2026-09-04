@@ -11,23 +11,25 @@ class tListaCaracteres
 	private:
 		char* listArray;
 		int listSize;
-		int  maxSize;
-		int  curr;
+		int maxSize;
+		int curr;
 
-		bool resize();				/*x*/
+		bool resize();				/*_*/
 
 	public:
-		tListaCaracteres();			/* */
-		tListaCaracteres(int);			/* */
-		tListaCaracteres(const char*, int);	/*x*/
-		~tListaCaracteres();			/* */
+		tListaCaracteres();			/*_*/
+		tListaCaracteres(int);			/*_*/
+		tListaCaracteres(const char*, int);	/*_*/
+		~tListaCaracteres();			/*_*/
 
-		bool moveToPos(int);			/* */
-		void moveToStart();			/* */
-		void moveToEnd();			/* */
+		bool moveToPos(int);			/*_*/
+		void moveToStart();			/*_*/
+		void moveToEnd();			/*_*/
+		void movePrev();			/* */
+		void moveNext();                        /* */
+
 		char get() const;			/* */
-		int getsize();
-
+		void set(const char);			/* */
 		bool insert(const char);		/* */
 		bool erase();				/* */
 
@@ -35,6 +37,9 @@ class tListaCaracteres
 		void concat(const std::string&);	/* */
 		
 		void clear();				/* */
+
+		int getSize();				/*_*/
+		int getCapacity();			/*_*/
 };
 
 struct tNodoLinea
