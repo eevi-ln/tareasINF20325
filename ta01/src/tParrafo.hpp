@@ -15,10 +15,9 @@ class tParrafo
 		tParrafo();
 
 		void append(const tListaCaracteres&);
-		void fuse(int, int);
 
-		void reflowInsert(tNodoLinea*);
-		void reflowErase(tNodoLinea*);
+		void reflowPush(tNodoLinea*);
+		void reflowPull(tNodoLinea*);
 
 		void clear();
 };
@@ -34,8 +33,6 @@ struct tNodoParrafo
 void inicializarParrafo(tParrafo &parrafo , int idParrafo);
 void agregarLineaAlFinal(tParrafo &parrafo , const tListaCaracteres &linea);
 void fusionarLineas(tParrafo &parrafo, int nroL1, int nroL2);
-void reflowInsertar(tParrafo &parrafo , tNodoLinea* nodoActual);
-void reflowBorrar(tParrafo &parrafo , tNodoLinea* nodoActual);
 void liberarParrafo(tParrafo &parrafo);
 
 #endif

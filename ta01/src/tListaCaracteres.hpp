@@ -25,6 +25,7 @@ class tListaCaracteres
 		void moveToStart();			/* */
 		void moveToEnd();			/* */
 		char get() const;			/* */
+		size_t getsize();
 
 		bool insert(const char);		/* */
 		bool erase();				/* */
