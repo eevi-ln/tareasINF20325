@@ -17,10 +17,10 @@
 *	true  		: logra abrir el archivo y lo lee correctamente.
 *	false 		: error al abrir el archivo.
 */
-bool loadBinaryChunks(tDocumento* doc, const std::string& path)
+bool loadBinaryChunks(/*tDocumento* doc, */const std::string& path)
 {
 	std::fstream binFile;
-	binFile.open(path, ios::binary | ios::in)
+	binFile.open(path, std::ios::binary | std::ios::in);
 
 	int totalChunks;
 	binFile.read((char*)&totalChunks, sizeof(int));
@@ -28,18 +28,44 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& path)
 	int chunkSize;
 	binFile.read((char*)&chunkSize, sizeof(int));
 
+	std::cout << totalChunks << " " << chunkSize << "\n";
 	while(totalChunks--)
 	{
+		std::cout << "chunks left: " << totalChunks << "\n";
+
 		int bytesUtiles;
 		binFile.read((char*)&bytesUtiles, sizeof(int));
-		
+
+		std::cout << "bytes used : " << bytesUtiles << "\n";
+
+		int bytesUsed = 0;
+		for(;bytesUsed < bytesUtiles;)
+		{
+			int idParrafo;
+			binFile.read((char*)&idParrafo, sizeof(int));
+			bytesUsed += sizeof(int);
+
+			int cantCaracteres;
+			binFile.read((char*)&cantCaracteres, sizeof(int));
+			bytesUsed += sizeof(int);
+
+			int len = cantCaracteres;
+			char* contenido = new char[cantCaracteres];
+			for(int j = 0; j < cantCaracteres; j++, bytesUsed++)
+				binFile.read(&contenido[j], sizeof(char));
 
 
-
-
-
-
-	return;
+			std::cout << "idParrafo : " << idParrafo << "\n"
+				  << "cant      : " << cantCaracteres << "\n"
+				  << "contenido : ";
+			for(int j = 0; j < len; j++) std::cout << contenido[j];
+			std::cout << "\n";
+			for(int j = 0; j < 30; j++) std::cout << "*";
+			std::cout << "\n";
+		}
+		binFile.ignore(chunkSize - bytesUsed);
+	}
+	return true;
 }
 
 //nombreFunc
@@ -50,10 +76,10 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& path)
 *
 * Output:
 */
-void processCommands(tDocumento* doc, const std::string& path, const std::string& defaultOutputPath)
-{
-	return;
-}
+//void processCommands(tDocumento* doc, const std::string& path, const std::string& defaultOutputPath)
+//{
+//	return;
+//}
 
 //nombreFunc
 /* 
@@ -63,12 +89,14 @@ void processCommands(tDocumento* doc, const std::string& path, const std::string
 *
 * Output:
 */
-void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
-{
-	return;
-}
+//void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
+//{
+//	return;
+//}
 
-int main(int argc, char** argv[])
+int main()
 {
+	loadBinaryChunks("../archivos/documento.bin");
+
 	return 0;
 }
