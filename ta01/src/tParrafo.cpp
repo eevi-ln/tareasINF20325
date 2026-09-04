@@ -26,7 +26,7 @@ void tParrafo::append(const tListaCaracteres &linea){
     tNodoLinea* nuevoNodo = new tNodoLinea;
     nuevoNodo->info = linea;
     nuevoNodo->next = tailLinea->next;
-    nuevoNodo->sig = NULL;
+    nuevoNodo->next = NULL;
     tailLinea = nuevoNodo;
     cantLineas++;
 }
@@ -42,14 +42,14 @@ void tParrafo::append(const tListaCaracteres &linea){
 void tParrafo::reflowPush(tNodoLinea* Plinea){
     tListaCaracteres linea = Plinea->info;
     
-    if(Plinea->info.getsize() > 30){
+    if(Plinea->info.getSize() > 30){
         if(Plinea->next == NULL){
             tListaCaracteres linea2;
             this->append(linea2);
         }
 
         tListaCaracteres sig = Plinea->next->info;
-        for(int i = Plinea->info.getsize()-1 ; i>=30; i--){
+        for(int i = Plinea->info.getSize()-1 ; i>=30; i--){
                 sig.moveToStart();
                 Plinea->info.moveToEnd();
                 sig.insert(Plinea->info.erase());
@@ -57,7 +57,7 @@ void tParrafo::reflowPush(tNodoLinea* Plinea){
                 Plinea->info.erase();
         }
 
-        if(sig.getsize() > 30){
+        if(sig.getSize() > 30){
             this->reflowPush(Plinea->next);
         }
     }
@@ -72,13 +72,13 @@ void tParrafo::reflowPush(tNodoLinea* Plinea){
 *	None
 */
 void tParrafo::reflowPull(tNodoLinea* Plinea){
-    if(Plinea->info.getsize() < 30 && Plinea->next != NULL){
-        Plinea->next->info.moveToStart()
-        while(Plinea->info.getsize() < 30){
+    if(Plinea->info.getSize() < 30 && Plinea->next != NULL){
+        Plinea->next->info.moveToStart();
+        while(Plinea->info.getSize() < 30){
             Plinea->info.append(Plinea->next->info.erase());
         }
 
-        if(Plinea->next == tailLinea && tailLinea->info.getsize() == 0){
+        if(Plinea->next == tailLinea && tailLinea->info.getSize() == 0){
             tailLinea = Plinea;
             delete (tailLinea->next);
             cantLineas--;
@@ -95,7 +95,7 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
 void clear();
 
 void inicializarParrafo(tParrafo &parrafo , int idParrafo){
-    tNodoParrafo nuevoParrafo = new tNodoParrafo;
+    tNodoParrafo* nuevoParrafo = new tNodoParrafo;
     nuevoParrafo->id_parrafo = idParrafo;
     nuevoParrafo->info = parrafo;
 }
@@ -104,42 +104,38 @@ void inicializarParrafo(tParrafo &parrafo , int idParrafo){
 * Resumen:
 * 	Fusiona dos lineas y borra la segunda
 * Input:
-* 	Parrafo &parrafo : parrafo en el cual se fucionan las lineas
 *   int nroL1 : numero de la linea a la cual se le apenda la otra
 *   int nroL2 : numero de la linea a apendar y eliminar
 * Output:
 *	None
 */
-void fusionarLineas(int nroL1, int nroL2){
-    tNodoLinea* L1 = parrafo->headLinea;
-    tNodoLinea* L2 = parrafo->headLinea;
+void tParrafo::fusionarLineas(int nroL1, int nroL2){
+    tNodoLinea* L1 = this->headLinea;
+    tNodoLinea* L2 = this->headLinea;
     tNodoLinea* aux;
     for(int i = 1; i<nroL1; i++){
         L1 = L1->next;
     }
+    if(nroL2 == 1){
+        aux = headLinea;
+    }
     for(int i = 1; i<nroL2; i++){
-        L2 = L2->next;
-        if(i == nroL2-2){
+        if(i == nroL2-1){
             aux = L2;
         }
+        L2 = L2->next;
     }
-    for(int i = 0; i< L2->info->listSize(); i++){
-        if(L1->info->listSize == L1->info->maxSize){
-            L1.resize();
-        }
-        (L2->info->listArray)[listSize] = (L2->info->listArray)[i];
-        (L1->info->listSize)++;
-        aux->next = aux->next->next;
-        delete L2;
+
+    for(int i = 0; i<L2->info.getSize(); i++){
+        L1->info.moveToEnd();
+        L2->info.moveToStart();
+
+        L1->info.append(L2->info.erase());
     }
+
+    aux->next = L2->next;
+    delete L2;
 }
 
 
-void reflowInsertar(tParrafo &parrafo , tNodoLinea* nodoActual){
-
-}
-
-
-
-void reflowBorrar(tParrafo &parrafo , tNodoLinea* nodoActual);
 void liberarParrafo(tParrafo &parrafo);
