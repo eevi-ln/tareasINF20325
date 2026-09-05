@@ -12,15 +12,14 @@ class tParrafo
 		int cantLineas;
 
 	public:
-		tParrafo();
+		tParrafo();									/*_*/
 
-		void append(const tListaCaracteres&);
+		void append(const tListaCaracteres&);		/*_*/
 
-		void reflowPush(tNodoLinea*);
-		void reflowPull(tNodoLinea*);
-		void fusionarLineas(int, int);
+		void reflowPush(tNodoLinea*);				/*_*/
+		void reflowPull(tNodoLinea*);				/*_*/
+		void fusionarLineas(int, int);				/*_*/
 
-		void clear();
 };
 
 struct tNodoParrafo
@@ -31,9 +30,6 @@ struct tNodoParrafo
 	tParrafo info;
 };
 
-void inicializarParrafo(tParrafo &parrafo , int idParrafo);
-void agregarLineaAlFinal(tParrafo &parrafo , const tListaCaracteres &linea);
-
-void liberarParrafo(tParrafo &parrafo);
+void inicializarParrafo(tParrafo &parrafo , int idParrafo);	/*_*/
 
 #endif

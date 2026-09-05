@@ -28,6 +28,7 @@ void tParrafo::append(const tListaCaracteres &linea){
     nuevoNodo->next = tailLinea->next;
     nuevoNodo->next = NULL;
     tailLinea = nuevoNodo;
+    nuevoNodo->linNum = cantLineas+1;
     cantLineas++;
 }
 
@@ -92,13 +93,12 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
 }
 
 
-void clear();
-
 void inicializarParrafo(tParrafo &parrafo , int idParrafo){
     tNodoParrafo* nuevoParrafo = new tNodoParrafo;
     nuevoParrafo->id_parrafo = idParrafo;
     nuevoParrafo->info = parrafo;
 }
+
 
 /* 
 * Resumen:
@@ -110,6 +110,8 @@ void inicializarParrafo(tParrafo &parrafo , int idParrafo){
 *	None
 */
 void tParrafo::fusionarLineas(int nroL1, int nroL2){
+    if(nroL1 == nroL2 || nroL1 < 1 || nroL2 < 1 || nroL1 > cantLineas || nroL2 > cantLineas) return;
+
     tNodoLinea* L1 = this->headLinea;
     tNodoLinea* L2 = this->headLinea;
     tNodoLinea* aux;
@@ -135,7 +137,14 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
 
     aux->next = L2->next;
     delete L2;
+
+    for(int i = aux->linNum; i<cantLineas-1; i++){
+        aux = aux->next;
+        (aux->linNum)--;
+    }
+    cantLineas--;
+
+    if(L1->info.getSize() > 30){
+        reflowPush(L1);
+    }
 }
-
-
-void liberarParrafo(tParrafo &parrafo);
