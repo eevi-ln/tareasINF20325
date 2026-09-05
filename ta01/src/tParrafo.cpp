@@ -22,6 +22,19 @@ tParrafo::tParrafo(){
 * Output:
 *	None
 */
+tNodoLinea* tParrafo::getLine(int nLinea)
+{
+	// falta implementar 
+}
+
+/* 
+* Resumen:
+* 	Añade una nueva linea al párrafo
+* Input:
+* 	tListaCaracteres &linea: linea a añadir
+* Output:
+*	None
+*/
 void tParrafo::append(const tListaCaracteres &linea){
     tNodoLinea* nuevoNodo = new tNodoLinea;
     nuevoNodo->info = linea;

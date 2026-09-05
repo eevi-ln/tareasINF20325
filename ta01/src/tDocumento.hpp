@@ -15,9 +15,9 @@ class tDocumento
 		int cantParrafos;
 		
 	public:
-		tDocumento();
+		tDocumento();				/* */
 
-		tNodoParrafo* getOrCreatePar(int);
+		tNodoParrafo* getOrCreatePar(int);	/* */
 
 		void clear();
 };

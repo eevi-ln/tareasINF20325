@@ -61,7 +61,7 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 			tListaCaracteres tempLine = tListaCaracteres(contenido, len);
 
 			tNodoParrafo* tempParNode = doc->getOrCreatePar(idParrafo);
-			tempPar->append(tempLine);
+			tempParNode->info.append(tempLine);
 
 /*
 			std::cout << "idParrafo : " << idParrafo << "\n"
@@ -84,6 +84,7 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 		binFile.ignore(chunkSize - bytesUsed);
 	}
 
+	binFile.close();
 	return true;
 }
 
@@ -104,22 +105,23 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 *	el comando GUARDAR.
 *
 * Output:
+*	None.
 */
 void processCommands(tDocumento* doc, const std::string& commandsPath, const std::string& defaultOutputPath)
 {
 	std::fstream commandsFile;
 	commandsFile.open(commandsPath, std::ios::in);
 
-	if(!commandsFile.is_open()) return false;
+	if(!commandsFile.is_open()) return;
 
 	std::string command = "";
-	while((std::cin >> commando) && command != "GUARDAR")
+	while((std::cin >> command) && command != "GUARDAR")
 	{
 		if(command == "FUSIONAR_LINEA")
 		{
 			int p, l1, l2;
 			commandsFile >> p >> l1 >> l2;
-			doc->getOrCreatePar(p)->fusionarLineas(l1, l2);
+			doc->getOrCreatePar(p)->info.fusionarLineas(l1, l2);
 		}
 		else if(command == "APPEND_LINEA")
 		{
@@ -130,15 +132,15 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);
 
-			char* cString = new char[text.len];
-			for(int i = 0; i < text.len; i++) cString[i] = text[i];
-			nLine->concat(cString, text.len);
+			char* cString = new char[text.length()];
+			for(size_t i = 0; i < text.length(); i++) cString[i] = text[i];
+			nLine->info.concat(cString, text.length());
 
 			nPar->info.reflowPush(nLine);
 		}
 		else if(command == "INSERTAR_CHAR")
 		{
-			int p, l, c
+			int p, l, c;
 			char x;
 			commandsFile >> p >> l >> c >> x;
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
@@ -147,7 +149,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			nLine->info.moveToPos(c);
 			nLine->info.insert(x);
 
-			nPar->info.reflow(nLine);
+			nPar->info.reflowPush(nLine);
 		}
 		else if(command == "BORRAR_CHAR")
 		{
@@ -160,13 +162,15 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			nLine->info.moveToPos(c);
 			nLine->info.erase();
 
-			nPar->info.reflow(nLine);
+			nPar->info.reflowPull(nLine);
 		}
 	}
 	
 	if(commandsFile.eof())
 	{
 		exportPlainTxt(doc, defaultOutputPath);
+
+		commandsFile.close();
 		return;
 	}
 
@@ -174,26 +178,60 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 	commandsFile >> arch;
 	exportPlainTxt(doc, arch);
 
+	commandsFile.close();
 	return;
 }
 
-//nombreFunc
+//exportPlainTxt()
 /* 
 * Resumen:
+*	Escribe todos los contenidos estructurados del documento
+*	dado en un archivo.
 *
 * Input:
+*	tDocumento*
+*	tDocumento del cual exportar todo el texto.
+*
+*	std::string&
+*	outputPath
+*	Path donde será creado o sobreescrito el archivo resultante.
 *
 * Output:
+*	None.
 */
-//void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
-//{
-//	return;
-//}
-
-int main()
+void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
 {
+	std::fstream outputFile;
+	outputFile.open(outputPath, std::ios::out);
+
+	if(!outputFile.is_open()) return;
+
+	tNodoParrafo* cursorPar = doc->head;
+	while(cursorPar->next != nullptr)
+	{
+		cursorPar = cursorPar->next;
+
+		tNodoLinea* cursorLine = cursorPar->info.head;
+		while(cursorLine->next !=  nullptr)
+		{
+			cursorLine = cursorLine->next;
+			outputFile << cursorLine->info.asString() << "\n";
+		}
+	}
+
+	outputFile.close();
+	return;
+}
+
+int main(int /*argc*/, char** argv)
+{
+	std::string bin(argv[1]);
+	std::string commands(argv[2]);
+	std::string output(argv[3]);
+
 	tDocumento documento;
-	loadBinaryChunks(&documento, "../archivos/documento.bin");
+	loadBinaryChunks(&documento, bin);
+	processCommands(&documento, commands, output);
 
 	return 0;
 }

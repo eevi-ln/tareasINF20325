@@ -40,6 +40,8 @@ class tListaCaracteres
 
 		int getSize();				/*_*/
 		int getCapacity();			/*_*/
+
+		std::string asString();			/*_*/
 };
 
 struct tNodoLinea

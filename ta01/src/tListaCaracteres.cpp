@@ -1,6 +1,5 @@
 #include "tListaCaracteres.hpp"
 
-//bool tListaCaracteres::resize()
 /* 
 * Resumen:
 * 	Duplica el tamaño de la lista basada en arreglos.
@@ -30,7 +29,6 @@ bool tListaCaracteres::resize()
 	return true;
 }
 
-//tListaCaracteres::tListaCaracteres()
 /* 
 * Resumen:
 *	Constructor por defecto, da capacidad máxima inicial
@@ -48,7 +46,6 @@ tListaCaracteres::tListaCaracteres()
 	listArray = new char[maxSize];
 }
 
-//tListaCaracteres::tListaCaracteres(int)
 /* 
 * Resumen:
 *	Constructor con capacidad máxima inicial.
@@ -66,7 +63,6 @@ tListaCaracteres::tListaCaracteres(int iMaxSize)
 	listArray = new char[maxSize];
 }
 
-//tListaCaracteres::tListaCaracteres(const char*, int)
 /* 
 * Resumen:
 *	Constructor que inicializa el objeto con listArray
@@ -88,7 +84,7 @@ tListaCaracteres::tListaCaracteres(const char* cString, int len)
 	listArray = new char[maxSize];
 	for(int i = 0; i < maxSize; i++) listArray[i] = cString[i];
 }
-//tListaCaracteres::~tListaCaracteres()
+
 /* 
 * Resumen:
 *	Destructor, libera la memoria alocada por el arreglo
@@ -105,7 +101,6 @@ tListaCaracteres::~tListaCaracteres()
 	delete[] listArray;
 }
 
-//tListaCaracteres::moveToPos()
 /* 
 * Resumen:
 *	Intenta mover el curr a la posición dada.
@@ -129,7 +124,6 @@ bool tListaCaracteres::moveToPos(int nPos)
 	return true;
 }
 
-//tListaCaracteres::moveToStart()
 /* 
 * Resumen:
 *	Mueve curr a posición 0.
@@ -145,7 +139,6 @@ void tListaCaracteres::moveToStart()
 	moveToPos(0);
 }
 
-//tListaCaracteres::moveToEnd()
 /* 
 * Resumen:
 *	Mueve curr a posición listSize.
@@ -161,7 +154,6 @@ void tListaCaracteres::moveToEnd()
 	moveToPos(listSize);
 }
 
-//tListaCaracteres::movePrev()
 /* 
 * Resumen:
 *	Mueve curr una posición para atrás.
@@ -177,7 +169,6 @@ void tListaCaracteres::movePrev()
 	moveToPos(curr-1);
 }
 
-//tListaCaracteres::moveNext()
 /* 
 * Resumen:
 *	Mueve curr una posición para adelante.
@@ -193,7 +184,6 @@ void tListaCaracteres::moveNext()
 	moveToPos(curr+1);
 }
 
-//tListaCaracteres::get()
 /* 
 * Resumen:
 *	Entrega el caracter en la posición del curr.
@@ -211,7 +201,6 @@ char tListaCaracteres::get() const
 	return listArray[curr];
 }
 
-//tListaCaracteres::set(char)
 /* 
 * Resumen:
 *	Setear el elemento en posicion curr a nChar
@@ -229,7 +218,6 @@ void tListaCaracteres::set(char nChar)
 	listArray[curr] =  nChar;
 }
 
-//tListaCaracteres::insert()
 /* 
 * Resumen:
 *	Inserta un caracter entremedio de listArray en el curr. 
@@ -265,7 +253,6 @@ bool tListaCaracteres::insert(char nChar)
 	return true;
 }
 
-//tListaCaracteres::erase()
 /* 
 * Resumen:
 *	Elimina el elemento en la posición del curr.
@@ -294,7 +281,6 @@ char tListaCaracteres::erase()
 	return result;
 }
 
-//tListaCaracteres::append()
 /* 
 * Resumen:
 *	Agrega un caracter al final del arreglo dinámico.
@@ -323,7 +309,6 @@ bool tListaCaracteres::append(char nChar)
 	return true;
 }
 
-//tListaCaracteres::concat()
 /* 
 * Resumen:
 *	Agrega el contenido del cstring al final de la linea.
@@ -347,7 +332,6 @@ void tListaCaracteres::concat(const char* cString, int len)
 		append(cString[i]);
 }
 
-//tListaCaracteres::clear()
 /* 
 * Resumen:
 *	Vacía la lista, dejandola con tamaño y capacidad 0.
@@ -363,7 +347,6 @@ void tListaCaracteres::clear()
 	curr = listSize = 0;
 }
 
-//tListaCaracteres::getSize()
 /* 
 * Resumen:
 *	Entrega el tamaño actual del arreglo dinámico.
@@ -380,7 +363,6 @@ int tListaCaracteres::getSize()
 	return listSize;
 }
 
-//tListaCaracteres::getCapacity()
 /* 
 * Resumen:
 *	Entrega la capacidad máxima del arreglo dinámico.
@@ -394,4 +376,22 @@ int tListaCaracteres::getSize()
 int tListaCaracteres::getCapacity()
 {
 	return maxSize;
+}
+
+/* 
+* Resumen:
+*	Retorna una copia del contenido del arreglo como string.
+*	Este método es para facilitar exportación por stream.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+std::string tListaCaracteres::asString()
+{
+	std::string result(listArray);
+
+	return result;
 }

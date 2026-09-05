@@ -36,5 +36,5 @@ tDocumento::tDocumento()
 */
 tNodoParrafo* tDocumento::getOrCreatePar(int idParrafo)
 {
-
+//falta
 }

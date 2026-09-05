@@ -17,7 +17,7 @@ class tParrafo
 	public:
 		tParrafo();					/*_*/
 
-		tNodoLinea* getLine();				/* */
+		tNodoLinea* getLine(int);			/* */
 		void append(const tListaCaracteres&);		/*_*/
 
 		void reflowPush(tNodoLinea*);			/*_*/
