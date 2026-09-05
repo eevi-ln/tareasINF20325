@@ -95,7 +95,7 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
 
 void inicializarParrafo(tParrafo &parrafo , int idParrafo){
     tNodoParrafo* nuevoParrafo = new tNodoParrafo;
-    nuevoParrafo->id_parrafo = idParrafo;
+    nuevoParrafo->idParrafo = idParrafo;
     nuevoParrafo->info = parrafo;
 }
 

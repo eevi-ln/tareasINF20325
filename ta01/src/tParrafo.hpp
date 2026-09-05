@@ -12,13 +12,13 @@ class tParrafo
 		int cantLineas;
 
 	public:
-		tParrafo();									/*_*/
+		tParrafo();					/*_*/
 
 		void append(const tListaCaracteres&);		/*_*/
 
-		void reflowPush(tNodoLinea*);				/*_*/
-		void reflowPull(tNodoLinea*);				/*_*/
-		void fusionarLineas(int, int);				/*_*/
+		void reflowPush(tNodoLinea*);			/*_*/
+		void reflowPull(tNodoLinea*);			/*_*/
+		void fusionarLineas(int, int);			/*_*/
 
 };
 
