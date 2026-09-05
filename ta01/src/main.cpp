@@ -17,7 +17,7 @@
 *	true  		: logra abrir el archivo y lo lee correctamente.
 *	false 		: error al abrir el archivo.
 */
-bool loadBinaryChunks(/*tDocumento* doc, */const std::string& path)
+bool loadBinaryChunks(tDocumento* doc, const std::string& path)
 {
 	std::fstream binFile;
 	binFile.open(path, std::ios::binary | std::ios::in);
@@ -28,15 +28,15 @@ bool loadBinaryChunks(/*tDocumento* doc, */const std::string& path)
 	int chunkSize;
 	binFile.read((char*)&chunkSize, sizeof(int));
 
-	std::cout << totalChunks << " " << chunkSize << "\n";
+//	std::cout << totalChunks << " " << chunkSize << "\n";
 	while(totalChunks--)
 	{
-		std::cout << "chunks left: " << totalChunks << "\n";
+//		std::cout << "chunks left: " << totalChunks << "\n";
 
 		int bytesUtiles;
 		binFile.read((char*)&bytesUtiles, sizeof(int));
 
-		std::cout << "bytes used : " << bytesUtiles << "\n";
+//		std::cout << "bytes used : " << bytesUtiles << "\n";
 
 		int bytesUsed = 0;
 		for(;bytesUsed < bytesUtiles;)
@@ -54,9 +54,12 @@ bool loadBinaryChunks(/*tDocumento* doc, */const std::string& path)
 			for(int j = 0; j < cantCaracteres; j++, bytesUsed++)
 				binFile.read(&contenido[j], sizeof(char));
 			
-			tNodoLinea* temp = new tNodoLinea;
-			temp->info = tListaCaracteres(contenido, cantCaracteres);
+			tListaCaracteres tempLine = tListaCaracteres(contenido, len);
 
+			tParrafo* tempPar = doc->getOrCreatePar(idParrafo);
+			tempPar->append(tempLine);
+
+/*
 			std::cout << "idParrafo : " << idParrafo << "\n"
 				  << "cant      : " << cantCaracteres << "\n"
 				  << "contenido : ";
@@ -64,11 +67,15 @@ bool loadBinaryChunks(/*tDocumento* doc, */const std::string& path)
 			std::cout << "\n";
 			for(int j = 0; j < 15; j++) std::cout << "-";
 			std::cout << "\n\n";
+*/
 
 			delete[] contenido;
 		}
+
+/*
 		for(int j = 0; j < 30; j++) std::cout << "*";
 		std::cout << "\n";
+*/
 
 		binFile.ignore(chunkSize - bytesUsed);
 	}

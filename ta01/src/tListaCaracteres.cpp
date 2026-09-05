@@ -23,7 +23,7 @@ bool tListaCaracteres::resize()
 	{
 		temp[i] = listArray[i];
 	}
-	delete listArray[];
+	delete[] listArray;
 	listArray = temp;
 
 	return true;
@@ -82,7 +82,7 @@ tListaCaracteres::tListaCaracteres(int iMaxSize)
 *	None.
 */
 tListaCaracteres::tListaCaracteres(const char* cString, int len)
-	: listSize(nMaxSize), maxSize(len), curr(0)
+	: listSize(len), maxSize(len), curr(0)
 {
 	listArray = new char[maxSize];
 	for(int i = 0; i < maxSize; i++) listArray[i] = cString[i];
@@ -205,7 +205,7 @@ void tListaCaracteres::moveNext()
 */
 char tListaCaracteres::get() const
 {
-	if(curr >= listSize) return '';
+	if(curr >= listSize) return '\0';
 	return listArray[curr];
 }
 
@@ -221,7 +221,7 @@ char tListaCaracteres::get() const
 * Output:
 *	None.
 */
-void tListaCaracteres::set(char nChar);
+void tListaCaracteres::set(char nChar)
 {
 	if(curr > listSize || curr >= maxSize) return;
 	listArray[curr] =  nChar;
@@ -246,7 +246,7 @@ void tListaCaracteres::set(char nChar);
 *	false : Sólo ocurre en el caso que falle la solicitud del
 *	bloque de memoria internamente en el resize.
 */
-bool insert(char nChar)
+bool tListaCaracteres::insert(char nChar)
 {
 	if(listSize == maxSize)
 	{
@@ -280,7 +280,7 @@ bool insert(char nChar)
 */
 char tListaCaracteres::erase()
 {
-	if(listSize == 0 || curr == listSize) return '';
+	if(listSize == 0 || curr == listSize) return '\0';
 
 	char result = get();
 	for(int i = curr; i < listSize-1; i++)
@@ -308,7 +308,7 @@ char tListaCaracteres::erase()
 *	false : Sólo ocurre en el caso que falle la solicitud del
 *	bloque de memoria internamente en el resize.
 */
-bool append(char nChar)
+bool tListaCaracteres::append(char nChar)
 {
 	moveToEnd();
 	if(listSize == maxSize) 
@@ -342,7 +342,7 @@ bool append(char nChar)
 void tListaCaracteres::concat(const char* cString, int len)
 {
 	for(int i = 0; i < len; i++)
-		append(cString[i];
+		append(cString[i]);
 }
 
 //tListaCaracteres::clear()
@@ -392,4 +392,10 @@ int tListaCaracteres::getSize()
 int tListaCaracteres::getCapacity()
 {
 	return maxSize;
+}
+
+#include <iostream>
+int main()
+{
+	std::cout << "Hello World!\n";
 }

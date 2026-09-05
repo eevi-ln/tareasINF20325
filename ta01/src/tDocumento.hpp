@@ -9,11 +9,16 @@ class tDocumento
 	private:
 		tNodoParrafo* head;
 		tNodoParrafo* tail;
-		int totalParrafos;
+		tNodoParrafo* curr;
+
+		int pos;
+		int cantParrafos;
 		
 	public:
 		tDocumento();
+
 		tNodoParrafo* getOrCreatePar(int);
+
 		void clear();
 };
 

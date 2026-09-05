@@ -24,9 +24,9 @@ class tParrafo
 
 struct tNodoParrafo
 {
-	struct tNodoParrafo* ant;
-	struct tNodoParrafo* sig;
-	int id_parrafo;
+	struct tNodoParrafo* prev;
+	struct tNodoParrafo* next;
+	int idParrafo;
 	tParrafo info;
 };
 

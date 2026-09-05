@@ -31,7 +31,7 @@ class tListaCaracteres
 		char get() const;			/*_*/
 		void set(char);				/*_*/
 		bool insert(char);			/*_*/
-		bool erase();				/*_*/
+		char erase();				/*_*/
 
 		bool append(const char);		/*_*/
 		void concat(const char*, int);		/*_*/
