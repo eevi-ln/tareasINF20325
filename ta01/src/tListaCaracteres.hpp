@@ -25,18 +25,18 @@ class tListaCaracteres
 		bool moveToPos(int);			/*_*/
 		void moveToStart();			/*_*/
 		void moveToEnd();			/*_*/
-		void movePrev();			/* */
-		void moveNext();                        /* */
+		void movePrev();			/*_*/
+		void moveNext();                        /*_*/
 
-		char get() const;			/* */
-		void set(const char);			/* */
-		bool insert(const char);		/* */
-		bool erase();				/* */
+		char get() const;			/*_*/
+		void set(char);				/*_*/
+		bool insert(char);			/*_*/
+		bool erase();				/*_*/
 
-		void append(const char);		/* */
-		void concat(const std::string&);	/* */
+		bool append(const char);		/*_*/
+		void concat(const char*, int);		/*_*/
 		
-		void clear();				/* */
+		void clear();				/*_*/
 
 		int getSize();				/*_*/
 		int getCapacity();			/*_*/

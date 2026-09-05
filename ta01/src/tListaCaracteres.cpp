@@ -6,7 +6,7 @@
 * 	Duplica el tamaño de la lista basada en arreglos.
 *
 * Input:
-* 	None.  *
+* 	None.
 * Output:
 *	bool
 *	true  : Logra alocar la memoria.
@@ -14,9 +14,10 @@
 */
 bool tListaCaracteres::resize()
 {
-	maxSize *= 2;
-	char* temp = new char[maxSize];
+	char* temp = new char[maxSize*2];
 	if(temp == nullptr) return false;
+
+	maxSize*=2;
 
 	for(int i = 0; i < listSize; i++)
 	{
@@ -31,8 +32,8 @@ bool tListaCaracteres::resize()
 //tListaCaracteres::tListaCaracteres()
 /* 
 * Resumen:
-*	Constructor por defecto, da capacidad máxima
-*	inicial DEFAULT_CAPACITY 
+*	Constructor por defecto, da capacidad máxima inicial
+*	DEFAULT_CAPACITY.
 *
 * Input:
 *	None.
@@ -53,7 +54,7 @@ tListaCaracteres::tListaCaracteres()
 *
 * Input:
 *	int
-*	iMaxSize : capacidad máxima dada.
+*	iMaxSize : Capacidad máxima dada.
 *
 * Output:
 *	None.
@@ -72,17 +73,16 @@ tListaCaracteres::tListaCaracteres(int iMaxSize)
 *
 * Input:
 *	const char*
-*	cString : arreglo dinámico de caracteres.
+*	cString : Arreglo dinámico de caracteres.
 *
 *	int
-*	nMaxSize : Capacidad máxima inicial, suficiente
-*		   para contener el cString dado.
+*	len : Largo de cString, es la capacidad máxima inicial.
 *
 * Output:
 *	None.
 */
-tListaCaracteres::tListaCaracteres(const char* cString, int nMaxSize)
-	: listSize(nMaxSize), maxSize(nMaxSize), curr(0)
+tListaCaracteres::tListaCaracteres(const char* cString, int len)
+	: listSize(nMaxSize), maxSize(len), curr(0)
 {
 	listArray = new char[maxSize];
 	for(int i = 0; i < maxSize; i++) listArray[i] = cString[i];
@@ -90,7 +90,8 @@ tListaCaracteres::tListaCaracteres(const char* cString, int nMaxSize)
 //tListaCaracteres::~tListaCaracteres()
 /* 
 * Resumen:
-*	Destructor
+*	Destructor, libera la memoria alocada por el arreglo
+*	dinámico
 *
 * Input:
 *	None.
@@ -118,7 +119,9 @@ tListaCaracteres::~tListaCaracteres()
 */
 bool tListaCaracteres::moveToPos(int nPos)
 {
-	if(nPos < 0 || nPos >= listSize) return false;
+	if(nPos < 0 ||
+	   nPos > listSize ||
+	   nPos >= maxSize) return false;
 	curr = nPos;
 
 	return true;
@@ -138,8 +141,6 @@ bool tListaCaracteres::moveToPos(int nPos)
 void tListaCaracteres::moveToStart()
 {
 	moveToPos(0);
-
-	return;
 }
 
 //tListaCaracteres::moveToEnd()
@@ -156,6 +157,38 @@ void tListaCaracteres::moveToStart()
 void tListaCaracteres::moveToEnd()
 {
 	moveToPos(listSize);
+}
+
+//tListaCaracteres::movePrev()
+/* 
+* Resumen:
+*	Mueve curr una posición para atrás.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+void tListaCaracteres::movePrev()
+{
+	moveToPos(curr-1);
+}
+
+//tListaCaracteres::moveNext()
+/* 
+* Resumen:
+*	Mueve curr una posición para adelante.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+void tListaCaracteres::moveNext()
+{
+	moveToPos(curr+1);
 }
 
 //tListaCaracteres::get()
@@ -182,12 +215,82 @@ char tListaCaracteres::get() const
 *	Setear el elemento en posicion curr a nChar
 *
 * Input:
-*	None.
+*	char
+*	nChar : Caracter a poner en el curr.
 *
 * Output:
 *	None.
 */
-tListaCaracteres::set(char);
+void tListaCaracteres::set(char nChar);
+{
+	if(curr > listSize || curr >= maxSize) return;
+	listArray[curr] =  nChar;
+}
+
+//tListaCaracteres::insert()
+/* 
+* Resumen:
+*	Inserta un caracter entremedio de listArray en el curr. 
+*	'Shiftea' los caracteres que estén a la derecha del curr.
+*	Se llama resize() si no tiene tamaño suficiente.
+*	Si el curr ya está al final del arreglo es equivalente a
+*	llamar append(nChar)
+*
+* Input:
+*	char
+*	nChar : Caracter a insertar.
+*
+* Output:
+*	bool
+*	true  : Logró insertar el elemento
+*	false : Sólo ocurre en el caso que falle la solicitud del
+*	bloque de memoria internamente en el resize.
+*/
+bool insert(char nChar)
+{
+	if(listSize == maxSize)
+	{
+		if(!resize()) return false;
+	}
+	else if(curr == listSize) return append(nChar);
+
+	for(int i = listSize; i >= curr; i++)
+	{
+		listArray[i] = listArray[i-1];
+	}
+	set(nChar);
+
+	return true;
+}
+
+//tListaCaracteres::erase()
+/* 
+* Resumen:
+*	Elimina el elemento en la posición del curr.
+*	'Shiftea' todos los elementos a su derecha una posición
+*	hacia la izquierda.
+*	No hace nada si el arreglo ya está vacio.
+*
+* Input:
+*	None.
+*
+* Output:
+*	char
+*	Retorna el valor eliminado.
+*/
+char tListaCaracteres::erase()
+{
+	if(listSize == 0 || curr == listSize) return '';
+
+	char result = get();
+	for(int i = curr; i < listSize-1; i++)
+	{
+		listArray[i] = listArray[i+1];
+	}
+	listSize--;
+
+	return result;
+}
 
 //tListaCaracteres::append()
 /* 
@@ -197,34 +300,65 @@ tListaCaracteres::set(char);
 *	suficiente.
 *
 * Input:
-*	None.
+*	char
+*	nChar : Caracter a agregar
+*
+* Output:
+*	true  : Logró agregar al elemento.
+*	false : Sólo ocurre en el caso que falle la solicitud del
+*	bloque de memoria internamente en el resize.
+*/
+bool append(char nChar)
+{
+	moveToEnd();
+	if(listSize == maxSize) 
+	{
+		if(!resize()) return false;
+	}
+	else listSize++;
+	set(nChar);
+
+	return true;
+}
+
+//tListaCaracteres::concat()
+/* 
+* Resumen:
+*	Agrega el contenido del cstring al final de la linea.
+*	Hace uso de la función append, por ende está
+*	implemente implementada la revisión de tamaño máximo,
+*	y el resize se hace cuantas veces sea necesaio.
+*
+* Input:
+*	const char*
+*	cString : Arreglo dinámico de caracteres.
+*
+*	int
+*	len : Largo de cString dado
 *
 * Output:
 *	None.
 */
-void append(const char nChar)
+void tListaCaracteres::concat(const char* cString, int len)
 {
-	moveToEnd();
-	if(listSize == maxSize) resize();
-	else listSize++;
-	set(nChar);
-
+	for(int i = 0; i < len; i++)
+		append(cString[i];
 }
 
-//tListaCaracteres::insert()
+//tListaCaracteres::clear()
 /* 
 * Resumen:
-*	Entrega el caracter en la posición del curr.
+*	Vacía la lista, dejandola con tamaño y capacidad 0.
 *
 * Input:
 *	None.
 *
 * Output:
-*	char en la posición del curr.
+*	None.
 */
-//bool insert(const char nChar)
-//{
-
+void tListaCaracteres::clear()
+{
+	curr = listSize = 0;
 }
 
 //tListaCaracteres::getSize()
