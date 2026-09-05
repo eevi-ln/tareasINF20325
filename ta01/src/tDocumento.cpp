@@ -1,6 +1,5 @@
 #include "tDocumento.hpp"
 
-//bool tDocumento::tDocumento()
 /* 
 * Resumen:
 * 	Inicializador por defecto. Deja todo vacio.
@@ -17,7 +16,71 @@ tDocumento::tDocumento()
 	head = tail = curr = new tNodoParrafo;
 }
 
-//bool tDocumento::getOrCreatePar()
+/* 
+* Resumen:
+* 	Mueve el curr al comienzo de la lista doblemente enlazada.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+void tDocumento::moveToStart()
+{
+	curr = head;
+	pos = 1;
+}
+/* 
+* Resumen:
+* 	Avanza al siguiente tNodoParrafo de la lista doblemente
+*	enlazada. En caso de que ya esté en el último no hace nada.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
+void tDocumento::moveToNext()
+{
+	if(curr->next == nullptr) return;
+	curr = curr->next;
+	pos++;
+}
+
+/* 
+* Resumen:
+*	Entrega el puntero al tNodoParrafo donde está el curr.
+*
+* Input:
+* 	None.
+*
+* Output:
+*	tNodoParrafo*
+*	Puntero al parrafo actual.
+*/
+tNodoParrafo* tDocumento::get() const
+{
+	return curr;
+}
+
+/* 
+* Resumen:
+*	Entrega el puntero al head de la lista doblemente enlazada.
+*
+* Input:
+* 	None.
+*
+* Output:
+*	tNodoParrafo*
+*	Puntero al head.
+*/
+tNodoParrafo* tDocumento::getHead() const
+{
+	return head;
+}
+
 /* 
 * Resumen:
 * 	Entrega el puntero a la dirección del parrafo

@@ -17,7 +17,12 @@ class tDocumento
 	public:
 		tDocumento();				/* */
 
-		tNodoParrafo* getOrCreatePar(int);	/* */
+		void moveToStart();			/*_*/
+		void moveToNext();			/*_*/
+
+		tNodoParrafo* get() const;		/*_*/
+		tNodoParrafo* getHead() const;		/*_*/
+		tNodoParrafo* getOrCreatePar(int);	/*_*/
 
 		void clear();
 };

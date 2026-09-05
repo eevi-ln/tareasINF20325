@@ -3,7 +3,6 @@
 #include <iostream>
 #include <fstream>
 
-//nombreFunc
 /* 
 * Resumen:
 *	Lectura estructurada del archivo binario. Recibe la los caracteres de cada nodo
@@ -88,7 +87,46 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 	return true;
 }
 
-//processCommands()
+/* 
+* Resumen:
+*	Escribe todos los contenidos estructurados del documento
+*	dado en un archivo.
+*
+* Input:
+*	tDocumento*
+*	tDocumento del cual exportar todo el texto.
+*
+*	std::string&
+*	outputPath
+*	Path donde será creado o sobreescrito el archivo resultante.
+*
+* Output:
+*	None.
+*/
+void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
+{
+	std::fstream outputFile;
+	outputFile.open(outputPath, std::ios::out);
+
+	if(!outputFile.is_open()) return;
+
+	tNodoParrafo* cursorPar = doc->getHead();
+	while(cursorPar->next != nullptr)
+	{
+		cursorPar = cursorPar->next;
+
+		tNodoLinea* cursorLine = cursorPar->info.getHead();
+		while(cursorLine->next !=  nullptr)
+		{
+			cursorLine = cursorLine->next;
+			outputFile << cursorLine->info.asString() << "\n";
+		}
+	}
+
+	outputFile.close();
+	return;
+}
+
 /* 
 * Resumen:
 *	Lee línea por línea un archivo con comandos a ejecutar
@@ -179,47 +217,6 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 	exportPlainTxt(doc, arch);
 
 	commandsFile.close();
-	return;
-}
-
-//exportPlainTxt()
-/* 
-* Resumen:
-*	Escribe todos los contenidos estructurados del documento
-*	dado en un archivo.
-*
-* Input:
-*	tDocumento*
-*	tDocumento del cual exportar todo el texto.
-*
-*	std::string&
-*	outputPath
-*	Path donde será creado o sobreescrito el archivo resultante.
-*
-* Output:
-*	None.
-*/
-void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
-{
-	std::fstream outputFile;
-	outputFile.open(outputPath, std::ios::out);
-
-	if(!outputFile.is_open()) return;
-
-	tNodoParrafo* cursorPar = doc->head;
-	while(cursorPar->next != nullptr)
-	{
-		cursorPar = cursorPar->next;
-
-		tNodoLinea* cursorLine = cursorPar->info.head;
-		while(cursorLine->next !=  nullptr)
-		{
-			cursorLine = cursorLine->next;
-			outputFile << cursorLine->info.asString() << "\n";
-		}
-	}
-
-	outputFile.close();
 	return;
 }
 

@@ -249,6 +249,7 @@ bool tListaCaracteres::insert(char nChar)
 		listArray[i] = listArray[i-1];
 	}
 	set(nChar);
+	listSize++;
 
 	return true;
 }
@@ -334,7 +335,7 @@ void tListaCaracteres::concat(const char* cString, int len)
 
 /* 
 * Resumen:
-*	Vacía la lista, dejandola con tamaño y capacidad 0.
+*	Vacía la lista, dejandola con tamaño 0.
 *
 * Input:
 *	None.
