@@ -7,6 +7,7 @@
 *
 * Input:
 * 	None.
+
 * Output:
 *	bool
 *	true  : Logra alocar la memoria.
@@ -110,7 +111,8 @@ tListaCaracteres::~tListaCaracteres()
 *	Intenta mover el curr a la posición dada.
 *
 * Input:
-*	int nPos : nueva posición.
+*	int
+*	nPos : nueva posición.
 *
 * Output:
 *	bool
@@ -216,7 +218,7 @@ char tListaCaracteres::get() const
 *
 * Input:
 *	char
-*	nChar : Caracter a poner en el curr.
+*	nChar : Caracter a poner en la posición del curr.
 *
 * Output:
 *	None.
@@ -392,10 +394,4 @@ int tListaCaracteres::getSize()
 int tListaCaracteres::getCapacity()
 {
 	return maxSize;
-}
-
-#include <iostream>
-int main()
-{
-	std::cout << "Hello World!\n";
 }

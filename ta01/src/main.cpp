@@ -10,17 +10,21 @@
 *	y los inicializa correctamente y 'vincula' con su parrafo correspondiente.
 *
 * Input:
-*	tDocumento* doc	: puntero al documento al que se le agregan las estructuras leidas.
-*	path 		:
+*	tDocumento* 
+*	doc : puntero al documento al que se le agregan las estructuras leidas.
+*
+*	const std::string&
+*	binPath : path al archivo binario con la data por leer.
 *
 * Output:
-*	true  		: logra abrir el archivo y lo lee correctamente.
-*	false 		: error al abrir el archivo.
+*	true  : logra abrir el archivo y lo lee correctamente.
+*	false : error al abrir el archivo.
 */
-bool loadBinaryChunks(tDocumento* doc, const std::string& path)
+bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 {
 	std::fstream binFile;
-	binFile.open(path, std::ios::binary | std::ios::in);
+	binFile.open(binPath, std::ios::binary | std::ios::in);
+	if(!binFile.is_open()) return false;
 
 	int totalChunks;
 	binFile.read((char*)&totalChunks, sizeof(int));
@@ -79,21 +83,99 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& path)
 
 		binFile.ignore(chunkSize - bytesUsed);
 	}
+
 	return true;
 }
 
-//nombreFunc
+//processCommands()
 /* 
 * Resumen:
+*	Lee línea por línea un archivo con comandos a ejecutar
+*	sobre un documento.
 *
 * Input:
+*	tDocumento*
+*	Puntero al documento sobre el cual hacer todos los cambios.
+*
+*	const std::string&
+*	commandsPath : path del archivo de comandos por leer.
+*	defaultOutputPath : path por defecto al
+*	cual escribir el plaintext si no se entrega uno al invocar
+*	el comando GUARDAR.
 *
 * Output:
 */
-//void processCommands(tDocumento* doc, const std::string& path, const std::string& defaultOutputPath)
-//{
-//	return;
-//}
+void processCommands(tDocumento* doc, const std::string& commandsPath, const std::string& defaultOutputPath)
+{
+	std::fstream commandsFile;
+	commandsFile.open(commandsPath, std::ios::in);
+
+	if(!commandsFile.is_open()) return false;
+
+	std::string command = "";
+	while((std::cin >> commando) && command != "GUARDAR")
+	{
+		if(command == "FUSIONAR_LINEA")
+		{
+			int p, l1, l2;
+			commandsFile >> p >> l1 >> l2;
+			doc->getOrCreatePar(p)->fusionarLineas(l1, l2);
+		}
+		else if(command == "APPEND_LINEA")
+		{
+			int p, l;
+			std::string text;
+			commandsFile >> p >> l >> text;
+
+			tNodoParrafo* nPar = doc->getOrCreatePar(p);
+			tNodoLinea* nLine = nPar->info.getLine(l);
+
+			char* cString = new char[text.len];
+			for(int i = 0; i < text.len; i++) cString[i] = text[i];
+			nLine->concat(cString, text.len);
+
+			nPar->info.reflowPush(nLine);
+		}
+		else if(command == "INSERTAR_CHAR")
+		{
+			int p, l, c
+			char x;
+			commandsFile >> p >> l >> c >> x;
+			tNodoParrafo* nPar = doc->getOrCreatePar(p);
+			tNodoLinea* nLine = nPar->info.getLine(l);
+
+			nLine->info.moveToPos(c);
+			nLine->info.insert(x);
+
+			nPar->info.reflow(nLine);
+		}
+		else if(command == "BORRAR_CHAR")
+		{
+			int p, l, c;
+			commandsFile >> p >> l >> c;
+
+			tNodoParrafo* nPar = doc->getOrCreatePar(p);
+			tNodoLinea* nLine = nPar->info.getLine(l);
+
+			nLine->info.moveToPos(c);
+			nLine->info.erase();
+
+			nPar->info.reflow(nLine);
+		}
+	}
+	
+	if(commandsFile.eof())
+	{
+		exportPlainTxt(doc, defaultOutputPath);
+		return;
+	}
+
+	std::string arch;
+	commandsFile >> arch;
+	exportPlainTxt(doc, arch);
+
+	return;
+}
 
 //nombreFunc
 /* 
@@ -110,7 +192,8 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& path)
 
 int main()
 {
-	loadBinaryChunks("../archivos/documento.bin");
+	tDocumento documento;
+	loadBinaryChunks(&documento, "../archivos/documento.bin");
 
 	return 0;
 }

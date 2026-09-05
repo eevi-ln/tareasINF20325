@@ -9,11 +9,15 @@ class tParrafo
 	private:
 		tNodoLinea* headLinea;			
 		tNodoLinea* tailLinea;
+		tNodoLinea* curr;
+
+		int pos;
 		int cantLineas;
 
 	public:
 		tParrafo();					/*_*/
 
+		tNodoLinea* getLine();				/* */
 		void append(const tListaCaracteres&);		/*_*/
 
 		void reflowPush(tNodoLinea*);			/*_*/
