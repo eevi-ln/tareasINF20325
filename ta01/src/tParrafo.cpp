@@ -107,8 +107,9 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
 *	None
 */
 void tParrafo::fusionarLineas(int nroL1, int nroL2){
-    if(nroL1 == nroL2 || nroL1 < 1 || nroL2 < 1 || nroL1 > cantLineas || nroL2 > cantLineas) return;
+    if(nroL1 == nroL2 || nroL1 < 1 || nroL2 < 1 || nroL1 > cantLineas || nroL2 > cantLineas) { std::cout << " test 0 "; return;}
     
+    std::cout << " test -1 ";
     tNodoLinea* L1 = headLinea->next;
     tNodoLinea* L2 = headLinea->next;
     tNodoLinea* aux;
@@ -116,6 +117,7 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
         L1 = L1->next;
     }
 
+	std::cout << " test 1 ";
     if(nroL2 == 1){
         aux = headLinea;
     }
@@ -127,6 +129,7 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
     }
 
     
+	std::cout << " test 2 ";
     for(int i = 0; i<L2->info.getSize(); i++){
         L1->info.moveToEnd();
         L2->info.moveToStart();
@@ -137,15 +140,18 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
     aux->next = L2->next;
     delete L2;
 
+	std::cout << " test 3 ";
     for(int i = aux->linNum; i<cantLineas-1; i++){
         aux = aux->next;
         (aux->linNum)--;
     }
     cantLineas--;
 
+    std::cout << " antes reflow";
     if(L1->info.getSize() > 30){
         reflowPush(L1);
     }
+    std::cout << " despues reflow\n";
 }
 
 tNodoLinea* tParrafo::getLine(int pos) const{

@@ -18,4 +18,4 @@ clean:
 	rm -f *.o *.swp *.pch *.out *.swp main tarea1 *.gch
 
 run:
-	./tarea1 ../archivos/documento.bin ../archivos/comandos.txt ../archivos/resultado.txt
+	./tarea1 ../archivos/documento.bin ../archivos/comandos.txt ../archivos/result.txt

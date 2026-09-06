@@ -152,13 +152,35 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 
 	if(!commandsFile.is_open()) return;
 
+	int counter = 0;
 	std::string command = "";
-	while((std::cin >> command) && command != "GUARDAR")
+	while(commandsFile)
 	{
-		if(command == "FUSIONAR_LINEA")
+		commandsFile >> command;
+		std::cout << "linea : " << counter++ << " , " << command << " : ";
+		if(command == "GUARDAR")
+		{
+			if(commandsFile.eof())
+			{
+				exportPlainTxt(doc, defaultOutputPath);
+		
+				commandsFile.close();
+				return;
+			}
+		
+			std::string arch;
+			commandsFile >> arch;
+			exportPlainTxt(doc, arch);
+		
+			commandsFile.close();
+			return;
+		}
+		else if(command == "FUSIONAR_LINEA")
 		{
 			int p, l1, l2;
 			commandsFile >> p >> l1 >> l2;
+
+			std::cout << p << " " << l1 << " " << l2;
 			doc->getOrCreatePar(p)->info.fusionarLineas(l1, l2);
 		}
 		else if(command == "APPEND_LINEA")
@@ -166,6 +188,8 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			int p, l;
 			std::string text;
 			commandsFile >> p >> l >> text;
+
+			std::cout << p << " " << l << " " << text << "\n";
 
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);
@@ -180,7 +204,11 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 		{
 			int p, l, c;
 			char x;
+
 			commandsFile >> p >> l >> c >> x;
+
+			std::cout << p << " " << l << " " << c << " " << x << "\n";
+
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);
 
@@ -194,6 +222,8 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			int p, l, c;
 			commandsFile >> p >> l >> c;
 
+			std::cout << p << " " << l << " " << c << "\n";
+
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);
 
@@ -203,20 +233,6 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			nPar->info.reflowPull(nLine);
 		}
 	}
-	
-	if(commandsFile.eof())
-	{
-		exportPlainTxt(doc, defaultOutputPath);
-
-		commandsFile.close();
-		return;
-	}
-
-	std::string arch;
-	commandsFile >> arch;
-	exportPlainTxt(doc, arch);
-
-	commandsFile.close();
 	return;
 }
 
@@ -228,7 +244,9 @@ int main(int /*argc*/, char** argv)
 
 	tDocumento documento;
 	loadBinaryChunks(&documento, bin);
+	std::cout << "\nfinished binary import\n";
 	processCommands(&documento, commands, output);
+	std::cout << "\nfinished processing commands\n";
 
 	return 0;
 }
