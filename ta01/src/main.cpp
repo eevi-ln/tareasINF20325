@@ -152,7 +152,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 
 	if(!commandsFile.is_open()) return;
 
-	int counter = 0;
+	int counter = 1;
 	std::string command = "";
 	while(commandsFile)
 	{
@@ -179,8 +179,8 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 		{
 			int p, l1, l2;
 			commandsFile >> p >> l1 >> l2;
+			std::cout << p << " " << l1 << " " << l2 << endl;
 
-			std::cout << p << " " << l1 << " " << l2;
 			doc->getOrCreatePar(p)->info.fusionarLineas(l1, l2);
 		}
 		else if(command == "APPEND_LINEA")

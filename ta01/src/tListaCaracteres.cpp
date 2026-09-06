@@ -150,7 +150,7 @@ void tListaCaracteres::moveToStart()
 */
 void tListaCaracteres::moveToEnd()
 {
-	moveToPos(listSize);
+	moveToPos(listSize-1);
 }
 
 /* 
@@ -276,6 +276,9 @@ char tListaCaracteres::erase()
 	{
 		listArray[i] = listArray[i+1];
 	}
+	if(curr == listSize-1){
+		curr--;
+	}
 	listSize--;
 
 	return result;
@@ -305,11 +308,6 @@ bool tListaCaracteres::append(char nChar)
 	}
 	
 	listSize++;
-	
-	/*
-	moveToEnd();
-	set(nChar);
-	*/
 	listArray[listSize-1] = nChar;
 	
 
@@ -405,7 +403,11 @@ std::string tListaCaracteres::asString()
 
 void tListaCaracteres::print(){
 	for(int i = 0; i<listSize; i++){
-		std::cout << listArray[i];
+		if(i == curr){
+			std::cout << "[" << listArray[i] << "]";
+		}else{
+			std::cout << listArray[i];
+		}
 	}
 	std::cout << std::endl;
 }

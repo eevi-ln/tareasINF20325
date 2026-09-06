@@ -31,8 +31,6 @@ void tParrafo::append(const tListaCaracteres &linea){
     nuevoNodo->linNum = cantLineas+1;
     
     cantLineas++;
-    
-    
 }
 
 /* 
@@ -44,20 +42,15 @@ void tParrafo::append(const tListaCaracteres &linea){
 *	None
 */
 void tParrafo::reflowPush(tNodoLinea* Plinea){
-    
-    
     if(Plinea->info.getSize() > 30){
         if(Plinea->next == NULL){
             tListaCaracteres linea2;
             this->append(linea2);
         }
-
         for(int i = Plinea->info.getSize()-1 ; i>=30; i--){
             Plinea->next->info.moveToStart();
             Plinea->info.moveToEnd();
             Plinea->next->info.insert(Plinea->info.erase());
-            Plinea->info.moveToEnd();
-            Plinea->info.erase();
         }
 
         if(Plinea->next->info.getSize() > 30){
@@ -78,7 +71,7 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
     if(Plinea->info.getSize() < 30 && Plinea->next != NULL){
         
         Plinea->next->info.moveToStart();
-        while(Plinea->info.getSize() < 30){
+        while(Plinea->info.getSize() < 30 && Plinea->next->info.getSize() > 0){
             Plinea->info.append(Plinea->next->info.erase());
             
         }
@@ -130,7 +123,8 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
 
     
 	std::cout << " test 2 ";
-    for(int i = 0; i<L2->info.getSize(); i++){
+    int a = L2->info.getSize();
+    for(int i = 0; i<a; i++){
         L1->info.moveToEnd();
         L2->info.moveToStart();
 
@@ -140,18 +134,21 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
     aux->next = L2->next;
     delete L2;
 
-	std::cout << " test 3 ";
+	std::cout << " test 3 " << endl;
     for(int i = aux->linNum; i<cantLineas-1; i++){
         aux = aux->next;
         (aux->linNum)--;
     }
     cantLineas--;
 
-    std::cout << " antes reflow";
+    std::cout << " ______________________________antes reflow______________________________" << endl;
+    this->print();
     if(L1->info.getSize() > 30){
         reflowPush(L1);
     }
-    std::cout << " despues reflow\n";
+    std::cout << "______________________________despues reflow______________________________\n";
+    this->print();
+
 }
 
 tNodoLinea* tParrafo::getLine(int pos) const{
