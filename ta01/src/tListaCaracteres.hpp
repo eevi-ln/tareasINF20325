@@ -5,6 +5,7 @@
 
 #include <string>
 #include <iostream>
+using namespace std;
 
 //lista en base a arreglos
 class tListaCaracteres

@@ -53,7 +53,9 @@ tNodoParrafo* tDocumento::getOrCreatePar(int idParrafo)
 {
 	while(idParrafo > cantParrafos){
 		tParrafo parrafo;
+		
 		inicializarParrafo(parrafo, cantParrafos+1);
+		
 	}
 
 	tNodoParrafo* aux = head->next;

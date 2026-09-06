@@ -52,13 +52,12 @@ void tParrafo::reflowPush(tNodoLinea* Plinea){
             this->append(linea2);
         }
 
-        
         for(int i = Plinea->info.getSize()-1 ; i>=30; i--){
-                Plinea->next->info.moveToStart();
-                Plinea->info.moveToEnd();
-                Plinea->next->info.insert(Plinea->info.erase());
-                Plinea->info.moveToEnd();
-                Plinea->info.erase();
+            Plinea->next->info.moveToStart();
+            Plinea->info.moveToEnd();
+            Plinea->next->info.insert(Plinea->info.erase());
+            Plinea->info.moveToEnd();
+            Plinea->info.erase();
         }
 
         if(Plinea->next->info.getSize() > 30){
@@ -109,7 +108,7 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
 */
 void tParrafo::fusionarLineas(int nroL1, int nroL2){
     if(nroL1 == nroL2 || nroL1 < 1 || nroL2 < 1 || nroL1 > cantLineas || nroL2 > cantLineas) return;
-
+    
     tNodoLinea* L1 = headLinea->next;
     tNodoLinea* L2 = headLinea->next;
     tNodoLinea* aux;
@@ -127,6 +126,7 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
         L2 = L2->next;
     }
 
+    
     for(int i = 0; i<L2->info.getSize(); i++){
         L1->info.moveToEnd();
         L2->info.moveToStart();

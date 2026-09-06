@@ -243,7 +243,7 @@ bool tListaCaracteres::insert(char nChar)
 	}
 	else if(curr == listSize) return append(nChar);
 
-	for(int i = listSize; i >= curr; i++)
+	for(int i = listSize; i > curr; i--)
 	{
 		listArray[i] = listArray[i-1];
 	}
