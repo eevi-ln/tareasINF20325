@@ -119,7 +119,15 @@ void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
 		while(cursorLine->next !=  nullptr)
 		{
 			cursorLine = cursorLine->next;
-			outputFile << cursorLine->info.asString() << "\n";
+			for(int i = 0; i < cursorLine->info.getSize(); i++)
+			{
+				outputFile << cursorLine->info.at(i);
+				std::cout << cursorLine->info.at(i);
+			}
+			outputFile << '\n';
+			std::cout << '\n';
+//			outputFile << cursorLine->info.asString() << "\n";
+//			std::cout << cursorLine->info.asString() << "\n";
 		}
 	}
 
@@ -187,8 +195,11 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 		{
 			int p, l;
 			std::string text;
-			commandsFile >> p >> l >> text;
+			commandsFile >> p >> l;
 
+			commandsFile.ignore(1);
+			std::getline(commandsFile, text);
+		
 			std::cout << p << " " << l << " " << text << "\n";
 
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);

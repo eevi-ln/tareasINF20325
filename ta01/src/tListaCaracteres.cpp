@@ -354,6 +354,24 @@ void tListaCaracteres::clear()
 
 /* 
 * Resumen:
+*	Entrega el elemento en la posición dada de forma NO editable.
+*	Es decir, no entrega un puntero al elemento.
+*
+* Input:
+*	None.
+*
+* Output:
+* 	int
+*	pos : posición del elemento que se quiere acceder. 
+*/
+char tListaCaracteres::at(int pos) const
+{
+	if(pos < 0 || pos >= listSize) return '\0';
+	return listArray[pos];
+}
+
+/* 
+* Resumen:
 *	Entrega el tamaño actual del arreglo dinámico.
 *
 * Input:
@@ -362,7 +380,6 @@ void tListaCaracteres::clear()
 * Output:
 * 	int tamaño máximo actual.
 */
-
 int tListaCaracteres::getSize()
 {
 	return listSize;

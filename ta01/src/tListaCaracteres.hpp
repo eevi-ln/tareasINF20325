@@ -40,6 +40,7 @@ class tListaCaracteres
 		
 		void clear();				/*_*/
 
+		char at(int) const;			/*_*/
 		int getSize();				/*_*/
 		int getCapacity();			/*_*/
 		void print();
