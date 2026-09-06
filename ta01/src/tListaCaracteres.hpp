@@ -4,6 +4,7 @@
 #define DEFAULT_CAPACITY 1
 
 #include <string>
+#include <iostream>
 
 //lista en base a arreglos
 class tListaCaracteres
@@ -40,8 +41,11 @@ class tListaCaracteres
 
 		int getSize();				/*_*/
 		int getCapacity();			/*_*/
+		void print();
 
 		std::string asString();			/*_*/
+
+		tListaCaracteres& operator=(const tListaCaracteres& otra);
 };
 
 struct tNodoLinea
@@ -50,5 +54,7 @@ struct tNodoLinea
 	int linNum;
 	tListaCaracteres info;
 };
+
+
 
 #endif

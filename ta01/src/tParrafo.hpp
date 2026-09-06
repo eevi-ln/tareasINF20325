@@ -29,6 +29,10 @@ class tParrafo
 		void reflowPull(tNodoLinea*);			/*_*/
 		void fusionarLineas(int, int);			/*_*/
 
+		void print();
+
+		int getCantLineas();
+
 };
 
 struct tNodoParrafo
@@ -38,7 +42,5 @@ struct tNodoParrafo
 	int idParrafo;
 	tParrafo info;
 };
-
-void inicializarParrafo(tParrafo &parrafo , int idParrafo);	/*_*/
 
 #endif

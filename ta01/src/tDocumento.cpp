@@ -1,5 +1,7 @@
 #include "tDocumento.hpp"
+#include <iostream>
 
+//bool tDocumento::tDocumento()
 /* 
 * Resumen:
 * 	Inicializador por defecto. Deja todo vacio.
@@ -16,69 +18,19 @@ tDocumento::tDocumento()
 	head = tail = curr = new tNodoParrafo;
 }
 
-/* 
-* Resumen:
-* 	Mueve el curr al comienzo de la lista doblemente enlazada.
-*
-* Input:
-*	None.
-*
-* Output:
-*	None.
-*/
-void tDocumento::moveToStart()
-{
+void tDocumento::moveToPos(int pos){
 	curr = head;
-	pos = 1;
-}
-/* 
-* Resumen:
-* 	Avanza al siguiente tNodoParrafo de la lista doblemente
-*	enlazada. En caso de que ya esté en el último no hace nada.
-*
-* Input:
-*	None.
-*
-* Output:
-*	None.
-*/
-void tDocumento::moveToNext()
-{
-	if(curr->next == nullptr) return;
-	curr = curr->next;
-	pos++;
+	while(curr->next->idParrafo != pos){
+		curr = curr->next;
+	}
 }
 
-/* 
-* Resumen:
-*	Entrega el puntero al tNodoParrafo donde está el curr.
-*
-* Input:
-* 	None.
-*
-* Output:
-*	tNodoParrafo*
-*	Puntero al parrafo actual.
-*/
-tNodoParrafo* tDocumento::get() const
-{
-	return curr;
+int tDocumento::getCantParrafos(){
+	return cantParrafos;
 }
 
-/* 
-* Resumen:
-*	Entrega el puntero al head de la lista doblemente enlazada.
-*
-* Input:
-* 	None.
-*
-* Output:
-*	tNodoParrafo*
-*	Puntero al head.
-*/
-tNodoParrafo* tDocumento::getHead() const
-{
-	return head;
+tNodoParrafo* tDocumento::get() const{
+	return curr->next;
 }
 
 /* 
@@ -99,5 +51,44 @@ tNodoParrafo* tDocumento::getHead() const
 */
 tNodoParrafo* tDocumento::getOrCreatePar(int idParrafo)
 {
-//falta
+	while(idParrafo > cantParrafos){
+		tParrafo parrafo;
+		inicializarParrafo(parrafo, cantParrafos+1);
+	}
+
+	tNodoParrafo* aux = head->next;
+	while(aux->idParrafo != idParrafo){
+		aux = aux->next;
+	}
+	return aux;
 }
+
+void tDocumento::print(){
+	tNodoParrafo* aux = head->next;
+
+	for(int i = 0; i<cantParrafos; i++){
+		std::cout << "--------Parrafo " << aux->idParrafo << "---------" << std::endl;
+
+		aux->info.print();
+
+		if(aux->next != NULL){
+			aux = aux->next;
+		}
+	}
+}
+
+void tDocumento::inicializarParrafo(tParrafo &parrafo , int idParrafo_){
+    tNodoParrafo* nuevoParrafo = new tNodoParrafo;
+    nuevoParrafo->idParrafo = idParrafo_;
+    nuevoParrafo->info = parrafo;
+
+	tail->next = nuevoParrafo;
+	nuevoParrafo->next = NULL;
+	nuevoParrafo->prev = tail;
+	tail = nuevoParrafo;
+	cantParrafos++;
+}
+
+tNodoParrafo* tDocumento::getHead() const{
+	return head;
+};

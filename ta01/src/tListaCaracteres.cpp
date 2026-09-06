@@ -116,11 +116,10 @@ tListaCaracteres::~tListaCaracteres()
 */
 bool tListaCaracteres::moveToPos(int nPos)
 {
-	if(nPos < 0 ||
-	   nPos > listSize ||
-	   nPos >= maxSize) return false;
+	if(nPos < 0 || nPos > listSize || nPos >= maxSize) {
+		return false;
+	}
 	curr = nPos;
-
 	return true;
 }
 
@@ -299,13 +298,20 @@ char tListaCaracteres::erase()
 */
 bool tListaCaracteres::append(char nChar)
 {
-	moveToEnd();
+	
 	if(listSize == maxSize) 
 	{
 		if(!resize()) return false;
 	}
-	else listSize++;
+	
+	listSize++;
+	
+	/*
+	moveToEnd();
 	set(nChar);
+	*/
+	listArray[listSize-1] = nChar;
+	
 
 	return true;
 }
@@ -395,4 +401,30 @@ std::string tListaCaracteres::asString()
 	std::string result(listArray);
 
 	return result;
+}
+
+void tListaCaracteres::print(){
+	for(int i = 0; i<listSize; i++){
+		std::cout << listArray[i];
+	}
+	std::cout << std::endl;
+}
+
+tListaCaracteres& tListaCaracteres::operator=(const tListaCaracteres& otra) {
+    if (this == &otra) {
+        return *this;
+    }
+
+    delete[] listArray; 
+
+    this->listSize = otra.listSize;
+    this->maxSize = otra.maxSize;
+	this->curr = otra.curr;
+
+    this->listArray = new char[this->maxSize];
+    for (int i = 0; i < this->listSize; i++) {
+        this->listArray[i] = otra.listArray[i];
+    }
+
+    return *this;
 }

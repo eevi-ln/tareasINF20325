@@ -19,10 +19,16 @@ class tDocumento
 
 		void moveToStart();			/*_*/
 		void moveToNext();			/*_*/
+		void moveToPos(int);
+		int getCantParrafos();
 
 		tNodoParrafo* get() const;		/*_*/
 		tNodoParrafo* getHead() const;		/*_*/
 		tNodoParrafo* getOrCreatePar(int);	/*_*/
+
+		void inicializarParrafo(tParrafo&, int);
+
+		void print();
 
 		void clear();
 };
