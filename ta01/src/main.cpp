@@ -124,11 +124,11 @@ void exportPlainTxt(const tDocumento* doc, const std::string& outputPath)
 				outputFile << cursorLine->info.at(i);
 				std::cout << cursorLine->info.at(i);
 			}
-			outputFile << '\n';
+			if(cursorLine->next != nullptr) outputFile << '\n';
 			std::cout << '\n';
-//			outputFile << cursorLine->info.asString() << "\n";
-//			std::cout << cursorLine->info.asString() << "\n";
 		}
+		if(cursorPar != nullptr) outputFile << '\n';
+		std::cout << '\n';
 	}
 
 	outputFile.close();
