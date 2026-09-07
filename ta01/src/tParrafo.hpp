@@ -13,6 +13,7 @@ class tParrafo
 		int cantLineas;
 	public:
 		tParrafo();					/*_*/
+		~tParrafo();
 
 		tNodoLinea* getHead() const;			/*_*/
 		tNodoLinea* getLine(int) const;			/* */

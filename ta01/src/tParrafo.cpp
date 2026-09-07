@@ -15,6 +15,26 @@ tParrafo::tParrafo(){
 
 /* 
 * Resumen:
+* 	Destructor de parrafo, recorre todos los nodos liberando la memoria.
+* Input:
+* 	None.
+* Output:
+*	None.
+*/
+tParrafo::~tParrafo(){
+    tNodoLinea* aux = headLinea;
+    tNodoLinea* temp = aux;
+    while(aux != tailLinea){
+        aux = temp->next;
+        delete temp;
+        temp = aux;
+    }
+    delete temp;
+    aux = temp = headLinea = tailLinea = nullptr;
+}
+
+/* 
+* Resumen:
 * 	Devuelve un puntero al nodo headLinea de la lista.
 * Input:
 * 	None.
@@ -75,7 +95,7 @@ void tParrafo::append(const tListaCaracteres &linea){
 */
 void tParrafo::reflowPush(tNodoLinea* Plinea){
     if(Plinea->info.getSize() > 30){
-        if(Plinea->next == NULL){
+        if(Plinea->next == nullptr){
             tListaCaracteres linea2;
             this->append(linea2);
         }
@@ -105,7 +125,7 @@ void tParrafo::reflowPush(tNodoLinea* Plinea){
 *	None
 */
 void tParrafo::reflowPull(tNodoLinea* Plinea){
-    if(Plinea->info.getSize() < 30 && Plinea->next != NULL){
+    if(Plinea->info.getSize() < 30 && Plinea->next != nullptr){
         
         Plinea->next->info.moveToStart();
         while(Plinea->info.getSize() < 30 && Plinea->next->info.getSize() > 0){
@@ -117,10 +137,10 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
             tailLinea = Plinea;
             delete (tailLinea->next);
             cantLineas--;
-            tailLinea->next = NULL;
+            tailLinea->next = nullptr;
         }
         
-        if(Plinea->next != NULL){
+        if(Plinea->next != nullptr){
             
             this->reflowPull(Plinea->next);
         }
@@ -207,7 +227,7 @@ void tParrafo::print(){
         aux->info.print();
 
         
-        if(aux->next != NULL){
+        if(aux->next != nullptr){
             aux = aux->next;
         }
     }
