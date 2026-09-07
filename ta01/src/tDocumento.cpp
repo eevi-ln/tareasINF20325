@@ -33,9 +33,9 @@ tDocumento::tDocumento()
 tDocumento::~tDocumento()
 {
 	tNodoParrafo* aux = curr = head;
-	while(curr->sig != null)
+	while(curr->next != nullptr)
 	{
-		 curr = curr->sig;
+		 curr = curr->next;
 		 delete aux;
 		 aux = curr;
 	}
