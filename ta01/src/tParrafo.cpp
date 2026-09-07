@@ -233,3 +233,14 @@ void tParrafo::print(){
     }
 }
 
+tParrafo& operator=(const tParrafo& otra){
+    if (this == &otra) {
+        return *this;
+    }
+
+    this->headLinea = otra.headLinea;
+    this->tailLinea = otra.tailLinea;
+	this->cantLineas = otra.cantLineas;
+
+    return *this;
+}

@@ -25,6 +25,8 @@ class tParrafo
 
 		int getCantLineas();
 		void print();
+
+		tParrafo& operator=(const tParrafo& otra);
 };
 
 struct tNodoParrafo

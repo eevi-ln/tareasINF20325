@@ -4,7 +4,7 @@
 
 - 202573108-8 : Evi Lambert
 
-- 202573123-4 : Jesus Uzcanga
+- 202573123-1 : Jesus Uzcanga
 
 # Funcionamiento de nuestro código
 
@@ -20,7 +20,7 @@ Compilamos esta tarea con el `makefile` que se encuentra en la carpeta `src/`. 
 | Máquina | Sistema Operativo | Versión Compilador | Notas |
 | - | - | - | - |
 | MacBook Neo | macOS Tahoe 26.6.2 | g++ Apple clang 21.0.0 | None |
-| MacBook Air año | macOS ver en **sobre mi mac** | revisa en c++ --version | None |
+| MacBook Air 2020 | macOS Sonoma 14.8.7 | g++ Apple clang 16.0.0 | None |
 | PC Torre | Windows 10 | wsl c++ revisar  | None |
 | PC Torre | Debian version | revisar | Máquina virtual |
 | MacBook Pro Core 2 Duo 2019 | Elementary Linux | revisar | None |
