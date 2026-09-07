@@ -57,9 +57,16 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 			for(int j = 0; j < cantCaracteres; j++, bytesUsed++)
 				binFile.read(&contenido[j], sizeof(char));
 			
-			tListaCaracteres tempLine(contenido, len);
 
-			doc->getOrCreatePar(idParrafo)->info.append(&tempLine);
+			tListaCaracteres tempLine(contenido, len);
+//			std::0cout<<"test7\n";
+			tNodoParrafo* tempPar = doc->getOrCreatePar(idParrafo);
+//			std::cout << "test8\n";
+			tempPar->info.append(&tempLine);
+
+//			std::cout << "test9\n";
+
+//			doc->getOrCreatePar(idParrafo)->info.append(&tempLine);
 
 /*
 			std::cout << "idParrafo : " << idParrafo << "\n"

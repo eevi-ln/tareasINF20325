@@ -73,14 +73,27 @@ tNodoLinea* tParrafo::getLine(int pos) const{
 */
 void tParrafo::append(const tListaCaracteres *linea){
     tNodoLinea* nuevoNodo = new tNodoLinea;
+//    std::cout << "APPEND 1\n";
     nuevoNodo->next = NULL;
+
+//    std::cout << "APPEND 2\n";
     nuevoNodo->linNum = cantLineas+1;
 
 
+//    std::cout << "APPEND 3\n";
     nuevoNodo->info = *linea;
+
+//    std::cout << "APPEND 4\n";
+
+//    std::cout<<tailLinea->info.getSize()<<"\n";
+
+//    std::cout << "APPEND 5\n";
     tailLinea->next = nuevoNodo;
+
+//    std::cout << "APPEND 6\n";
     tailLinea = nuevoNodo;
     
+//    std::cout << "APPEND 7\n";
     cantLineas++;
 }
 
@@ -251,6 +264,7 @@ tParrafo& tParrafo::operator=(const tParrafo& otra){
     }
     delete temp;
 
+    headLinea = tailLinea =  new tNodoLinea;
     aux = otra.headLinea;
     for(int i = 0; i<otra.cantLineas; i++){
         tNodoLinea* nuevo = new tNodoLinea;
