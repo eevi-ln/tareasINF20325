@@ -17,7 +17,7 @@ class tParrafo
 
 		tNodoLinea* getHead() const;			/*_*/
 		tNodoLinea* getLine(int) const;			/* */
-		void append(const tListaCaracteres&);		/*_*/
+		void append(const tListaCaracteres*);		/*_*/
 
 		void reflowPush(tNodoLinea*);			/*_*/
 		void reflowPull(tNodoLinea*);			/*_*/

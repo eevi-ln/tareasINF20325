@@ -74,10 +74,13 @@ tNodoLinea* tParrafo::getLine(int pos) const{
 */
 void tParrafo::append(const tListaCaracteres *linea){
     tNodoLinea* nuevoNodo = new tNodoLinea;
+    nuevoNodo->next = NULL;
+    nuevoNodo->linNum = cantLineas+1;
+
+
     nuevoNodo->info = *linea;
     tailLinea->next = nuevoNodo;
     tailLinea = nuevoNodo;
-    nuevoNodo->linNum = cantLineas+1;
     
     cantLineas++;
 }
