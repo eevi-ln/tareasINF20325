@@ -72,9 +72,9 @@ tNodoLinea* tParrafo::getLine(int pos) const{
 * Output:
 *	None.
 */
-void tParrafo::append(const tListaCaracteres &linea){
+void tParrafo::append(const tListaCaracteres *linea){
     tNodoLinea* nuevoNodo = new tNodoLinea;
-    nuevoNodo->info = linea;
+    nuevoNodo->info = *linea;
     tailLinea->next = nuevoNodo;
     tailLinea = nuevoNodo;
     nuevoNodo->linNum = cantLineas+1;
@@ -99,7 +99,7 @@ void tParrafo::reflowPush(tNodoLinea* Plinea){
     if(Plinea->info.getSize() > 30){
         if(Plinea->next == nullptr){
             tListaCaracteres linea2;
-            this->append(linea2);
+            this->append(&linea2);
         }
         for(int i = Plinea->info.getSize()-1 ; i>=30; i--){
             Plinea->next->info.moveToStart();
@@ -235,7 +235,7 @@ void tParrafo::print(){
     }
 }
 
-tParrafo& operator=(const tParrafo& otra){
+tParrafo& tParrafo::operator=(const tParrafo& otra){
     if (this == &otra) {
         return *this;
     }

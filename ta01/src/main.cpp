@@ -60,7 +60,7 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 			tListaCaracteres tempLine = tListaCaracteres(contenido, len);
 
 			tNodoParrafo* tempParNode = doc->getOrCreatePar(idParrafo);
-			tempParNode->info.append(tempLine);
+			tempParNode->info.append(&tempLine);
 
 /*
 			std::cout << "idParrafo : " << idParrafo << "\n"
