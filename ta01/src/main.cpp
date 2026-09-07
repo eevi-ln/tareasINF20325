@@ -34,7 +34,7 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 //	std::cout << totalChunks << " " << chunkSize << "\n";
 	while(totalChunks--)
 	{
-		std::cout << "chunks left: " << totalChunks << "\n";
+//		std::cout << "chunks left: " << totalChunks << "\n";
 
 		int bytesUtiles;
 		binFile.read((char*)&bytesUtiles, sizeof(int));
@@ -209,11 +209,15 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			//std::cout << p << " " << l << " " << text << "\n";
 
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
+//			std::cout << "AAAAA XD \n";
+//			std::cout << "APPEND TEST" << nPar->info.getHead()->linNum<<"\n";
 			tNodoLinea* nLine = nPar->info.getLine(l);
 
 			char* cString = new char[text.length()];
 			for(size_t i = 0; i < text.length(); i++) cString[i] = text[i];
 			nLine->info.concat(cString, text.length());
+			
+			delete[] cString;
 
 			nPar->info.reflowPush(nLine);
 		}

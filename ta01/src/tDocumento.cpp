@@ -128,6 +128,7 @@ tNodoParrafo* tDocumento::getOrCreatePar(int idParrafo)
 		aux = aux->next;
 	}
 //	std::cout<<"test3\n";
+//	std::cout << idParrafo << " " << aux->idParrafo<< "\n";
 	return aux;
 }
 
@@ -145,7 +146,7 @@ tNodoParrafo* tDocumento::getOrCreatePar(int idParrafo)
 void tDocumento::inicializarParrafo(tParrafo &parrafo , int idParrafo_){
     tNodoParrafo* nuevoParrafo = new tNodoParrafo;
 
-	std::cout<<"test4\n";
+//	std::cout<<"test4\n";
 	nuevoParrafo->prev = nuevoParrafo->next = nullptr;
 
 
@@ -153,14 +154,14 @@ void tDocumento::inicializarParrafo(tParrafo &parrafo , int idParrafo_){
     nuevoParrafo->info = parrafo;
 
 
-	std::cout<<"test5\n";
+//	std::cout<<"test5\n";
 	tail->next = nuevoParrafo;
 	nuevoParrafo->next = NULL;
 	nuevoParrafo->prev = tail;
 	tail = nuevoParrafo;
 	cantParrafos++;
 
-	std::cout<<"test6\n";
+//	std::cout<<"test6\n";
 }
 
 /* 

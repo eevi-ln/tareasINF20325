@@ -56,10 +56,15 @@ tNodoLinea* tParrafo::getHead() const{
 */
 tNodoLinea* tParrafo::getLine(int pos) const{
     if(pos < 1 || pos > cantLineas) return nullptr;
+//    std::cout << "test1\n";
     tNodoLinea* aux = headLinea;
+//    std::cout<< headLinea->linNum<<"\n";
+//    std::cout << "test2\n";
     while(aux->linNum != pos){
+//    	std::cout << "test3\n";
         aux = aux->next;
     }
+//    std::cout << "test4\n";
     return aux;
 }
 
@@ -203,6 +208,8 @@ void tParrafo::fusionarLineas(int nroL1, int nroL2){
     }
 
     aux->next = L2->next;
+    if(L2 == tailLinea) tailLinea = aux;
+
     delete L2;
 
     for(int i = aux->linNum; i<cantLineas-1; i++){
@@ -265,12 +272,19 @@ tParrafo& tParrafo::operator=(const tParrafo& otra){
     delete temp;
 
     headLinea = tailLinea =  new tNodoLinea;
+
+    headLinea->next = nullptr;
+    headLinea->linNum = 0;
+
     aux = otra.headLinea;
     for(int i = 0; i<otra.cantLineas; i++){
         tNodoLinea* nuevo = new tNodoLinea;
         nuevo->linNum = aux->next->linNum;
         nuevo->info = aux->next->info;
+
+	    nuevo->next = nullptr;
         tailLinea->next = nuevo;
+
 
         aux = aux->next;
         tailLinea = tailLinea->next;
