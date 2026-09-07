@@ -14,18 +14,19 @@ class tDocumento
 		int cantParrafos;
 		
 	public:
-		tDocumento();				/*_*/
+		tDocumento();					/*_*/
+		~tDocumento();					/*_*/
 
-		void moveToPos(int);		/*_*/
-		int getCantParrafos();		/*_*/
+		void moveToPos(int);				/*_*/
+		int getCantParrafos();				/*_*/
 
-		tNodoParrafo* get() const;		/*_*/
-		tNodoParrafo* getHead() const;		/*_*/
-		tNodoParrafo* getOrCreatePar(int);	/*_*/
+		tNodoParrafo* get() const;			/*_*/
+		tNodoParrafo* getHead() const;			/*_*/
+		tNodoParrafo* getOrCreatePar(int);		/*_*/
 
-		void inicializarParrafo(tParrafo&, int);		/*_*/
+		void inicializarParrafo(tParrafo&, int);	/*_*/
 
-		void print();		/*_*/
+		void print();					/*_*/
 };
 
 #endif

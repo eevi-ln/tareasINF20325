@@ -20,6 +20,29 @@ tDocumento::tDocumento()
 
 /* 
 * Resumen:
+* 	Destructor de tDocuemnto, borra en cascada todos
+*	los tNodoParrafos que tiene almacenados en su lista
+*	doblemente enlazada.
+*
+* Input:
+* 	None.
+*
+* Output:
+*	None.
+*/
+tDocumento::~tDocumento()
+{
+	tNodoParrafo* aux = curr = head;
+	while(curr->sig != null)
+	{
+		 curr = curr->sig;
+		 delete aux;
+		 aux = curr;
+	}
+}
+
+/* 
+* Resumen:
 * 	Mueve el current a una posicion en especifico
 *
 * Input:
