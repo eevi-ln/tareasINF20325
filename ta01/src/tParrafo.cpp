@@ -32,7 +32,6 @@ tParrafo::~tParrafo(){
         temp = aux;
     }
     delete temp;
-    aux = temp = headLinea = tailLinea = nullptr;
 }
 
 /* 
@@ -253,8 +252,16 @@ tParrafo& tParrafo::operator=(const tParrafo& otra){
     delete temp;
     aux = temp = headLinea = tailLinea = nullptr;
 
-    this->headLinea = otra.headLinea;
-    this->tailLinea = otra.tailLinea;
+    aux = otra.headLinea;
+    for(int i = 0; i<otra.cantLineas; i++){
+        tNodoLinea* nuevo = new tNodoLinea;
+        nuevo->linNum = aux->next->linNum;
+        nuevo->info = aux->next->info;
+        tailLinea->next = nuevo;
+
+        aux = aux->next;
+        tailLinea = tailLinea->next;
+    }
 	this->cantLineas = otra.cantLineas;
 
     return *this;
