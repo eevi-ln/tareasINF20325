@@ -1,5 +1,5 @@
 CXX = g++
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -g
 
 all: main.cpp tDocumento.o tParrafo.o tListaCaracteres.o 
 	$(CXX) $(CFLAGS) $^ -o tarea1
@@ -19,6 +19,9 @@ clean:
 
 run:
 	./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/resultado.txt
+
+val:
+	valgrind --leaks-check=full --track-origins=yes ./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/resultado.txt
 
 compare:
 	diff ../archivos/resultado.txt restaurado.txt
