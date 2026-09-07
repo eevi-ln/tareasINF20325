@@ -250,7 +250,6 @@ tParrafo& tParrafo::operator=(const tParrafo& otra){
         temp = aux;
     }
     delete temp;
-    aux = temp = headLinea = tailLinea = nullptr;
 
     aux = otra.headLinea;
     for(int i = 0; i<otra.cantLineas; i++){
