@@ -21,7 +21,7 @@ run:
 	./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/resultado.txt
 
 val:
-	valgrind --leaks-check=full --track-origins=yes ./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/resultado.txt
+	valgrind --leak-check=full --track-origins=yes ./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/resultado.txt
 
 compare:
 	diff ../archivos/resultado.txt restaurado.txt
