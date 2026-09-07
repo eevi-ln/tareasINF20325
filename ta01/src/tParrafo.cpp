@@ -10,7 +10,9 @@
 */
 tParrafo::tParrafo(){
     headLinea = tailLinea = new tNodoLinea;
+    headLinea->next = nullptr;
     cantLineas = 0;
+    headLinea->linNum = 0;
 }
 
 /* 
