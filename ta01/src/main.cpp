@@ -57,10 +57,9 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 			for(int j = 0; j < cantCaracteres; j++, bytesUsed++)
 				binFile.read(&contenido[j], sizeof(char));
 			
-			tListaCaracteres tempLine = tListaCaracteres(contenido, len);
+			tListaCaracteres tempLine(contenido, len);
 
-			tNodoParrafo* tempParNode = doc->getOrCreatePar(idParrafo);
-			tempParNode->info.append(&tempLine);
+			doc->getOrCreatePar(idParrafo)->info.append(&tempLine);
 
 /*
 			std::cout << "idParrafo : " << idParrafo << "\n"
@@ -165,7 +164,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 	while(commandsFile)
 	{
 		commandsFile >> command;
-		std::cout << "linea : " << counter++ << " , " << command << " : ";
+		std::cout << "linea : " << counter++ << " , " << command << " : \n";
 		if(command == "GUARDAR")
 		{
 			if(commandsFile.eof())

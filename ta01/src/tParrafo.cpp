@@ -243,6 +243,16 @@ tParrafo& tParrafo::operator=(const tParrafo& otra){
         return *this;
     }
 
+    tNodoLinea* aux = headLinea;
+    tNodoLinea* temp = aux;
+    while(aux != tailLinea){
+        aux = temp->next;
+        delete temp;
+        temp = aux;
+    }
+    delete temp;
+    aux = temp = headLinea = tailLinea = nullptr;
+
     this->headLinea = otra.headLinea;
     this->tailLinea = otra.tailLinea;
 	this->cantLineas = otra.cantLineas;

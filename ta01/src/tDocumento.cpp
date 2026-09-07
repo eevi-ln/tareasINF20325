@@ -141,6 +141,9 @@ tNodoParrafo* tDocumento::getOrCreatePar(int idParrafo)
 */
 void tDocumento::inicializarParrafo(tParrafo &parrafo , int idParrafo_){
     tNodoParrafo* nuevoParrafo = new tNodoParrafo;
+	nuevoParrafo->prev = nuevoParrafo->next = nullptr;
+
+
     nuevoParrafo->idParrafo = idParrafo_;
     nuevoParrafo->info = parrafo;
 
