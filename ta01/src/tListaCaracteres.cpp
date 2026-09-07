@@ -51,8 +51,7 @@ tListaCaracteres::tListaCaracteres()
 *	Constructor con capacidad máxima inicial.
 *
 * Input:
-*	int
-*	iMaxSize : Capacidad máxima dada.
+*	int iMaxSize : Capacidad máxima dada.
 *
 * Output:
 *	None.
@@ -69,11 +68,9 @@ tListaCaracteres::tListaCaracteres(int iMaxSize)
 *	como un arreglo de caracteres dado.
 *
 * Input:
-*	const char*
-*	cString : Arreglo dinámico de caracteres.
+*	const char* cString : Arreglo dinámico de caracteres.
 *
-*	int
-*	len : Largo de cString, es la capacidad máxima inicial.
+*	int len : Largo de cString, es la capacidad máxima inicial.
 *
 * Output:
 *	None.
@@ -106,8 +103,7 @@ tListaCaracteres::~tListaCaracteres()
 *	Intenta mover el curr a la posición dada.
 *
 * Input:
-*	int
-*	nPos : nueva posición.
+*	int nPos : nueva posición.
 *
 * Output:
 *	bool
@@ -140,7 +136,7 @@ void tListaCaracteres::moveToStart()
 
 /* 
 * Resumen:
-*	Mueve curr a posición listSize.
+*	Mueve curr a posición listSize-1.
 *
 * Input:
 *	None.
@@ -191,8 +187,7 @@ void tListaCaracteres::moveNext()
 *	None.
 *
 * Output:
-*	char
-*	Caracter en la posición del curr.
+*	char, caracter en la posición del curr.
 */
 char tListaCaracteres::get() const
 {
@@ -226,8 +221,7 @@ void tListaCaracteres::set(char nChar)
 *	llamar append(nChar)
 *
 * Input:
-*	char
-*	nChar : Caracter a insertar.
+*	char nChar : Caracter a insertar.
 *
 * Output:
 *	bool
@@ -264,8 +258,7 @@ bool tListaCaracteres::insert(char nChar)
 *	None.
 *
 * Output:
-*	char
-*	Retorna el valor eliminado.
+*	char, retorna el valor eliminado.
 */
 char tListaCaracteres::erase()
 {
@@ -291,10 +284,10 @@ char tListaCaracteres::erase()
 *	suficiente.
 *
 * Input:
-*	char
-*	nChar : Caracter a agregar
+*	char nChar : Caracter a agregar
 *
 * Output:
+*	bool
 *	true  : Logró agregar al elemento.
 *	false : Sólo ocurre en el caso que falle la solicitud del
 *	bloque de memoria internamente en el resize.
@@ -310,7 +303,6 @@ bool tListaCaracteres::append(char nChar)
 	listSize++;
 	listArray[listSize-1] = nChar;
 	
-
 	return true;
 }
 
@@ -318,15 +310,13 @@ bool tListaCaracteres::append(char nChar)
 * Resumen:
 *	Agrega el contenido del cstring al final de la linea.
 *	Hace uso de la función append, por ende está
-*	implemente implementada la revisión de tamaño máximo,
+*	simplemente implementada la revisión de tamaño máximo,
 *	y el resize se hace cuantas veces sea necesaio.
 *
 * Input:
-*	const char*
-*	cString : Arreglo dinámico de caracteres.
+*	const char* cString : Arreglo dinámico de caracteres.
 *
-*	int
-*	len : Largo de cString dado
+*	int len : Largo de cString dado
 *
 * Output:
 *	None.
@@ -358,11 +348,10 @@ void tListaCaracteres::clear()
 *	Es decir, no entrega un puntero al elemento.
 *
 * Input:
-*	None.
+*	int pos : posición del elemento que se quiere acceder. 
 *
 * Output:
-* 	int
-*	pos : posición del elemento que se quiere acceder. 
+* 	char, caracter en la posicion pedida.
 */
 char tListaCaracteres::at(int pos) const
 {
@@ -378,7 +367,7 @@ char tListaCaracteres::at(int pos) const
 *	None.
 *
 * Output:
-* 	int tamaño máximo actual.
+* 	int, tamaño actual.
 */
 int tListaCaracteres::getSize()
 {
@@ -393,7 +382,7 @@ int tListaCaracteres::getSize()
 *	None.
 *
 * Output:
-* 	int capacitdad máxima actual.
+* 	int, capacitdad máxima actual.
 */
 int tListaCaracteres::getCapacity()
 {
@@ -418,6 +407,16 @@ std::string tListaCaracteres::asString()
 	return result;
 }
 
+/* 
+* Resumen:
+*	Imprime en pantalla toda la linea, usado para debugueo.
+*
+* Input:
+*	None.
+*
+* Output:
+*	None.
+*/
 void tListaCaracteres::print(){
 	for(int i = 0; i<listSize; i++){
 		if(i == curr){
@@ -429,6 +428,18 @@ void tListaCaracteres::print(){
 	std::cout << std::endl;
 }
 
+/* 
+* Resumen:
+*	Sobreescritura del operator '=', crea una
+*	lista de caracteres igual a otra linea dada
+*	y la retorna.
+*
+* Input:
+*	const tListaCaracteres& otra: linea a copiar.
+*
+* Output:
+*	tListaCaracteres, nueva linea igual a otra.
+*/
 tListaCaracteres& tListaCaracteres::operator=(const tListaCaracteres& otra) {
     if (this == &otra) {
         return *this;

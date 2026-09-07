@@ -11,26 +11,21 @@ class tDocumento
 		tNodoParrafo* tail;
 		tNodoParrafo* curr;
 
-		int pos;
 		int cantParrafos;
 		
 	public:
-		tDocumento();				/* */
+		tDocumento();				/*_*/
 
-		void moveToStart();			/*_*/
-		void moveToNext();			/*_*/
-		void moveToPos(int);
-		int getCantParrafos();
+		void moveToPos(int);		/*_*/
+		int getCantParrafos();		/*_*/
 
 		tNodoParrafo* get() const;		/*_*/
 		tNodoParrafo* getHead() const;		/*_*/
 		tNodoParrafo* getOrCreatePar(int);	/*_*/
 
-		void inicializarParrafo(tParrafo&, int);
+		void inicializarParrafo(tParrafo&, int);		/*_*/
 
-		void print();
-
-		void clear();
+		void print();		/*_*/
 };
 
 #endif

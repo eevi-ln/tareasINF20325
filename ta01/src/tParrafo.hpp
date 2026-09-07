@@ -9,18 +9,11 @@ class tParrafo
 	private:
 		tNodoLinea* headLinea;			
 		tNodoLinea* tailLinea;
-		tNodoLinea* curr;
 
-		int pos;
 		int cantLineas;
-
 	public:
 		tParrafo();					/*_*/
 
-		void moveToStart();				/*_*/
-		void moveToNext();				/*_*/
-
-		tNodoLinea* get() const;			/*_*/
 		tNodoLinea* getHead() const;			/*_*/
 		tNodoLinea* getLine(int) const;			/* */
 		void append(const tListaCaracteres&);		/*_*/
@@ -29,10 +22,8 @@ class tParrafo
 		void reflowPull(tNodoLinea*);			/*_*/
 		void fusionarLineas(int, int);			/*_*/
 
-		void print();
-
 		int getCantLineas();
-
+		void print();
 };
 
 struct tNodoParrafo

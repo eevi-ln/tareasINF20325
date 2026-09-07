@@ -160,12 +160,12 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 
 	if(!commandsFile.is_open()) return;
 
-	int counter = 1;
+	//int counter = 1;
 	std::string command = "";
 	while(commandsFile)
 	{
 		commandsFile >> command;
-		std::cout << "linea : " << counter++ << " , " << command << " : ";
+		//std::cout << "linea : " << counter++ << " , " << command << " : ";
 		if(command == "GUARDAR")
 		{
 			if(commandsFile.eof())
@@ -187,7 +187,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 		{
 			int p, l1, l2;
 			commandsFile >> p >> l1 >> l2;
-			std::cout << p << " " << l1 << " " << l2 << endl;
+			//std::cout << p << " " << l1 << " " << l2 << endl;
 
 			doc->getOrCreatePar(p)->info.fusionarLineas(l1, l2);
 		}
@@ -200,7 +200,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			commandsFile.ignore(1);
 			std::getline(commandsFile, text);
 		
-			std::cout << p << " " << l << " " << text << "\n";
+			//std::cout << p << " " << l << " " << text << "\n";
 
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);
@@ -218,7 +218,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 
 			commandsFile >> p >> l >> c >> x;
 
-			std::cout << p << " " << l << " " << c << " " << x << "\n";
+			//std::cout << p << " " << l << " " << c << " " << x << "\n";
 
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);
@@ -233,7 +233,7 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 			int p, l, c;
 			commandsFile >> p >> l >> c;
 
-			std::cout << p << " " << l << " " << c << "\n";
+			//std::cout << p << " " << l << " " << c << "\n";
 
 			tNodoParrafo* nPar = doc->getOrCreatePar(p);
 			tNodoLinea* nLine = nPar->info.getLine(l);

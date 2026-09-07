@@ -18,7 +18,7 @@ clean:
 	rm -f *.o *.swp *.pch *.out *.swp main tarea1 *.gch restaurado.txt
 
 run:
-	./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/result.txt
+	./tarea1 ../archivos/documento.bin ../archivos/comandosFix.txt ../archivos/resultado.txt
 
 compare:
 	diff ../archivos/resultado.txt restaurado.txt

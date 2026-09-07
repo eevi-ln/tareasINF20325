@@ -43,9 +43,10 @@ class tListaCaracteres
 		char at(int) const;			/*_*/
 		int getSize();				/*_*/
 		int getCapacity();			/*_*/
-		void print();
 
 		std::string asString();			/*_*/
+
+		void print();
 
 		tListaCaracteres& operator=(const tListaCaracteres& otra);
 };
