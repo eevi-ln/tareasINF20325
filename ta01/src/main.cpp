@@ -34,7 +34,7 @@ bool loadBinaryChunks(tDocumento* doc, const std::string& binPath)
 //	std::cout << totalChunks << " " << chunkSize << "\n";
 	while(totalChunks--)
 	{
-//		std::cout << "chunks left: " << totalChunks << "\n";
+		std::cout << "chunks left: " << totalChunks << "\n";
 
 		int bytesUtiles;
 		binFile.read((char*)&bytesUtiles, sizeof(int));
@@ -160,12 +160,12 @@ void processCommands(tDocumento* doc, const std::string& commandsPath, const std
 
 	if(!commandsFile.is_open()) return;
 
-	//int counter = 1;
+	int counter = 1;
 	std::string command = "";
 	while(commandsFile)
 	{
 		commandsFile >> command;
-		//std::cout << "linea : " << counter++ << " , " << command << " : ";
+		std::cout << "linea : " << counter++ << " , " << command << " : ";
 		if(command == "GUARDAR")
 		{
 			if(commandsFile.eof())
