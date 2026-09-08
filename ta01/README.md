@@ -19,8 +19,7 @@ Compilamos esta tarea con el `makefile` que se encuentra en la carpeta `src/`. 
 
 | Máquina | Sistema Operativo | Versión Compilador | Notas |
 | - | - | - | - |
-| MacBook Neo | macOS Tahoe 26.6.2 | g++ Apple clang 21.0.0 | None |
-| MacBook Air 2020 | macOS Sonoma 14.8.7 | g++ Apple clang 16.0.0 | None |
-| PC Torre | Windows 10 | wsl c++ revisar  | None |
-| PC Torre | Debian version | revisar | Máquina virtual |
-| MacBook Pro Core 2 Duo 2019 | Elementary Linux | revisar | None |
+| MacBook Neo | macOS Tahoe 26.6.2 | g++ Apple clang 21.0.0 | No funciona valgrind |
+| MacBook Air 2020 | macOS Sonoma 14.8.7 | g++ Apple clang 16.0.0 | No funciona valgrind |
+| PC Torre | Debian por wsl en Windows 10 | g++ Debian 14.2.0-19 | None |
+| MacBook Pro Core 2 Duo 2019 | Elementary Linux | g++ Ubuntu 7.5.0-3 | None |
