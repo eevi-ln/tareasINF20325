@@ -56,15 +56,10 @@ tNodoLinea* tParrafo::getHead() const{
 */
 tNodoLinea* tParrafo::getLine(int pos) const{
     if(pos < 1 || pos > cantLineas) return nullptr;
-//    std::cout << "test1\n";
     tNodoLinea* aux = headLinea;
-//    std::cout<< headLinea->linNum<<"\n";
-//    std::cout << "test2\n";
     while(aux->linNum != pos){
-//    	std::cout << "test3\n";
         aux = aux->next;
     }
-//    std::cout << "test4\n";
     return aux;
 }
 
@@ -78,27 +73,19 @@ tNodoLinea* tParrafo::getLine(int pos) const{
 */
 void tParrafo::append(const tListaCaracteres *linea){
     tNodoLinea* nuevoNodo = new tNodoLinea;
-//    std::cout << "APPEND 1\n";
     nuevoNodo->next = NULL;
 
-//    std::cout << "APPEND 2\n";
     nuevoNodo->linNum = cantLineas+1;
 
 
-//    std::cout << "APPEND 3\n";
     nuevoNodo->info = *linea;
 
-//    std::cout << "APPEND 4\n";
 
-//    std::cout<<tailLinea->info.getSize()<<"\n";
 
-//    std::cout << "APPEND 5\n";
     tailLinea->next = nuevoNodo;
 
-//    std::cout << "APPEND 6\n";
     tailLinea = nuevoNodo;
     
-//    std::cout << "APPEND 7\n";
     cantLineas++;
 }
 
@@ -179,7 +166,7 @@ void tParrafo::reflowPull(tNodoLinea* Plinea){
 *	None.
 */
 void tParrafo::fusionarLineas(int nroL1, int nroL2){
-    if(nroL1 == nroL2 || nroL1 < 1 || nroL2 < 1 || nroL1 > cantLineas || nroL2 > cantLineas) { std::cout << " test 0 "; return;}
+    if(nroL1 == nroL2 || nroL1 < 1 || nroL2 < 1 || nroL1 > cantLineas || nroL2 > cantLineas) return;
     
     tNodoLinea* L1 = headLinea->next;
     tNodoLinea* L2 = headLinea->next;
