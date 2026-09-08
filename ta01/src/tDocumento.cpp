@@ -39,6 +39,7 @@ tDocumento::~tDocumento()
 		 delete aux;
 		 aux = curr;
 	}
+	delete aux;
 }
 
 /* 
