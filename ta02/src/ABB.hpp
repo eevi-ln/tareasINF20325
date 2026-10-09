@@ -1,0 +1,28 @@
+#ifndef ABB_HPP
+#define ABB_HPP
+
+struct tNodoABB{
+    int id;
+    Enemigo e;
+    tNodoABB* izq;
+    tNodoABB* der;
+};
+
+class tABB { /* Bestiario (por ID) */
+    public:
+    tABB();
+    ~tABB();
+    bool insertar(const Enemigo &dato); /* clave = dato.id; false si ya existia */
+    bool buscar(int id, Enemigo &out) const;
+    bool vacio() const; /* true si numNodos == 0 */
+    
+    int tamanio () const;
+    void inOrden(ostream &salida) const; /* usa operator << de Enemigo */
+    void clear(); /* recursivo en post -orden (arboles <= 1000 nodos) */
+
+    private:
+    tNodoABB *raiz;
+    int numNodos;
+}
+
+#endif
