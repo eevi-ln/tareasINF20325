@@ -1,0 +1,1 @@
+En este directorio podemos implementar cada función de manera más modular para facilitar un testeo sin la tarea entera terminada.
