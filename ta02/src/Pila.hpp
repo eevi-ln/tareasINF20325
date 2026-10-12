@@ -6,6 +6,8 @@ struct tNodoPila{
     tNodoPila* sig;
 };
 
+tNodoPila::tNodoPila(const Carta&);
+
 class tPila { /* Mazo y Descarte (LIFO , lista enlazada) */
     public:
     tPila();

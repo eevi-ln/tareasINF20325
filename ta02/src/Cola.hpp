@@ -6,6 +6,8 @@ struct tNodoCola{
     tNodoCola* sig;
 };
 
+tNodoCola::tNodoCola(const Enemigo&);
+
 class tCola { /* Horda de enemigos (FIFO , lista enlazada) */
     public:
 
