@@ -2,7 +2,7 @@
 #define COLA_HPP
 
 struct tNodoCola{
-    Enemigo e;
+    Enemigo dato;
     tNodoCola* sig;
 };
 

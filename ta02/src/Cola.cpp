@@ -1,17 +1,64 @@
 #include "Cola.hpp"
 #include <iostream>
 
-using namespace std;
+tNodoCola::tNodoCola(const Enemigo& e) : dato{e}, sig{nullptr} {}
 
-tCola::tCola();
-tCola::~tCola();
+tCola::tCola() : frente{nullptr}, fin{nullptr}, tam{0} {}
 
-void tCola:: encolar(const Enemigo &dato);
-Enemigo tCola::desencolar (); /* pre: !vacia() */
+tCola::~tCola() { clear(); }
 
-Enemigo tCola::frenteValue () const;/* pre: !vacia (); copia */
-Enemigo& tCola::frenteRef (); /* pre: !vacia(); permite modificar el frente */
+void tCola:: encolar(const Enemigo &dato)
+{
+	tNodoCola* aux = new tNodoCola(dato);
 
-bool tCola::vacia() const;
-int tCola::tamanio () const;
-void tCola::clear();
+	fin->sig = aux;
+	fin = aux;
+
+	tam++;
+}
+
+Enemigo tCola::desencolar()		/* pre: !vacia() */
+{
+	tNodoCola* aux = frente;
+
+	frente = frente->sig;
+	Enemigo resultado = aux->dato;
+
+	delete aux;
+
+	tam--;
+	return resultado;
+}
+
+Enemigo tCola::frenteValue() const	/* pre: !vacia (); copia */
+{
+	return frente->dato;
+}
+
+Enemigo* tCola::frenteRef()		/* pre: !vacia(); permite modificar el frente */
+{
+	return frente;
+}
+
+bool tCola::vacia() const
+{
+	return tam < 1;
+}
+
+int tCola::tamanio() const
+{
+	return tam;
+}
+
+void tCola::clear()
+{
+	tNodoCola* aux;
+	while(frente != nullptr)
+	{
+		aux = frente->sig;
+		delete frente;
+		frente = aux;
+	}
+
+	tam = 0;
+}

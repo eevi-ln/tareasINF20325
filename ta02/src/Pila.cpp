@@ -1,6 +1,8 @@
 #include "Pila.hpp"
 
-tPila::tPila() tam{0}, tope{nullptr} {}
+tNodoPila::tNodoPila(const Carta& c) : dato{c}, sig{nullptr} {}
+
+tPila::tPila() : tam{0}, tope{nullptr} {}
 
 tPila::~tPila() { clear(); }
 
@@ -34,7 +36,7 @@ Carta tPila::topValue() const
 
 bool tPila::vacia() const
 {
-	return tam >= 1;
+	return tam < 1;
 }
 
 int tPila::tamanio () const
