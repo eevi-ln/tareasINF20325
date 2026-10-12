@@ -4,7 +4,7 @@
 struct tNodoAVL{
     int id;
     Carta c;
-    int factorEquilibrio;
+    int altura;
     tNodoAVL* izq;
     tNodoAVL* der;
 }
@@ -23,6 +23,7 @@ class tAVL { /* Grimorio (balanceo estricto) */
 
     private:
     tNodoAVL *raiz;
+    int numNodos;
 
     int altura(tNodoAVL *n) const;
     int factorBalance(tNodoAVL *n) const;
