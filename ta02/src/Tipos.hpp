@@ -1,30 +1,36 @@
 #ifndef TIPOS_HPP
 #define TIPOS_HPP
 
-using namespace std;
+#include <iostream>
 
 struct Carta{
     int id;
-    char[32] nombre;
+    char nombre[32];
     int coste;
     int ataque;
     enum efecto{
         NINGUNO, FUEGO, HIELO, VENENO, CURACION
     };
+
+    Carta(){
+        id = 0;
+    }
+
+    Carta(int i){
+        id = i;
+    }
 };
 
 struct Enemigo{
     int id;
-    char[32] nombre;
+    char nombre[32];
     int vida;
     int ataque;
     int vidaActual;
 
-    ostream& operator<<(ostream& os, const Enemigo& e){
-        os << e.id << " " << e.nombre << " " << e.vida << " " << e.ataque;
-        return os;
-    }
 };
+
+std::ostream& operator<<(std::ostream& os, const Enemigo& e);
 
 
 #endif

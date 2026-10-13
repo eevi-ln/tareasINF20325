@@ -35,9 +35,9 @@ Enemigo tCola::frenteValue() const	/* pre: !vacia (); copia */
 	return frente->dato;
 }
 
-Enemigo* tCola::frenteRef()		/* pre: !vacia(); permite modificar el frente */
+Enemigo& tCola::frenteRef()		/* pre: !vacia(); permite modificar el frente */
 {
-	return frente;
+	return frente->dato;
 }
 
 bool tCola::vacia() const

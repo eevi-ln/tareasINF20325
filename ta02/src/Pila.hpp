@@ -1,12 +1,14 @@
 #ifndef TPILA_HPP
 #define TPILA_HPP
 
+#include "Tipos.hpp"
+
 struct tNodoPila{
     Carta dato;
     tNodoPila* sig;
-};
 
-tNodoPila::tNodoPila(const Carta&);
+    tNodoPila(const Carta& C);
+};
 
 class tPila { /* Mazo y Descarte (LIFO , lista enlazada) */
     public:
@@ -22,8 +24,9 @@ class tPila { /* Mazo y Descarte (LIFO , lista enlazada) */
     void clear();
 
     private:
-    tNodoPila *tope;
     int tam;
+    tNodoPila *tope;
+    
 };
 
 #endif

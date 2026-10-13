@@ -1,23 +1,30 @@
-CXX= g++
-CPPFLAGS= -Wall -Wextra -std=c++11
+CXX = g++
+CPPFLAGS = -Wall -Wextra -std=c++11
 
-all: main.cpp Pila.o Cola.o ABB.o AVL.o Juego.o Tipo.hpp
-	$(CXX) $^ -o $(CPPFLAGS) $@
+all: main.cpp Pila.o Cola.o ABB.o AVL.o Juego.o Tipos.o
+	$(CXX) $(CPPFLAGS) $^ -o tarea2
 
-Pila: Pila.cpp Pila.hpp
-	$(CXX) $(CPPFLAGS) -c $^
+pruebas: zpruebas.cpp Pila.o Cola.o ABB.o AVL.o Juego.o Tipos.o
+	$(CXX) $(CPPFLAGS) $^ -o tarea2
 
-Cola: Cola.cpp Cola.hpp
-	$(CXX) $(CPPFLAGS) -c $^
+Pila.o: Pila.cpp Pila.hpp
+	$(CXX) $(CPPFLAGS) -c $< -o $@
 
-ABB: ABB.cpp ABB.hpp
-	$(CXX) $(CPPFLAGS) -c $^
+Cola.o: Cola.cpp Cola.hpp
+	$(CXX) $(CPPFLAGS) -c $< -o $@
 
-AVL: AVL.cpp AVL.hpp
-	$(CXX) $(CPPFLAGS) -c $^
+ABB.o: ABB.cpp ABB.hpp
+	$(CXX) $(CPPFLAGS) -c $< -o $@
 
-Juego: Juego.cpp Juego.hpp
-	$(CXX) $(CPPFLAGS) -c $^
+AVL.o: AVL.cpp AVL.hpp
+	$(CXX) $(CPPFLAGS) -c $< -o $@
+
+Juego.o: Juego.cpp Juego.hpp
+	$(CXX) $(CPPFLAGS) -c $< -o $@
+
+Tipos.o: Tipos.cpp Tipos.hpp
+	$(CXX) $(CPPFLAGS) -c $< -o $@
+
 
 .PHONY: clean
 clean:

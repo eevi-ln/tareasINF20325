@@ -62,9 +62,10 @@ bool tABB::buscar(int id, Enemigo &out) const{
     tNodoABB* curr = raiz;
 
     while(curr != nullptr){
-        if(curr->info == item){
+        if(curr->id == id){
+            out = curr->e;
             return true;
-        }else if(item < curr->info){
+        }else if(id < curr->id){
             curr = curr->izq;
         }else{
             curr = curr->der;
@@ -84,11 +85,11 @@ int tABB::tamanio () const{
 
 void tABB::inOrden(ostream &salida) const{
     if(raiz != nullptr){
-        inOrdenHelp(raiz, salida)
+        inOrdenHelp(raiz, salida);
     }
 }
 
-void tABB::inOrdenHelp(tNodoABB* n, ostream &salida){
+void tABB::inOrdenHelp(tNodoABB* n, ostream &salida) const{
     if(n->izq != nullptr){
         inOrdenHelp(n->izq, salida);
     }
@@ -103,7 +104,7 @@ void tABB::inOrdenHelp(tNodoABB* n, ostream &salida){
 
 void tABB::clear(){
     clearHelp(raiz);
-    Nelementos = 0;
+    numNodos = 0;
     raiz = nullptr;
 }
 

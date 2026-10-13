@@ -1,12 +1,15 @@
 #ifndef COLA_HPP
 #define COLA_HPP
 
+#include "Tipos.hpp"
+
 struct tNodoCola{
     Enemigo dato;
     tNodoCola* sig;
+
+    tNodoCola(const Enemigo&);
 };
 
-tNodoCola::tNodoCola(const Enemigo&);
 
 class tCola { /* Horda de enemigos (FIFO , lista enlazada) */
     public:

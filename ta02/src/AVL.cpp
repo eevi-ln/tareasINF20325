@@ -1,5 +1,6 @@
 #include "AVL.hpp"
 #include <iostream>
+#include <algorithm>
 
 tAVL::tAVL(){
     raiz = nullptr;
@@ -20,13 +21,13 @@ bool tAVL::insertar(const Carta &c){
         raiz->izq = nullptr;
         raiz->c = c;
         raiz->id = id;
-        raiz->altura = 0;
+        raiz->altura = 1;
         numNodos++;
         return false;
     }
 
     while(true){
-        if(item < curr->info){
+        if(id < curr->id){
             if(curr->izq != nullptr){
                 curr = curr->izq;
             }else{
@@ -36,9 +37,10 @@ bool tAVL::insertar(const Carta &c){
                 curr->izq->c = c;
                 curr->izq->id = id;
                 numNodos++;
+                actualizarAlturas(raiz, curr->izq);
                 return true;
             }
-        }else if(item > curr->info){
+        }else if(id > curr->id){
             if(curr->der != nullptr){
                 curr = curr->der;
             }else{
@@ -48,6 +50,7 @@ bool tAVL::insertar(const Carta &c){
                 curr->der->c = c;
                 curr->der->id = id;
                 numNodos++;
+                actualizarAlturas(raiz, curr->der);
                 return true;
             }
         }else{
@@ -56,26 +59,81 @@ bool tAVL::insertar(const Carta &c){
     }
 }
 
-bool tAVL::buscar(int id, Carta &out) const;
+//bool tAVL::buscar(int id, Carta &out) const;
 
-void tAVL::guardarRecorridos(ostream &salida) const;
+//void tAVL::guardarRecorridos(ostream &salida) const;
 
-void tAVL::clear();
+void tAVL::clear(){
+    clearHelp(raiz);
+    numNodos = 0;
+    raiz = nullptr;
+}
 
-
-void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin){
-    if(inicio == fin){
+void tAVL::clearHelp(tNodoAVL* n){
+        if(n == nullptr){
         return;
     }
+    clearHelp(n->der);
+    clearHelp(n->izq);
 
-
+    delete n;
 }
 
 
-int tAVL::altura(tNodoAVL *n) const;
-int tAVL::factorBalance(tNodoAVL *n) const;
+//void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin);
 
-tNodoAVL* tAVL::rotDer(tNodoAVL *n); 
-tNodoAVL* tAVL::rotIzq(tNodoAVL *n);
-tNodoAVL* tAVL::rotIzqDer(tNodoAVL *n);
-tNodoAVL* tAVL::rotDerIzq(tNodoAVL *n);
+void tAVL::actualizarAlturas(tNodoAVL* inicio, tNodoAVL* fin){
+    if(fin->id == inicio->id){
+        fin->altura = 1;
+        return;
+    }
+
+    if(fin->id > inicio->id){
+        actualizarAlturas(inicio->der, fin);
+    }else{
+        actualizarAlturas(inicio->izq, fin);
+    }
+
+    if(inicio->der == nullptr){
+        inicio->altura = inicio->izq->altura +1;
+    }else if(inicio->izq == nullptr){
+        inicio->altura = inicio->der->altura +1;
+    }else{
+        
+        inicio->altura = std::max(inicio->der->altura, inicio->izq->altura) +1;
+    }
+}
+
+void tAVL::print(){
+    printHelp(raiz, 0);
+}
+
+void tAVL::printHelp(tNodoAVL* n, int nivel){
+    if(n == nullptr) return;
+    printHelp(n->der, nivel+1);
+
+    for(int i = 0; i<4*nivel; i++){
+        std::cout << "_";
+    }
+    std::cout << n->id << "(" << n->altura << ")";
+    if(n->der != nullptr && n->izq != nullptr){
+        std::cout << "<";
+    }else if(n->der != nullptr && n->izq == nullptr){
+        std::cout << "↗";
+    }else if(n->der == nullptr && n->izq != nullptr){
+        std::cout << "↘";
+    }
+    std::cout << std::endl;
+
+    printHelp(n->izq, nivel+1);
+}
+
+int tAVL::altura(tNodoAVL *n) const{
+    return n->altura;
+}
+//int tAVL::factorBalance(tNodoAVL *n) const;
+
+//tNodoAVL* tAVL::rotDer(tNodoAVL *n); 
+//tNodoAVL* tAVL::rotIzq(tNodoAVL *n);
+//tNodoAVL* tAVL::rotIzqDer(tNodoAVL *n);
+//tNodoAVL* tAVL::rotDerIzq(tNodoAVL *n);
