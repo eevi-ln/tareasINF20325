@@ -9,6 +9,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <string>
+#include <sstream>
 
 using namespace std;
 
@@ -24,6 +25,12 @@ const std::string HEADERS[] 	= { "ID|NOMBRE|COSTE|ATAQUE|EFECTO",
 				    "ID|NOMBRE|VIDA|ATAQUE",
 				    "ID",
 				    "ID"};
+
+void toMayus(std::string* s)
+{
+	for(int i = 0; i < s->length(); i++)
+		s->at(i) -= ((s->at(i) >= 'a' && s->at(i) <= 'z') ? ('a'-'A') : 0);
+}
 
 int count(const std::string* s, char c)
 {
@@ -303,6 +310,64 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 	return true;
 }
 
+bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tPila* mazo, tPila* descarte, tCola* horda)
+{
+	std::fstream comandos(*path, std::ios::in);
+	int i = 0;
+
+	if(!comandos.is_open())
+	{ std::cerr << "archivo inexistente"; return error(i); }
+
+	std::string comando;
+	std::string parametro;
+	std::string stringLine;
+	while(!comandos.eof())
+	{
+		std::getline(comandos, stringLine, '\n');
+		std::istringstream streamLine(input);
+
+		streamLine >> comando;
+		toMayus(*comando);
+		if(comando == "ROBAR")
+		{
+			
+		}
+		else if(commando == "JUGAR")
+		{
+
+		}
+		else if(commando == "DESCARTAR")
+		{
+
+		}
+		else if(commando == "ATACAR")
+		{
+
+		}
+		else if(commando == "IMPRIMIR_MANO")
+		{
+
+		}
+		else if(commando == "IMPRIMIR_BESTIARIO")
+		{
+
+		}
+		else if(commando == "IMPRIMIR_AVL")
+		{
+
+		}
+		else if(commando == "GUARDAR")
+		{
+
+		}
+		else
+		{
+			std::cerr << "Comando desconocido\n";
+
+
+	}
+}
+
 int main(int argc, char* argv[])
 {
 	if(argc < 3)
@@ -321,9 +386,11 @@ int main(int argc, char* argv[])
 	tAVL grimorio;
 	tABB bestiario;
 	tPila mazo;
+	tPila descarte;
 	tCola horda;
 
 	if(!cargarInicio(&inicio, &grimorio, &bestiario, &mazo, &horda)) return 2;
+	if(!cargarComandos(&comandos, &grimorio, &bestiario, &mazo, &descarte, &horda)) return 2;
 
 	return 0;
 }
