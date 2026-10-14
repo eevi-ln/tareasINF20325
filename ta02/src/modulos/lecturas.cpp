@@ -1,23 +1,86 @@
+#include "../Tipos.hpp"
+
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
 #include <string>
 
-#include "../Tipos.hpp"
+using namespace std;
 
-const int MAXIMOS_PIPES[4] 	= { 5, 4, 1, 1 };
-const std::string HEADERS 	= { "ID|NOMBRE|COSTE|ATAQUE|EFECTO",
+const unsigned char DEBUG = 0;
+
+bool error(int linea)
+{
+	std::cout << linea << " ERROR\n";
+	return false;
+}
+
+const std::string HEADERS[] 	= { "ID|NOMBRE|COSTE|ATAQUE|EFECTO",
 				    "ID|NOMBRE|VIDA|ATAQUE",
 				    "ID",
 				    "ID"};
 
-bool error(int linea)
+int count(const std::string* s, char c)
 {
-	std::cout << linea <<< " ERROR\n";
-	return false;
+	int result = 0;
+	for(int i = 0; i < s->length(); i++) 
+		if(s->at(i) == c) result++;
+
+	return result;
+}
+void truncarEspacios(std::string* s)
+{
+	std::string result{};
+
+	short l{0}, r{0};
+	while(l != -1 && r != -1)
+	{
+		l = s->find_first_not_of(' ', r);
+		r = s->find_first_of(' ', l);
+		if(DEBUG==2) std::cout << "l : " << l << "\n";
+		if(DEBUG==2) std::cout << "r : " << r << "\n";
+		if(l != -1 && r != -1)
+			result += s->substr(l, r-l+1);
+		if(DEBUG==2) std::cout << result << '|' << "\n";
+	}
+	while(result.at(result.length()-1) == ' ') result.pop_back();
+	*s = result;
 }
 
-short transform(const std::string* s)
+bool isNumeric(const std::string* s)
+{
+	for(int i = 0; i < s->length(); i++) 
+		if(!(s->at(i) >= '0' && s->at(i) <= '9') || s->at(0) == '0')
+			return false;
+
+	return true;
+}
+
+int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* interrupt)
+{	
+	long num;
+	*r = s->find('|', *l);
+	if(*r == (*l)+1){ *interrupt = true; return -1; }
+	// Error de columna vacía
+
+	std::string col = s->substr(*l, *r);
+	if(!isNumeric(&col)){ *interrupt = true; return -1; }
+	// Error de entregar texto en lugar de numero
+
+	num = std::strtol(col.data(), nullptr, 10);
+
+	if(!(num >= minim && num <= maxim)){ *interrupt = true; return -1; }
+	/* ID fuera de los límites dados. strtol se encarga de que 
+	   el overflow o underflow de los 32 bits del long no tenga
+	   efectos raros como que el número se interprete dentro del 
+	   rango [1, 9999].					     */
+
+	*l = (*r)+1;
+
+	return (int)num;
+}
+
+short transformar(const std::string* s)
 {
 	if(*s == "@GRIMORIO") return 0;
 	if(*s == "@BESTIARIO") return 1;
@@ -26,59 +89,157 @@ short transform(const std::string* s)
 	return -1;
 }
 
+void procesarGrimorio(const std::string* s, bool* interrupt)
+{
+	Carta c;
+	std::string col;
+	int num;
+
+	// 								ID
+	int l{0}, r{0};
+	num = leerNum(s, &l, &r, 1, 9999, interrupt);
+	if(*interrupt) return;
+
+//	if(grimorio->buscar(num)) return;
+	// ID repetido, se omite la línea
+
+	c.id = num;
+	if(DEBUG==1) std::cout << "ID     : " << num << "\n";
+
+	// 								NOMBRE
+	l = r+1;
+	r = s->find('|', l);
+	if(r == l+1){ *interrupt = true; return; }
+	// Columna vacía
+	col = s->substr(l, r);
+
+	if(col.length() > 31){ *interrupt = true; return; }
+	// Nombre más largo que máximo permitido
+	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
+	// Solo tiene espacios el nombre
+
+	if(count(&col, ' ') != 0) truncarEspacios(&col);
+
+	int i = 0;
+	for(; i < col.length(); i++)
+		c.nombre[i] = col[i];
+	c.nombre[i] = '\0';
+
+	if(DEBUG==1) std::cout << "NOMBRE : " << col << "\n";
+
+	// 								COSTE
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	c.coste = num;
+	if(DEBUG==1) std::cout << "COSTE  : " << num << "\n";
+
+	// 								ATAQUE
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	c.ataque = num;
+	if(DEBUG==1) std::cout << "ATAQUE : " << num << "\n";
+
+	col = s->substr(l);
+	if(*s == "NINGUNO") c.fx = efecto::NINGUNO;
+	else if(*s == "FUEGO") c.fx = efecto::FUEGO;
+	else if(*s == "HIELO") c.fx = efecto::HIELO;
+	else if(*s == "VENENO") c.fx = efecto::VENENO;
+	else if(*s == "CURACION") c.fx = efecto::CURACION;
+	
+	else { *interrupt = true; return; }
+	// Efecto distinto de los posibles 
+
+//	grimorio.insertar(c);
+	/* Solo si pasó por todas las revisiones alcanza a llegar
+	   hasta este punto y se agrega la carta al AVL		  */
+
+	return;
+}
+
+void procesarBestiario(const std::string* s, bool* interrupt)
+{ return; }
+
+void procesarMazo(const std::string* s, bool* interrupt)
+{ return; }
+
+void procesarHorda(const std::string* s, bool* interrupt)
+{ return; }
+
 bool cargarInicio(const std::string* path)
 {	
 	std::fstream inicio(*path, std::ios::in);
+	int i = 0;
 
 	if(!inicio.is_open())
-	{ std::cerr >> "archivo inexistente"; return false;
-	}
+	{ std::cerr << "archivo inexistente"; return error(i); }
 
 	Carta tempC;
 	Enemigo tempE;
-	short seccion;
-	std::string* header;
+	short seccion = -2;
 
-	int count = 0;
-	bool order[4] = false;
-	// grimorio, bestiario, mazo, horda
+	bool order[4]{false};
+	// Grimorio, bestiario, mazo, horda
 
-	std::stringstream fullLine;
 	std::string input;
+	bool header = false;
+	bool interrupt;
 	while(!inicio.eof())
 	{
-		inicio.getline(input, 100)
+		std::getline(inicio, input, '\n');
 		if(input[0] == '@')
 		{
-			seccion = transform(input);
-			if(seccion == -1) return error(count);
+			seccion = transformar(&input);
+			if(seccion == -1) return error(i);
 	
-			if(order[seccion] == true) return error(count);
-			if(seccion >= 2 && !(order[0] && order[1])) return error(count);
+			if(order[seccion] == true) return error(i); if(seccion >= 2 && !(order[0] && order[1])) return error(i);
 			order[seccion] = true;
+
+			header = true;
 		}
 
 		else if(input[0] == '#' || input[0] == '\n');
+		// Ignorar lineas comentadas o lineas en blanco
 
 		else
 		{
-			int columnas = 1;
-			int pipe = 0;
-			while(pipe = input.find_first_of('|', pipe);
+			if(seccion == -2) return error(i);
+			// Error de fila antes de leer alguna sección
+			if(count(&input, '|') != count(&HEADERS[seccion], '|')) return error(i);
+			// Error de distinta cantidad de columnas a la que corresponde
+			if(header)
+			{
+				if(input != HEADERS[seccion]) return error(i);
+				header = false;
+			}
+			else
+
+				if(seccion == 0) procesarGrimorio(&input, &interrupt);
+				else if(seccion == 1) procesarBestiario(&input, &interrupt);
+				else if(seccion == 2) procesarMazo(&input, &interrupt);
+				else if(seccion == 3) procesarHorda(&input, &interrupt);
+			if(interrupt) return error(i);
 		}
 	}
-}
-	std::string input;
 
-	while(!input)
-
-
-
+	return true;
 }
 
-int main()
+int main(int argc, char* argv[])
 {
-	if(!cargarInicio("ejemplos/inicio1.txt")) return 2;
+	if(argc < 3)
+	{
+		std::cerr
+		<< "ERROR : argumentos faltantes\n"
+		<< "se debe entregar como argumentos:\n"
+		<< "<archivo_inicio.txt>, <archivo_comandos.txt> y <archivo_salida.txt>\n";
+		return 1;
+	}
 
+	std::string inicio(argv[1]);
+	std::string comandos(argv[2]);
+	std::string salida(argv[3]);
+	
+	if(!cargarInicio(&inicio)) return 2;
 
+	return 0;
 }
