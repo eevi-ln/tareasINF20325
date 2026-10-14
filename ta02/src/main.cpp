@@ -61,6 +61,30 @@ bool isNumeric(const std::string* s)
 	return true;
 }
 
+int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* interrupt)
+{	
+	long num;
+	*r = s->find('|', *l);
+	if(*r == (*l)+1){ *interrupt = true; return -1; }
+	// Error de columna vacía
+
+	std::string col = s->substr(*l, *r);
+	if(!isNumeric(&col)){ *interrupt = true; return -1; }
+	// Error de entregar texto en lugar de numero
+
+	num = std::strtol(col.data(), nullptr, 10);
+
+	if(!(num >= minim && num <= maxim)){ *interrupt = true; return -1; }
+	/* ID fuera de los límites dados. strtol se encarga de que 
+	   el overflow o underflow de los 32 bits del long no tenga
+	   efectos raros como que el número se interprete dentro del 
+	   rango [1, 9999].					     */
+
+	*l = (*r)+1;
+
+	return (int)num;
+}
+
 short transformar(const std::string* s)
 {
 	if(*s == "@GRIMORIO") return 0;
@@ -74,38 +98,30 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 {
 	Carta c;
 	std::string col;
-	long num;
-	// usado para inputs numéricos
+	int num;
 
-	int l = 0;
-	int r = s->find('|', l);
-	if(r == l+1){ *interrupt = true; return; }
-	// columna vacía
+	// 								ID
+	int l{0}, r{0};
+	num = leerNum(s, &l, &r, 1, 9999, interrupt);
+	if(*interrupt) return;
 
-	col = s->substr(l, r);
-	if(!isNumeric(&col)){ *interrupt = true; return; }
-	// se entrega texto en lugar de numero
-	num = std::strtol(col.data(), nullptr, 10);
-
-	if(!(num >= 1 && num <= 9999)){ *interrupt = true; return; }
-	/* ID fuera de los límites dados. strtol se encarga de que 
-	   el overflow o underflow de los 32 bits del long no tenga
-	   efectos raros como que el número se interprete dentro del 
-	   rango [1, 9999].					     */
+	if(grimorio->buscar(num, nullptr)) return;
+	// ID repetido, se omite la línea
 
 	c.id = num;
 	if(DEBUG==1) std::cout << "ID     : " << num << "\n";
 
+	// 								NOMBRE
 	l = r+1;
-	r = s->find('|', r+1);
+	r = s->find('|', l);
 	if(r == l+1){ *interrupt = true; return; }
-	// columna vacía
+	// Columna vacía
 	col = s->substr(l, r);
 
 	if(col.length() > 31){ *interrupt = true; return; }
-	// nombre más largo que máximo permitido
+	// Nombre más largo que máximo permitido
 	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
-	// solo tiene espacios el nombre
+	// Solo tiene espacios el nombre
 
 	if(count(&col, ' ') != 0) truncarEspacios(&col);
 
@@ -114,21 +130,121 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 		c.nombre[i] = col[i];
 	c.nombre[i] = '\0';
 
-	if(DEBUG==1) std::cout << "nombre : " << col << "\n";
+	if(DEBUG==1) std::cout << "NOMBRE : " << col << "\n";
+
+	// 								COSTE
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	c.coste = num;
+	if(DEBUG==1) std::cout << "COSTE  : " << num << "\n";
+
+	// 								ATAQUE
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	c.ataque = num;
+	if(DEBUG==1) std::cout << "ATAQUE : " << num << "\n";
+
+	col = s->substr(l);
+	if(*s == "NINGUNO") c.fx = efecto::NINGUNO;
+	else if(*s == "FUEGO") c.fx = efecto::FUEGO;
+	else if(*s == "HIELO") c.fx = efecto::HIELO;
+	else if(*s == "VENENO") c.fx = efecto::VENENO;
+	else if(*s == "CURACION") c.fx = efecto::CURACION;
+	
+	else { *interrupt = true; return; }
+	// Efecto distinto de los posibles 
+
+	grimorio->insertar(c);
+	/* Solo si pasó por todas las revisiones alcanza a llegar
+	   hasta este punto y se agrega la carta al AVL		  */
 
 	return;
 }
 
 void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
-{ return; }
+{ 
+	Enemigo e;
+	std::string col;
+	int num;
 
-void procesarMazo(const std::string* s, tCola* mazo, bool* interrupt)
-{ return; }
+	// 								ID
+	int l{0}, r{0};
+	num = leerNum(s, &l, &r, 1, 9999, interrupt);
+	if(*interrupt) return;
 
-void procesarHorda(const std::string* s, tPila* horda, bool* interrupt)
-{ return; }
+	if(bestiario->buscar(num, nullptr)) return;
+	// ID repetido, se omite la línea
 
-bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tCola* mazo, tPila* horda)
+	e.id = num;
+	if(DEBUG==1) std::cout << "ID     : " << num << "\n";
+
+	// 								NOMBRE
+	l = r+1;
+	r = s->find('|', l);
+	if(r == l+1){ *interrupt = true; return; }
+	// Columna vacía
+	col = s->substr(l, r);
+
+	if(col.length() > 31){ *interrupt = true; return; }
+	// Nombre más largo que máximo permitido
+	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
+	// Solo tiene espacios el nombre
+
+	if(count(&col, ' ') != 0) truncarEspacios(&col);
+
+	int i = 0;
+	for(; i < col.length(); i++)
+		e.nombre[i] = col[i];
+	e.nombre[i] = '\0';
+
+	if(DEBUG==1) std::cout << "NOMBRE : " << col << "\n";
+
+	// 								VIDA
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	e.vida= num;
+	if(DEBUG==1) std::cout << "COSTE  : " << num << "\n";
+
+	// 								ATAQUE
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	e.ataque = num;
+	if(DEBUG==1) std::cout << "ATAQUE : " << num << "\n";
+
+	bestiario->insertar(e);
+	/* Solo si pasó por todas las revisiones alcanza a llegar
+	   hasta este punto y se agrega el enemigo al ABB	  */
+
+	return;
+}
+
+void procesarMazo(const std::string* s, const tAVL* grimorio, tPila* mazo, bool* interrupt)
+{ 
+	if(!isNumeric(s)){ *interrupt = true; return; }
+
+	int id = std::strtol(s->data(), nullptr, 10);
+	Carta c;
+	if(grimorio->buscar(id, &c)) mazo->push(c);
+	/* Si no se encuentra el id en el grimorio, simplemente
+	   se ignora la línea; no pasa nada!		       */
+
+	return;
+}
+
+void procesarHorda(const std::string* s, const tABB* bestiario, tCola* horda, bool* interrupt)
+{ 
+	if(!isNumeric(s)){ *interrupt = true; return; }
+
+	int id = std::strtol(s->data(), nullptr, 10);
+	Enemigo e;
+	if(bestiario->buscar(id, &e)) horda->encolar(e);
+	/* Si no se encuentra el id en el bestiario, simplemente
+	   se ignora la línea; no pasa nada!			*/
+
+	return;
+}
+
+bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPila* mazo, tCola* horda)
 {	
 	std::fstream inicio(*path, std::ios::in);
 	int i = 0;
@@ -141,7 +257,7 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tCol
 	short seccion = -2;
 
 	bool order[4]{false};
-	// grimorio, bestiario, mazo, horda
+	// Grimorio, bestiario, mazo, horda
 
 	std::string input;
 	bool header = false;
@@ -161,14 +277,14 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tCol
 		}
 
 		else if(input[0] == '#' || input[0] == '\n');
-		//ignorar lineas comentadas o lineas en blanco
+		// Ignorar lineas comentadas o lineas en blanco
 
 		else
 		{
 			if(seccion == -2) return error(i);
-			// error de fila antes de leer alguna sección
+			// Error de fila antes de leer alguna sección
 			if(count(&input, '|') != count(&HEADERS[seccion], '|')) return error(i);
-			// error de distinta cantidad de columnas a la que corresponde
+			// Error de distinta cantidad de columnas a la que corresponde
 			if(header)
 			{
 				if(input != HEADERS[seccion]) return error(i);
@@ -178,8 +294,8 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tCol
 
 				if(seccion == 0) procesarGrimorio(&input, grimorio, &interrupt);
 				else if(seccion == 1) procesarBestiario(&input, bestiario, &interrupt);
-				else if(seccion == 2) procesarMazo(&input, mazo, &interrupt);
-				else if(seccion == 3) procesarHorda(&input, horda, &interrupt);
+				else if(seccion == 2) procesarMazo(&input, grimorio, mazo, &interrupt);
+				else if(seccion == 3) procesarHorda(&input, bestiario, horda, &interrupt);
 			if(interrupt) return error(i);
 		}
 	}
@@ -204,8 +320,8 @@ int main(int argc, char* argv[])
 	
 	tAVL grimorio;
 	tABB bestiario;
-	tCola mazo;
-	tPila horda;
+	tPila mazo;
+	tCola horda;
 
 	if(!cargarInicio(&inicio, &grimorio, &bestiario, &mazo, &horda)) return 2;
 

@@ -157,13 +157,89 @@ void procesarGrimorio(const std::string* s, bool* interrupt)
 }
 
 void procesarBestiario(const std::string* s, bool* interrupt)
-{ return; }
+{ 
+	Enemigo e;
+	std::string col;
+	int num;
+
+	// 								ID
+	int l{0}, r{0};
+	num = leerNum(s, &l, &r, 1, 9999, interrupt);
+	if(*interrupt) return;
+
+//	if(bestiario->buscar(num)) return;
+	// ID repetido, se omite la línea
+
+	e.id = num;
+	if(DEBUG==1) std::cout << "ID     : " << num << "\n";
+
+	// 								NOMBRE
+	l = r+1;
+	r = s->find('|', l);
+	if(r == l+1){ *interrupt = true; return; }
+	// Columna vacía
+	col = s->substr(l, r);
+
+	if(col.length() > 31){ *interrupt = true; return; }
+	// Nombre más largo que máximo permitido
+	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
+	// Solo tiene espacios el nombre
+
+	if(count(&col, ' ') != 0) truncarEspacios(&col);
+
+	int i = 0;
+	for(; i < col.length(); i++)
+		e.nombre[i] = col[i];
+	e.nombre[i] = '\0';
+
+	if(DEBUG==1) std::cout << "NOMBRE : " << col << "\n";
+
+	// 								VIDA
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	e.vida= num;
+	if(DEBUG==1) std::cout << "COSTE  : " << num << "\n";
+
+	// 								ATAQUE
+	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	if(*interrupt) return;
+	e.ataque = num;
+	if(DEBUG==1) std::cout << "ATAQUE : " << num << "\n";
+
+//	bestiario.insertar(c);
+	/* Solo si pasó por todas las revisiones alcanza a llegar
+	   hasta este punto y se agrega el enemigo al ABB	  */
+
+	return;
+}
 
 void procesarMazo(const std::string* s, bool* interrupt)
-{ return; }
+{ 
+	if(!isNumeric(s)){ *interrupt = true; return; }
+
+	int id = std::strtol(s->data(), nullptr, 10);
+/*	if(grimorio.buscar(id))
+		mazo.push(id);*/
+//
+	/* Si no se encuentra el id en el grimorio, simplemente
+	   se ignora la línea; no pasa nada!			*/
+
+	return;
+}
 
 void procesarHorda(const std::string* s, bool* interrupt)
-{ return; }
+{ 
+	if(!isNumeric(s)){ *interrupt = true; return; }
+
+	int id = std::strtol(s->data(), nullptr, 10);
+/*	if(bestiario.buscar(id))
+		pila.encolar(id);*/
+//
+	/* Si no se encuentra el id en el bestiario, simplemente
+	   se ignora la línea; no pasa nada!			*/
+
+	return;
+}
 
 bool cargarInicio(const std::string* path)
 {	

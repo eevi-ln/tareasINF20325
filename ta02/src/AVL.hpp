@@ -17,7 +17,7 @@ class tAVL { /* Grimorio (balanceo estricto) */
     ~tAVL();
 
     bool insertar(const Carta &c); /* false si la clave ya existia */
-    bool buscar(int id, Carta &out) const;
+    bool buscar(int id, Carta* out) const;
 
     void guardarRecorridos(std::ostream &salida) const; /* pre -orden , salto , in-orden */
 

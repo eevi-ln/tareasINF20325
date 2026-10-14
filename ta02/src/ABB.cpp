@@ -58,12 +58,12 @@ bool tABB::insertar(const Enemigo &dato){
 }
 
 
-bool tABB::buscar(int id, Enemigo &out) const{
+bool tABB::buscar(int id, Enemigo* out) const{
     tNodoABB* curr = raiz;
 
     while(curr != nullptr){
         if(curr->id == id){
-            out = curr->e;
+            if(out != nullptr) *out = curr->e;
             return true;
         }else if(id < curr->id){
             curr = curr->izq;

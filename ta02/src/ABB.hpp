@@ -17,7 +17,7 @@ class tABB { /* Bestiario (por ID) */
     ~tABB();
 
     bool insertar(const Enemigo &dato); /* clave = dato.id; false si ya existia */
-    bool buscar(int id, Enemigo &out) const;
+    bool buscar(int id, Enemigo* out) const;
 
     bool vacio() const; /* true si numNodos == 0 */
     

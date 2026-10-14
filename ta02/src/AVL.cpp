@@ -59,7 +59,21 @@ bool tAVL::insertar(const Carta &c){
     }
 }
 
-//bool tAVL::buscar(int id, Carta &out) const;
+bool tAVL::buscar(int id, Carta* out) const{
+    tNodoABB* curr = raiz;
+
+    while(curr != nullptr){
+        if(curr->id == id){
+            if(out != nullptr) *out = curr->c;
+            return true;
+        }else if(id < curr->id){
+            curr = curr->izq;
+        }else{
+            curr = curr->der;
+        }
+    }
+    return false;
+}
 
 //void tAVL::guardarRecorridos(ostream &salida) const;
 
