@@ -1,7 +1,4 @@
 #include "ABB.hpp"
-#include <iostream>
-
-using namespace std;
 
 tABB::tABB(){
     raiz = nullptr;

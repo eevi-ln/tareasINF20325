@@ -18,13 +18,13 @@ class tCola { /* Horda de enemigos (FIFO , lista enlazada) */
     ~tCola();
 
     void encolar(const Enemigo &dato);
-    Enemigo desencolar (); /* pre: !vacia() */
+    Enemigo desencolar(); /* pre: !vacia() */
 
-    Enemigo frenteValue () const;/* pre: !vacia (); copia */
-    Enemigo& frenteRef (); /* pre: !vacia(); permite modificar el frente */
+    Enemigo frenteValue() const;/* pre: !vacia (); copia */
+    Enemigo& frenteRef(); /* pre: !vacia(); permite modificar el frente */
 
     bool vacia() const;
-    int tamanio () const;
+    int tamanio() const;
     void clear();
 
     private:

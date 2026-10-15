@@ -2,6 +2,12 @@
 #define TIPOS_HPP
 
 #include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <string>
+#include <sstream>
+
+using namespace std;
 
 enum efecto
 { NINGUNO, FUEGO, HIELO, VENENO, CURACION };

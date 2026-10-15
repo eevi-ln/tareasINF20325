@@ -1,6 +1,4 @@
 #include "AVL.hpp"
-#include <iostream>
-#include <algorithm>
 
 tAVL::tAVL(){
     raiz = nullptr;

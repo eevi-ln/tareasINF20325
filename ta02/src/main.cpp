@@ -3,15 +3,6 @@
 #include "Cola.hpp"
 #include "Juego.hpp"
 #include "Pila.hpp"
-#include "Tipos.hpp"
-
-#include <iostream>
-#include <fstream>
-#include <cstdlib>
-#include <string>
-#include <sstream>
-
-using namespace std;
 
 const unsigned char DEBUG = 0;
 
@@ -48,7 +39,7 @@ void truncarEspacios(std::string* s)
 	while(l != -1 && r != -1)
 	{
 		l = s->find_first_not_of(' ', r);
-		r = s->find_first_of(' ', l);
+		r = s->find(' ', l);
 		if(DEBUG==2) std::cout << "l : " << l << "\n";
 		if(DEBUG==2) std::cout << "r : " << r << "\n";
 		if(l != -1 && r != -1)
@@ -310,7 +301,8 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 	return true;
 }
 
-bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tPila* mazo, tPila* descarte, tCola* horda)
+bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tPila* mazo, tPila* descarte, tCola* horda,
+		    Carta* mano, int* contador, int* turno, int* vida, int* energia)
 {
 	std::fstream comandos(*path, std::ios::in);
 	int i = 0;
@@ -319,7 +311,7 @@ bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tP
 	{ std::cerr << "archivo inexistente"; return error(i); }
 
 	std::string comando;
-	std::string parametro;
+	std::string argumento;
 	std::string stringLine;
 	while(!comandos.eof())
 	{
@@ -330,11 +322,20 @@ bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tP
 		toMayus(*comando);
 		if(comando == "ROBAR")
 		{
-			
+			streamLine >> argumento;
+			if(argumento.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				robar(mazo, descarte, mano, contador);
 		}
 		else if(commando == "JUGAR")
 		{
-
+			streamLine >> argumento;
+			streamLine >> commando;
+			if(comando.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				robar(mazo, descarte, mano, contador);
 		}
 		else if(commando == "DESCARTAR")
 		{
@@ -342,19 +343,44 @@ bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tP
 		}
 		else if(commando == "ATACAR")
 		{
+			streamLine >> argumento;
+			if(argumento.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				atacar(horda, mano, vida, energia, turno);
 
 		}
 		else if(commando == "IMPRIMIR_MANO")
 		{
-
+			streamLine >> argumento;
+			if(argumento.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				imprimirMano(mano, contador);
+		}
+		else if(commando == "IMPRIMIR_HORDA")
+		{
+			streamLine >> argumento;
+			if(argumento.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				imprimirHorda(horda);
 		}
 		else if(commando == "IMPRIMIR_BESTIARIO")
 		{
-
+			streamLine >> argumento;
+			if(argumento.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				imprimirBestiario(bestiario);
 		}
 		else if(commando == "IMPRIMIR_AVL")
 		{
-
+			streamLine >> argumento;
+			if(argumento.length() != 0)
+				std::cerr << "Se recibió más argumentos de los necesarios";
+			else
+				imprimirAVL(grimorio);
 		}
 		else if(commando == "GUARDAR")
 		{
@@ -363,6 +389,7 @@ bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tP
 		else
 		{
 			std::cerr << "Comando desconocido\n";
+		}
 
 
 	}
@@ -389,8 +416,17 @@ int main(int argc, char* argv[])
 	tPila descarte;
 	tCola horda;
 
+	Carta mano[MAX_MANO];
+	int contador{0};
+	// Indice del tope del mazo. Valor máximo que puede tomar es MAX_MANO
+	
+	int turno{0};
+	int vida{MAX_VIDA};
+	int energia{MAX_ENERGIA};
+	
 	if(!cargarInicio(&inicio, &grimorio, &bestiario, &mazo, &horda)) return 2;
-	if(!cargarComandos(&comandos, &grimorio, &bestiario, &mazo, &descarte, &horda)) return 2;
+	if(!cargarComandos(&comandos, &grimorio, &bestiario, &mazo, &descarte, &horda,
+			   mano, &contador, &turno, &vida, &energia)) return 2;
 
 	return 0;
 }

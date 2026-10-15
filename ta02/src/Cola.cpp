@@ -1,5 +1,4 @@
 #include "Cola.hpp"
-#include <iostream>
 
 tNodoCola::tNodoCola(const Enemigo& e) : dato{e}, sig{nullptr} {}
 
