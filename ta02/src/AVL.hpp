@@ -21,6 +21,9 @@ class tAVL { /* Grimorio (balanceo estricto) */
 
     void guardarRecorridos(std::ostream &salida) const; /* pre -orden , salto , in-orden */
 
+    void preOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n) const;
+    void inOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n, bool &flag) const;
+
     void clear();
     void clearHelp(tNodoAVL* n);
     
@@ -34,7 +37,6 @@ class tAVL { /* Grimorio (balanceo estricto) */
     int altura(tNodoAVL *n) const;
     int factorBalance(tNodoAVL *n) const;
 
-    void actualizarAlturas(tNodoAVL* inicio, tNodoAVL* fin);
     void balancear(tNodoAVL* inicio, tNodoAVL* fin);
     
     tNodoAVL* rotDer(tNodoAVL *n); /* LL: simple a la derecha */

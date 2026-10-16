@@ -21,9 +21,13 @@ int main(){
     while(n != -1){
         Carta c(n);
         arbol.insertar(c);
+        cout << "************************" << endl;
+        arbol.print();
         cin >> n;
     }
 
-    arbol.print();
+    arbol.guardarRecorridos(cout);
+
+    
     return 0;
 }

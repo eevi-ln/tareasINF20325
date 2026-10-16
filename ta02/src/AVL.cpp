@@ -34,8 +34,13 @@ bool tAVL::insertar(const Carta &c){
                 curr->izq->der = nullptr;
                 curr->izq->c = c;
                 curr->izq->id = id;
+                curr->izq->altura = 1;
                 numNodos++;
-                balancear(raiz, curr->izq);
+                tNodoAVL* aux = new tNodoAVL;
+                aux->der = raiz;
+                aux->izq = nullptr;
+                balancear(aux, curr->izq);
+                delete aux;
                 return true;
             }
         }else if(id > curr->id){
@@ -47,8 +52,13 @@ bool tAVL::insertar(const Carta &c){
                 curr->der->der = nullptr;
                 curr->der->c = c;
                 curr->der->id = id;
+                curr->der->altura = 1;
                 numNodos++;
-                balancear(raiz, curr->der);
+                tNodoAVL* aux = new tNodoAVL;
+                aux->der = raiz;
+                aux->izq = nullptr;
+                balancear(aux, curr->der);
+                delete aux;
                 return true;
             }
         }else{
@@ -58,7 +68,7 @@ bool tAVL::insertar(const Carta &c){
 }
 
 bool tAVL::buscar(int id, Carta* out) const{
-    tNodoABB* curr = raiz;
+    tNodoAVL* curr = raiz;
 
     while(curr != nullptr){
         if(curr->id == id){
@@ -73,7 +83,40 @@ bool tAVL::buscar(int id, Carta* out) const{
     return false;
 }
 
-//void tAVL::guardarRecorridos(ostream &salida) const;
+void tAVL::guardarRecorridos(ostream &salida) const{
+    preOrdenHelp(salida, 0, raiz);
+    salida << "\n";
+    bool flag = true;
+    inOrdenHelp(salida, 0, raiz, flag);
+    salida << "\n";
+}
+
+void tAVL::preOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n) const{
+    if(n == nullptr) return;
+    if(profundidad == 0){
+        salida << n->id << "(" << profundidad << ")";
+    }else{
+        salida << " " << n->id << "(" << profundidad << ")";
+    }
+
+    preOrdenHelp(salida, profundidad+1, n->izq);
+    preOrdenHelp(salida, profundidad+1, n->der);
+}
+
+void tAVL::inOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n, bool &flag) const{
+    if(n == nullptr) return;
+    
+    inOrdenHelp(salida, profundidad+1,n->izq, flag);
+
+    if(flag){
+        salida << n->id << "(" << profundidad << ")";
+        flag = false;
+    }else{
+        salida << " " << n->id << "(" << profundidad << ")";
+    }
+
+    inOrdenHelp(salida, profundidad+1,n->der, flag);
+}
 
 void tAVL::clear(){
     clearHelp(raiz);
@@ -93,59 +136,46 @@ void tAVL::clearHelp(tNodoAVL* n){
 
 
 void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin){
-    if(fin->id == inicio->id){
-        fin->altura = 1;
+    if(((inicio->der)?(inicio->der->id == fin->id):false) || ((inicio->izq)?(inicio->izq->id == fin->id):false)){
         return;
     }
 
-    if(fin->id > inicio->id){
+    if(inicio->der == raiz || fin->id > inicio->id){
         balancear(inicio->der, fin);
+        tNodoAVL* temp = inicio->der;
+        temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
+        if(factorBalance(temp) == -2){
+            if(factorBalance(temp->izq) == -1){
+                inicio->der = rotDer(temp);
+            }else if(factorBalance(temp->izq) == 1){
+                inicio->der = rotIzqDer(temp);
+            }
+        }else if(factorBalance(temp) == 2){
+            if(factorBalance(temp->der) == 1){
+                inicio->der = rotIzq(temp);
+            }else if(factorBalance(temp->der) == -1){
+                inicio->der = rotDerIzq(temp);
+            }
+        }
     }else{
         balancear(inicio->izq, fin);
-    }
-
-    inicio->altura = std::max(((inicio->der)?(inicio->der->altura):(0)), ((inicio->izq)?(inicio->izq->altura):(0))) +1;
-
-    if(factorBalance(inicio) == -2){
-        if(factorBalance(inicio->izq) == -1){
-            rotDer(inicio);
-        }else if(factorBalance(inicio->izq) == 1){
-            rotIzqDer(inicio);
-        }
-    }else if(factorBalance(inicio) == 2){
-        if(factorBalance(inicio->der) == -1){
-            rotIzq(inicio);
-        }else if(factorBalance(inicio->der) == 1){
-            rotDerIzq(inicio);
+        tNodoAVL* temp = inicio->izq;
+        temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
+        if(factorBalance(temp) == -2){
+            if(factorBalance(temp->izq) == -1){
+                inicio->izq = rotDer(temp);
+            }else if(factorBalance(temp->izq) == 1){
+                inicio->izq = rotIzqDer(temp);
+            }
+        }else if(factorBalance(temp) == 2){
+            if(factorBalance(temp->der) == 1){
+                inicio->izq = rotIzq(temp);
+            }else if(factorBalance(temp->der) == -1){
+                inicio->izq = rotDerIzq(temp);
+            }
         }
     }
 }
-
-/*
-void tAVL::actualizarAlturas(tNodoAVL* inicio, tNodoAVL* fin){
-    if(fin->id == inicio->id){
-        fin->altura = 1;
-        return;
-    }
-
-    if(fin->id > inicio->id){
-        actualizarAlturas(inicio->der, fin);
-    }else{
-        actualizarAlturas(inicio->izq, fin);
-    }
-
-    if(inicio->der == nullptr){
-        inicio->altura = inicio->izq->altura +1;
-    }else if(inicio->izq == nullptr){
-        inicio->altura = inicio->der->altura +1;
-    }else{
-        
-        inicio->altura = std::max(inicio->der->altura, inicio->izq->altura) +1;
-    }
-}
-*/
-
-
 
 int tAVL::altura(tNodoAVL *n) const{
     return n->altura;
@@ -156,45 +186,26 @@ int tAVL::factorBalance(tNodoAVL *n) const{
 }
 
 tNodoAVL* tAVL::rotDer(tNodoAVL *n){
-    std::cout << "Der n = " << n->id << std::endl;
     tNodoAVL *temp = n->izq;
-    std::cout << "temp = " << temp->id << std::endl;
     n->izq = temp->der;
-    std::cout << "temp->der = " << ((temp->der)?(temp->der->id):0) << std::endl;
     temp->der = n;
-    print();
     if(raiz == n){
         raiz = temp;
     }
     n->altura = std::max(((n->der)?(n->der->altura):(0)), ((n->izq)?(n->izq->altura):(0))) +1;
-    
     temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
     return temp;
 }
 
 tNodoAVL* tAVL::rotIzq(tNodoAVL *n){
-    std::cout << "Izq n = " << n->id << std::endl;
     tNodoAVL *temp = n->der;
     n->der = temp->izq;
     temp->izq=n;
     if(raiz == n){
         raiz = temp;
     }
-    if(n->der == nullptr){
-        n->altura = n->izq->altura +1;
-    }else if(n->izq == nullptr){
-        n->altura = n->der->altura +1;
-    }else{
-        n->altura = std::max(n->der->altura, n->izq->altura) +1;
-    }
-    
-    if(temp->der == nullptr){
-        temp->altura = temp->izq->altura +1;
-    }else if(temp->izq == nullptr){
-        temp->altura = temp->der->altura +1;
-    }else{
-        temp->altura = std::max(temp->der->altura, temp->izq->altura) +1;
-    }
+    n->altura = std::max(((n->der)?(n->der->altura):(0)), ((n->izq)?(n->izq->altura):(0))) +1;
+    temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
     return temp;
 }
 
@@ -219,7 +230,8 @@ void tAVL::printHelp(tNodoAVL* n, int nivel){
     for(int i = 0; i<4*nivel; i++){
         std::cout << "_";
     }
-    std::cout << n->id << "(" << n->altura << ")";
+    //std::cout << n->id << "(" << n->altura << ")(" << factorBalance(n) << ")";
+    std::cout << n->id;
     if(n->der != nullptr && n->izq != nullptr){
         std::cout << "<";
     }else if(n->der != nullptr && n->izq == nullptr){

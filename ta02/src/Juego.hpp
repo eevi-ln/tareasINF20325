@@ -15,7 +15,7 @@ int maximo(int, int);
 void robar(tPila*, tPila*, Carta*, int*);			/*x*/
 void jugar(tCola*, tPila*, Carta*, int*, int*, int*, int);	/*x*/
 void descartar(tPila*, Carta*, int*, int);			/*x*/
-void atacar(tCola*, Carta*, int*, int*, int*)			/*x*/
+void atacar(tCola*, Carta*, int*, int*, int*);			/*x*/
 void imprimirMano(Carta*, int*);				/*x*/
 
 //								HORDA
@@ -25,6 +25,6 @@ void imprimirHorda(tCola*);					/*x*/
 void imprimirBestiario(const tABB*);				/*x*/
 
 //								GUARDAR
-void guardar()							/*x*/
+void guardar();							/*x*/
 
 #endif
