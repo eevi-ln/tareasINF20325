@@ -28,29 +28,42 @@ size_t count(const std::string* s, char c)
 	return result;
 }
 
-//void truncarEspacios(std::string* s)
-//{
-//
-//
-//}
-
 void truncarEspacios(std::string* s)
 {
-	while(!s->empty() && s->at(s->length()-1) == ' ') s->pop_back();
-	size_t i = s->find_first_not_of(' ');
-	for(size_t j = 0; i+j < s->length(); j++)
-		(*s)[j] = (*s)[i+j];
+	std::string result;
+	std::string temp;
 
-	while(i--) s->pop_back();
-}
+	short l{0}, r{0};
+	while(l != -1 && r != -1)
+	{
+		r = s->find('|', l+1);
 
-void filtrarEspacios(std::string* s)
-{
-	std::string result{};
-	for(size_t i = 0; i < s->length(); i++)
-		if(s->at(i) != ' ') result += s->at(i);
+		if(l != -1)
+			temp = s->substr(l+(l == 0 ? 0 : 1), r-l-1+(l == 0 ? 1 : 0));
+
+		l = r;
+		while(temp[temp.length()-1] == ' ') temp.pop_back();
+		int end = temp.find_first_not_of(" \t", 0);
+		if(end != -1)
+			temp = temp.substr(end);
+		result += temp+'|';
+	}
+	if((*s)[s->length()-1] != '|') result.pop_back();
+
 	*s = result;
+	return;
+
 }
+
+//void truncarEspaciosIndividual(std::string* s)
+//{
+//	while(!s->empty() && s->at(s->length()-1) == ' ') s->pop_back();
+//	size_t i = s->find_first_not_of(' ');
+//	for(size_t j = 0; i+j < s->length(); j++)
+//		(*s)[j] = (*s)[i+j];
+//
+//	while(i--) s->pop_back();
+//}
 
 bool isNumeric(const std::string* s)
 {
@@ -175,9 +188,6 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
 	// Solo tiene espacios el nombre
 
-
-	if(count(&col, ' ') != 0) truncarEspacios(&col);
-
 	size_t i = 0;
 	for(; i < col.length(); i++)
 		c.nombre[i] = col[i];
@@ -244,9 +254,6 @@ void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
 	// Nombre más largo que máximo permitido
 	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
 	// Solo tiene espacios el nombre
-
-
-	if(count(&col, ' ') != 0) truncarEspacios(&col);
 
 	size_t i = 0;
 	for(; i < col.length(); i++)
@@ -339,6 +346,7 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 
 		else
 		{
+			truncarEspacios(&input);
 			if(seccion == -2) return error(i);
 			// Error de fila antes de leer alguna sección
 			if(count(&input, '|') != count(&HEADERS[seccion], '|')) return error(i);
