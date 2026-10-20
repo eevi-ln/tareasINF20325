@@ -1,0 +1,8 @@
+ATACAR -> dmg=4 turno=1 CONTRAATAQUE -0 (hp=30)
+ATACAR -> dmg=4 turno=2 MATA 204
+HORDA: 204(vida=8)
+ATACAR -> dmg=4 turno=3 CONTRAATAQUE -0 (hp=30)
+ATACAR -> dmg=4 turno=4 MATA 204
+VICTORIA
+ROBAR -> MAZO_VACIO
+GUARDADO arbol_D.txt

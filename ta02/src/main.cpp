@@ -4,7 +4,7 @@ const unsigned char DEBUG = 0;
 
 bool error(int linea)
 {
-	std::cout << linea << " ERROR\n";
+	std::cout << '[' << linea << "] ERROR\n";
 	return false;
 }
 
@@ -28,29 +28,34 @@ size_t count(const std::string* s, char c)
 	return result;
 }
 
+//void truncarEspacios(std::string* s)
+//{
+//
+//
+//}
+
 void truncarEspacios(std::string* s)
 {
-	std::string result{};
+	while(!s->empty() && s->at(s->length()-1) == ' ') s->pop_back();
+	size_t i = s->find_first_not_of(' ');
+	for(size_t j = 0; i+j < s->length(); j++)
+		(*s)[j] = (*s)[i+j];
 
-	short l{0}, r{0};
-	while(l != -1 && r != -1)
-	{
-		l = s->find_first_not_of(' ', r);
-		r = s->find(' ', l);
-		if(DEBUG==2) std::cout << "l : " << l << "\n";
-		if(DEBUG==2) std::cout << "r : " << r << "\n";
-		if(l != -1 && r != -1)
-			result += s->substr(l, r-l+1);
-		if(DEBUG==2) std::cout << result << '|' << "\n";
-	}
-	while(result.at(result.length()-1) == ' ') result.pop_back();
+	while(i--) s->pop_back();
+}
+
+void filtrarEspacios(std::string* s)
+{
+	std::string result{};
+	for(size_t i = 0; i < s->length(); i++)
+		if(s->at(i) != ' ') result += s->at(i);
 	*s = result;
 }
 
 bool isNumeric(const std::string* s)
 {
 	for(size_t i = 0; i < s->length(); i++) 
-		if(!(s->at(i) >= '0' && s->at(i) <= '9') || s->at(0) == '0')
+		if(!(s->at(i) >= '0' && s->at(i) <= '9') || (s->at(0) == '0' && s->length() != 1))
 			return false;
 
 	return true;
@@ -60,10 +65,21 @@ int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* in
 {	
 	long num;
 	*r = s->find('|', *l);
-	if(*r == (*l)+1){ *interrupt = true; return -1; }
+
+	if(DEBUG >= 2)
+	{
+		std::cout << *s << '\n';
+		for(int i = 0; i < *l; i++) std::cout << ' ';
+		std::cout << '[';
+		for(int i = *l; i < *r -1; i++) std::cout << ' ';
+		std::cout << ")\n";
+		std::cout << "l: " << *l << " , r: " << *r << '\n';
+	}
+
+	if(*r == (*l)){ *interrupt = true; return -1; }
 	// Error de columna vacía
 
-	std::string col = s->substr(*l, *r);
+	std::string col = s->substr(*l, *r - *l);
 	if(!isNumeric(&col)){ *interrupt = true; return -1; }
 	// Error de entregar texto en lugar de numero
 
@@ -147,19 +163,18 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 	// ID repetido, se omite la línea
 
 	c.id = num;
-	if(DEBUG==1) std::cout << "ID     : " << num << "\n";
 
 	// 								NOMBRE
-	l = r+1;
 	r = s->find('|', l);
 	if(r == l+1){ *interrupt = true; return; }
 	// Columna vacía
-	col = s->substr(l, r);
+	col = s->substr(l, r-l);
 
 	if(col.length() > 31){ *interrupt = true; return; }
 	// Nombre más largo que máximo permitido
 	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
 	// Solo tiene espacios el nombre
+
 
 	if(count(&col, ' ') != 0) truncarEspacios(&col);
 
@@ -168,26 +183,23 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 		c.nombre[i] = col[i];
 	c.nombre[i] = '\0';
 
-	if(DEBUG==1) std::cout << "NOMBRE : " << col << "\n";
-
 	// 								COSTE
-	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	l = r+1;
+	num = leerNum(s, &l, &r, 0, 9, interrupt);
 	if(*interrupt) return;
 	c.coste = num;
-	if(DEBUG==1) std::cout << "COSTE  : " << num << "\n";
 
 	// 								ATAQUE
-	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	num = leerNum(s, &l, &r, 0, 99, interrupt);
 	if(*interrupt) return;
 	c.ataque = num;
-	if(DEBUG==1) std::cout << "ATAQUE : " << num << "\n";
-
+	
 	col = s->substr(l);
-	if(*s == "NINGUNO") c.fx = efecto::NINGUNO;
-	else if(*s == "FUEGO") c.fx = efecto::FUEGO;
-	else if(*s == "HIELO") c.fx = efecto::HIELO;
-	else if(*s == "VENENO") c.fx = efecto::VENENO;
-	else if(*s == "CURACION") c.fx = efecto::CURACION;
+	if(col == "NINGUNO") c.fx = efecto::NINGUNO;
+	else if(col == "FUEGO") c.fx = efecto::FUEGO;
+	else if(col == "HIELO") c.fx = efecto::HIELO;
+	else if(col == "VENENO") c.fx = efecto::VENENO;
+	else if(col == "CURACION") c.fx = efecto::CURACION;
 	
 	else { *interrupt = true; return; }
 	// Efecto distinto de los posibles 
@@ -196,11 +208,18 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 	/* Solo si pasó por todas las revisiones alcanza a llegar
 	   hasta este punto y se agrega la carta al AVL		  */
 
+	if(DEBUG >= 1)
+	std::cout << " -> ID     : " << c.id		<< '\n'
+		  << "    nombre : " << c.nombre	<< '\n'
+		  << "    coste  : " << c.coste	<< '\n'
+		  << "    ataque : " << c.ataque	<< '\n'
+		  << "    efecto : " << c.fx		<< '\n';
+	
 	return;
 }
 
 void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
-{ 
+{
 	Enemigo e;
 	std::string col;
 	int num;
@@ -214,19 +233,18 @@ void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
 	// ID repetido, se omite la línea
 
 	e.id = num;
-	if(DEBUG==1) std::cout << "ID     : " << num << "\n";
 
 	// 								NOMBRE
-	l = r+1;
 	r = s->find('|', l);
 	if(r == l+1){ *interrupt = true; return; }
 	// Columna vacía
-	col = s->substr(l, r);
+	col = s->substr(l, r-l);
 
 	if(col.length() > 31){ *interrupt = true; return; }
 	// Nombre más largo que máximo permitido
 	if(col.length() == count(&col, ' ')){ *interrupt = true; return; }
 	// Solo tiene espacios el nombre
+
 
 	if(count(&col, ' ') != 0) truncarEspacios(&col);
 
@@ -235,24 +253,27 @@ void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
 		e.nombre[i] = col[i];
 	e.nombre[i] = '\0';
 
-	if(DEBUG==1) std::cout << "NOMBRE : " << col << "\n";
-
 	// 								VIDA
-	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	l = r+1;
+	num = leerNum(s, &l, &r, 1, 9999, interrupt);
 	if(*interrupt) return;
-	e.vida= num;
-	if(DEBUG==1) std::cout << "COSTE  : " << num << "\n";
+	e.vida = num;
 
 	// 								ATAQUE
-	num = leerNum(&col, &l, &r, 0, 9, interrupt);
+	num = leerNum(s, &l, &r, 0, 999, interrupt);
 	if(*interrupt) return;
 	e.ataque = num;
-	if(DEBUG==1) std::cout << "ATAQUE : " << num << "\n";
-
+	
 	bestiario->insertar(e);
 	/* Solo si pasó por todas las revisiones alcanza a llegar
-	   hasta este punto y se agrega el enemigo al ABB	  */
+	   hasta este punto y se agrega la carta al ABB		  */
 
+	if(DEBUG >= 1)
+	std::cout << " -> ID     : " << e.id		<< '\n'
+		  << "    nombre : " << e.nombre	<< '\n'
+		  << "    coste  : " << e.vida		<< '\n'
+		  << "    ataque : " << e.ataque	<< '\n';
+	
 	return;
 }
 
@@ -301,6 +322,7 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 	while(!inicio.eof())
 	{
 		std::getline(inicio, input, '\n');
+		if(DEBUG >= 1) std::cout << i++ << " : " << input << '\n';
 		if(input[0] == '@')
 		{
 			seccion = transformar(&input);
@@ -312,7 +334,7 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 			header = true;
 		}
 
-		else if(input[0] == '#' || input[0] == '\n');
+		else if(input[0] == '#' || input.length() == 0);
 		// Ignorar lineas comentadas o lineas en blanco
 
 		else
@@ -352,6 +374,10 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 	std::string comando;
 	std::string argumento;
 	long argNumerico;
+
+	bool avisoVictoria = false;
+	bool derrota = false;
+
 	while(!comandos.eof())
 	{
 		std::getline(comandos, stringLine, '\n');
@@ -362,7 +388,7 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 		{
 			toMayus(&comando);
 			if(comando == "ROBAR")
-				robar(mazo, descarte, mano, contador);
+				robar(mazo, descarte, mano, contador, derrota);
 
 			else if(comando == "JUGAR")
 			{
@@ -371,7 +397,7 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 				else
 				{
 					argNumerico = std::strtol(argumento.data(), nullptr, 10);
-					jugar(horda, descarte, mano, vida, energia, contador, argNumerico);
+					jugar(horda, descarte, mano, vida, energia, contador, argNumerico, &avisoVictoria, derrota);
 				}
 			}
 
@@ -382,12 +408,12 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 				else
 				{
 					argNumerico = std::strtol(argumento.data(), nullptr, 10);
-					descartar(descarte, mano, contador, argNumerico);
+					descartar(descarte, mano, contador, argNumerico, derrota);
 				}
 			}
 
 			else if(comando == "ATACAR")
-				atacar(horda, vida, energia, turno);
+				atacar(horda, vida, energia, turno, &avisoVictoria, &derrota);
 
 			else if(comando == "IMPRIMIR_MANO")
 				imprimirMano(mano, contador);

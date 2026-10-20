@@ -6,17 +6,9 @@ int minimo(int a, int b)
 int maximo(int a, int b)
 { return a > b ? a : b; }
 
-void robar(tPila* mazo, tPila* descarte, Carta* mano, int* contador)
+void robar(tPila* mazo, tPila* descarte, Carta* mano, int* contador, bool derrota)
 {
-	//							"ROBAR -> "
-	std::cout << "ROBAR -> ";
-	//							"MANO_LLENA"
-	if(*contador == MAX_MANO)
-	{
-		std::cout << "MANO_LLENA\n";
-		return;
-	}
-
+	if(derrota) return;
 	//							"RECICLAJE: descarte ->mazo"
 	if(mazo->vacia() && !descarte->vacia())
 	{
@@ -24,6 +16,16 @@ void robar(tPila* mazo, tPila* descarte, Carta* mano, int* contador)
 			mazo->push(descarte->pop());
 
 		std::cout << "RECICLAJE: descarte -> mazo\n";
+	}
+
+	//							"ROBAR -> "
+
+	std::cout << "ROBAR -> ";
+	//							"MANO_LLENA"
+	if(*contador == MAX_MANO)
+	{
+		std::cout << "MANO_LLENA\n";
+		return;
 	}
 	
 	//							"MAZO_VACIO"
@@ -40,8 +42,9 @@ void robar(tPila* mazo, tPila* descarte, Carta* mano, int* contador)
 	return;
 }
 
-void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, int* contador, int pos)
+void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, int* contador, int pos, bool* avisoVictoria, bool derrota)
 {
+	if(derrota) return;
 	//							"JUGAR <pos> -> "
 	std::cout << "JUGAR " << pos << " -> ";
 	//							"POS_INVALIDA"
@@ -64,11 +67,13 @@ void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, 
 	if(!horda->vacia())
 	{
 		horda->frenteRef().vida -= mano[pos-1].ataque;
-	}
-
 	//							" MATA <idE>"
-	if(horda->frenteRef().vida <= 0)
-		std::cout << " MATA " << horda->frenteRef().id;
+		if(horda->frenteRef().vida <= 0)
+		{
+			std::cout << " MATA " << horda->frenteRef().id;
+			horda->desencolar();
+		}
+	}
 
 	//							" CURA +<n>"
 	if(mano[pos-1].fx == efecto::CURACION && *vida < 30)
@@ -78,7 +83,14 @@ void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, 
 	}
 	std::cout << "\n";
 
-	descarte->push(mano[(*contador)--]);
+	if(horda->vacia() && !(*avisoVictoria))
+	{
+		std::cout << "VICTORIA\n";
+		*avisoVictoria = true;
+	}
+
+	descarte->push(mano[pos-1]);
+	(*contador)--;
 	for(int i = pos-1; i < *contador; i++)
 	{
 		mano[i] = mano[i+1];
@@ -87,8 +99,9 @@ void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, 
 	return;
 }
 
-void descartar(tPila* descarte, Carta* mano, int* contador, int pos)
+void descartar(tPila* descarte, Carta* mano, int* contador, int pos, bool derrota)
 {	
+	if(derrota) return;
 	//							"DESCARTAR <pos> -> "
 	std::cout << "DESCARTAR " << pos << " -> ";
 
@@ -112,8 +125,9 @@ void descartar(tPila* descarte, Carta* mano, int* contador, int pos)
 	return;
 }
 
-void atacar(tCola* horda, int* vida, int* energia, int* turno)
+void atacar(tCola* horda, int* vida, int* energia, int* turno, bool* avisoVictoria, bool* derrota)
 {
+	if(*derrota) return;
 	//							"ATACAR -> "
 	std::cout << "ATACAR -> ";
 
@@ -121,29 +135,45 @@ void atacar(tCola* horda, int* vida, int* energia, int* turno)
 	if(horda->vacia())
 	{
 		std::cout << "HORDA_VACIA\n";
+		if(!(*avisoVictoria))
+		{
+			std::cout << "VICTORIA\n";
+			*avisoVictoria = true;
+		}
 		return;
 	}
 
 	//							"dmg=<n> turno=<t>"
 	(*turno)++;
-	std::cout << "dmg=" << minimo(4, horda->frenteRef().vida)
-		  << "turno=" << *turno;
+	std::cout << "dmg=" << minimo(DMG, horda->frenteRef().vida)
+		  << " turno=" << *turno;
+	
+	horda->frenteRef().vida = maximo(horda->frenteRef().vida-DMG, 0);
 
 	//							" MATA <idE>"
 	if(horda->frenteRef().vida <= 0)
 	{
-		std::cout << " MATA " << horda->frenteRef().id;
+		std::cout << " MATA " << horda->frenteRef().id << "\n";
 		horda->desencolar();
 		*energia = 3;
+		if(horda->vacia() && !(*avisoVictoria))
+		{
+			std::cout << "VICTORIA\n";
+			*avisoVictoria = true;
+		}
 		return;
 	}
 	
 	//							" CONTRAATAQUE -<n> (hp=<h>)"
 	std::cout << " CONTRAATAQUE -" 			
 		  << minimo(*vida, horda->frenteRef().ataque)
-		  << " (hp=" << maximo(0, (*vida) - horda->frenteRef().ataque);
-	(*vida) -= horda->frenteRef().ataque;
-	if(*vida < 0){ *vida = 0; return; }
+		  << " (hp=" << maximo(0, (*vida) - horda->frenteRef().ataque) << ")\n";
+	(*vida) = maximo(*vida - horda->frenteRef().ataque, 0);
+	if(*vida == 0)
+	{
+		std::cout << "DERROTA\n";
+		*derrota = true;
+	}
 	// muere el jugador :c 
 
 	*energia = 3;
@@ -182,8 +212,8 @@ void imprimirHorda(tCola* horda)
 
 void imprimirBestiario(const tABB* bestiario)
 {
-	std::cout << "BESTIARIO (in-orden): ";
-	if(bestiario->vacio()){ std::cout << "(vacio)\n"; return; }
+	std::cout << "BESTIARIO (in-orden):\n";
+	if(bestiario->vacio()){ std::cout << "  (vacio)\n"; return; }
 
 	bestiario->inOrden(std::cout);
 
