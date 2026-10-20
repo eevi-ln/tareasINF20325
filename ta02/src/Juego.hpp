@@ -3,6 +3,8 @@
 
 #include "Pila.hpp"
 #include "Cola.hpp"
+#include "ABB.hpp"
+#include "AVL.hpp"
 
 #define MAX_MANO 5
 #define MAX_VIDA 30
@@ -15,7 +17,7 @@ int maximo(int, int);
 void robar(tPila*, tPila*, Carta*, int*);			/*x*/
 void jugar(tCola*, tPila*, Carta*, int*, int*, int*, int);	/*x*/
 void descartar(tPila*, Carta*, int*, int);			/*x*/
-void atacar(tCola*, Carta*, int*, int*, int*);			/*x*/
+void atacar(tCola*, int*, int*, int*);			/*x*/
 void imprimirMano(Carta*, int*);				/*x*/
 
 //								HORDA
@@ -24,7 +26,8 @@ void imprimirHorda(tCola*);					/*x*/
 //								BESTIARIO
 void imprimirBestiario(const tABB*);				/*x*/
 
-//								GUARDAR
-void guardar();							/*x*/
+//								GRIMORIO
+void imprimirAVL(const tAVL*);					/*x*/
+void guardar(const tAVL*, const std::string*);			/*x*/
 
 #endif

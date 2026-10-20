@@ -1,10 +1,10 @@
 #include "Juego.hpp"
 
 int minimo(int a, int b)
-{ return a < b ? a : b }
+{ return a < b ? a : b; }
 
 int maximo(int a, int b)
-{ return a > b ? a : b }
+{ return a > b ? a : b; }
 
 void robar(tPila* mazo, tPila* descarte, Carta* mano, int* contador)
 {
@@ -13,21 +13,21 @@ void robar(tPila* mazo, tPila* descarte, Carta* mano, int* contador)
 	//							"MANO_LLENA"
 	if(*contador == MAX_MANO)
 	{
-		std::cout << "MANO_LLENA\n"
+		std::cout << "MANO_LLENA\n";
 		return;
 	}
 
 	//							"RECICLAJE: descarte ->mazo"
-	if(mazo->vacio() && !descarte->vacio())
+	if(mazo->vacia() && !descarte->vacia())
 	{
-		while(!descarte->vacio())
+		while(!descarte->vacia())
 			mazo->push(descarte->pop());
 
 		std::cout << "RECICLAJE: descarte -> mazo\n";
 	}
 	
 	//							"MAZO_VACIO"
-	if(mazo->vacio())
+	if(mazo->vacia())
 	{
 		std::cout << "MAZO_VACIO\n";
 		return;
@@ -45,25 +45,25 @@ void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, 
 	//							"JUGAR <pos> -> "
 	std::cout << "JUGAR " << pos << " -> ";
 	//							"POS_INVALIDA"
-	if(!(pos >= 1 && pos <= *contador)
+	if(!(pos >= 1 && pos <= *contador))
 	{
 		std::cout << "POS_INVALIDA\n";
 		return;
 	}
 	
 	//							"ENERGIA_INSUFICIENTE"
-	if(mazo[pos-1].coste > energia)
+	if(mano[pos-1].coste > *energia)
 	{
 		std::cout << "ENERGIA_INSUFICIENTE\n";
 		return;
 	}
 
-	energia -= mazo[pos-1].coste;
+	*energia -= mano[pos-1].coste;
 	//							"<id> (energia=<e>)"
-	std::cout << mazo[pos-1].id << " (energia=" << energia << ")";
-	if(!horda->vacio())
+	std::cout << mano[pos-1].id << " (energia=" << *energia << ")";
+	if(!horda->vacia())
 	{
-		horda->frenteRef().vida -= mazo[pos-1].ataque;
+		horda->frenteRef().vida -= mano[pos-1].ataque;
 	}
 
 	//							" MATA <idE>"
@@ -71,14 +71,14 @@ void jugar(tCola* horda, tPila* descarte, Carta* mano, int* vida, int* energia, 
 		std::cout << " MATA " << horda->frenteRef().id;
 
 	//							" CURA +<n>"
-	if(mazo[pos-1].fx == efecto::CURACION && vida < 30)
+	if(mano[pos-1].fx == efecto::CURACION && *vida < 30)
 	{
-		std::cout << " CURA +" << minimo(30-vida, 3);
-		vida = minimo(30, vida+3);
+		std::cout << " CURA +" << minimo(30-(*vida), 3);
+		*vida = minimo(30, (*vida)+3);
 	}
 	std::cout << "\n";
 
-	contador--;
+	descarte->push(mano[(*contador)--]);
 	for(int i = pos-1; i < *contador; i++)
 	{
 		mano[i] = mano[i+1];
@@ -100,8 +100,8 @@ void descartar(tPila* descarte, Carta* mano, int* contador, int pos)
 	}
 
 	//							"<id>"
-	descarte->push(mazo[pos-1])
-	std::cout << mazo[pos-1].id << "\n";
+	descarte->push(mano[pos-1]);
+	std::cout << mano[pos-1].id << "\n";
 
 	(*contador)--;
 	for(int i = pos-1; i < *contador; i++)
@@ -112,7 +112,7 @@ void descartar(tPila* descarte, Carta* mano, int* contador, int pos)
 	return;
 }
 
-void atacar(tCola* horda, Carta* mano, int* vida, int* energia, int* turno)
+void atacar(tCola* horda, int* vida, int* energia, int* turno)
 {
 	//							"ATACAR -> "
 	std::cout << "ATACAR -> ";
@@ -129,7 +129,7 @@ void atacar(tCola* horda, Carta* mano, int* vida, int* energia, int* turno)
 	std::cout << "dmg=" << minimo(4, horda->frenteRef().vida)
 		  << "turno=" << *turno;
 
-	//				j			" MATA <idE>"
+	//							" MATA <idE>"
 	if(horda->frenteRef().vida <= 0)
 	{
 		std::cout << " MATA " << horda->frenteRef().id;
@@ -141,8 +141,8 @@ void atacar(tCola* horda, Carta* mano, int* vida, int* energia, int* turno)
 	//							" CONTRAATAQUE -<n> (hp=<h>)"
 	std::cout << " CONTRAATAQUE -" 			
 		  << minimo(*vida, horda->frenteRef().ataque)
-		  << " (hp=" << maximo(0, vida - horda->frenteRef.ataque);
-	(*vida) -= horda->frenteRef
+		  << " (hp=" << maximo(0, (*vida) - horda->frenteRef().ataque);
+	(*vida) -= horda->frenteRef().ataque;
 	if(*vida < 0){ *vida = 0; return; }
 	// muere el jugador :c 
 
@@ -173,7 +173,7 @@ void imprimirHorda(tCola* horda)
 	{
 		e = horda->frenteValue();
 		std::cout << e.id << "(vida=" << e.vida << ")"
-			  << ((i == horda->tamanio()-1) ? '\n' : ' '));
+			  << ((i == horda->tamanio()-1) ? '\n' : ' ');
 		horda->encolar(horda->desencolar());
 	}
 
@@ -192,15 +192,11 @@ void imprimirBestiario(const tABB* bestiario)
 
 void imprimirAVL(const tAVL* grimorio)
 {
-	grimorio->preOrden(std::cout);
-	std::cout << "\n";
-	grimorio->inOrden(std::cout);
-	std::cout << "\n";
-
+	grimorio->guardarRecorridos(std::cout);
 	return;
 }
 
-void guardar(tAVL* grimorio, const std::string* arch)
+void guardar(const tAVL* grimorio, const std::string* arch)
 {
 	std::fstream output(*arch, std::ios::out);
 
@@ -211,9 +207,7 @@ void guardar(tAVL* grimorio, const std::string* arch)
 		return;
 	}
 
-	grimorio->preOrden(output);
-	fstream << "\n";
-	grimorio->inOrden(output);
+	grimorio->guardarRecorridos(output);
 
 	std::cout << "GUARDADO " << *arch << "\n";
 }

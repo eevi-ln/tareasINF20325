@@ -10,6 +10,15 @@ void tCola:: encolar(const Enemigo &dato)
 {
 	tNodoCola* aux = new tNodoCola(dato);
 
+	if(tam == 0)
+	{
+		frente = aux;
+		fin = aux;
+
+		tam++;
+		return;
+	}
+
 	fin->sig = aux;
 	fin = aux;
 
@@ -30,24 +39,16 @@ Enemigo tCola::desencolar()		/* pre: !vacia() */
 }
 
 Enemigo tCola::frenteValue() const	/* pre: !vacia (); copia */
-{
-	return frente->dato;
-}
+{ return frente->dato; }
 
 Enemigo& tCola::frenteRef()		/* pre: !vacia(); permite modificar el frente */
-{
-	return frente->dato;
-}
+{ return frente->dato; }
 
 bool tCola::vacia() const
-{
-	return tam < 1;
-}
+{ return tam < 1; }
 
 int tCola::tamanio() const
-{
-	return tam;
-}
+{ return tam; }
 
 void tCola::clear()
 {

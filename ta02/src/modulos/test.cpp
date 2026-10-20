@@ -5,7 +5,7 @@
 
 int main()
 {
-	std::istringstream test("ThisIsATest\t    2     \n");
+	std::istringstream test("ThisIsATest \t xd  ddd");
 	std::string line;
 	std::getline(test, line, '\n');
 	std::string comando;

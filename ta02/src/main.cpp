@@ -1,8 +1,4 @@
-#include "ABB.hpp"
-#include "AVL.hpp"
-#include "Cola.hpp"
 #include "Juego.hpp"
-#include "Pila.hpp"
 
 const unsigned char DEBUG = 0;
 
@@ -19,18 +15,19 @@ const std::string HEADERS[] 	= { "ID|NOMBRE|COSTE|ATAQUE|EFECTO",
 
 void toMayus(std::string* s)
 {
-	for(int i = 0; i < s->length(); i++)
+	for(size_t i = 0; i < s->length(); i++)
 		s->at(i) -= ((s->at(i) >= 'a' && s->at(i) <= 'z') ? ('a'-'A') : 0);
 }
 
-int count(const std::string* s, char c)
+size_t count(const std::string* s, char c)
 {
-	int result = 0;
-	for(int i = 0; i < s->length(); i++) 
+	size_t result = 0;
+	for(size_t i = 0; i < s->length(); i++) 
 		if(s->at(i) == c) result++;
 
 	return result;
 }
+
 void truncarEspacios(std::string* s)
 {
 	std::string result{};
@@ -52,7 +49,7 @@ void truncarEspacios(std::string* s)
 
 bool isNumeric(const std::string* s)
 {
-	for(int i = 0; i < s->length(); i++) 
+	for(size_t i = 0; i < s->length(); i++) 
 		if(!(s->at(i) >= '0' && s->at(i) <= '9') || s->at(0) == '0')
 			return false;
 
@@ -83,12 +80,55 @@ int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* in
 	return (int)num;
 }
 
+int leerArgumentos(const std::string* line, std::string* comando, std::string* argumento)
+{
+	short argNum = 0;
+
+	short l = 0;
+	short r = line->find_first_of(" \t", l);
+	*comando = line->substr(l, r-l);
+
+	std::string temp;
+
+	l = line->find_first_not_of(" \t", r);
+
+	if(l != -1)
+	{
+		argNum = 1;
+		r = line->find_first_of(" \t", l+1);
+		*argumento = line->substr(l, r-l);
+
+		if(r != -1)
+		{
+			argNum = 2;
+			temp = line->substr(r);
+
+		}
+	}
+
+	return argNum;
+}
+
 short transformar(const std::string* s)
 {
-	if(*s == "@GRIMORIO") return 0;
-	if(*s == "@BESTIARIO") return 1;
-	if(*s == "@MAZO") return 2;
-	if(*s == "@HORDA") return 3;
+	if(*s == "@GRIMORIO") 			return 0;
+	else if(*s == "@BESTIARIO") 		return 1;
+	else if(*s == "@MAZO") 			return 2;
+	else if(*s == "@HORDA") 		return 3;
+	return -1;
+}
+
+short argCount(const std::string* s)
+{
+	if(*s == "ROBAR") 			return 0;
+	else if(*s == "JUGAR") 			return 1;
+	else if(*s == "DESCARTAR") 		return 1;
+	else if(*s == "ATACAR") 		return 0;
+	else if(*s == "IMPRIMIR_MANO") 		return 0;
+	else if(*s == "IMPRIMIR_HORDA") 	return 0;
+	else if(*s == "IMPRIMIR_BESTIARIO") 	return 0;
+	else if(*s == "IMPRIMIR_AVL") 		return 0;
+	else if(*s == "GUARDAR")		return 1;
 	return -1;
 }
 
@@ -123,7 +163,7 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 
 	if(count(&col, ' ') != 0) truncarEspacios(&col);
 
-	int i = 0;
+	size_t i = 0;
 	for(; i < col.length(); i++)
 		c.nombre[i] = col[i];
 	c.nombre[i] = '\0';
@@ -190,7 +230,7 @@ void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
 
 	if(count(&col, ' ') != 0) truncarEspacios(&col);
 
-	int i = 0;
+	size_t i = 0;
 	for(; i < col.length(); i++)
 		e.nombre[i] = col[i];
 	e.nombre[i] = '\0';
@@ -250,8 +290,6 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 	if(!inicio.is_open())
 	{ std::cerr << "archivo inexistente"; return error(i); }
 
-	Carta tempC;
-	Enemigo tempE;
 	short seccion = -2;
 
 	bool order[4]{false};
@@ -301,97 +339,75 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 	return true;
 }
 
-bool cargarComandos(const std::string* path, tAVL* grimorio, tABB* bestiario, tPila* mazo, tPila* descarte, tCola* horda,
+void cargarComandos(const std::string* path, const std::string* salida, tAVL* grimorio, tABB* bestiario, tPila* mazo, tPila* descarte, tCola* horda,
 		    Carta* mano, int* contador, int* turno, int* vida, int* energia)
 {
 	std::fstream comandos(*path, std::ios::in);
-	int i = 0;
 
 	if(!comandos.is_open())
-	{ std::cerr << "archivo inexistente"; return error(i); }
+	{ std::cerr << "archivo inexistente"; return; }
+
+	std::string stringLine;
 
 	std::string comando;
 	std::string argumento;
-	std::string stringLine;
+	long argNumerico;
 	while(!comandos.eof())
 	{
 		std::getline(comandos, stringLine, '\n');
-		std::istringstream streamLine(input);
-
-		streamLine >> comando;
-		toMayus(*comando);
-		if(comando == "ROBAR")
+		short nArgs = leerArgumentos(&stringLine, &comando, &argumento);
+		toMayus(&comando);
+		
+		if(argCount(&comando) == nArgs)
 		{
-			streamLine >> argumento;
-			if(argumento.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
+			toMayus(&comando);
+			if(comando == "ROBAR")
 				robar(mazo, descarte, mano, contador);
-		}
-		else if(commando == "JUGAR")
-		{
-			streamLine >> argumento;
-			streamLine >> commando;
-			if(comando.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
-				robar(mazo, descarte, mano, contador);
-		}
-		else if(commando == "DESCARTAR")
-		{
 
-		}
-		else if(commando == "ATACAR")
-		{
-			streamLine >> argumento;
-			if(argumento.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
-				atacar(horda, mano, vida, energia, turno);
+			else if(comando == "JUGAR")
+			{
+				if(!isNumeric(&argumento))
+					std::cerr << "Tipo de argumento inválido";
+				else
+				{
+					argNumerico = std::strtol(argumento.data(), nullptr, 10);
+					jugar(horda, descarte, mano, vida, energia, contador, argNumerico);
+				}
+			}
 
-		}
-		else if(commando == "IMPRIMIR_MANO")
-		{
-			streamLine >> argumento;
-			if(argumento.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
+			else if(comando == "DESCARTAR")
+			{
+				if(!isNumeric(&argumento))
+					std::cerr << "Tipo de argumento inválido";
+				else
+				{
+					argNumerico = std::strtol(argumento.data(), nullptr, 10);
+					descartar(descarte, mano, contador, argNumerico);
+				}
+			}
+
+			else if(comando == "ATACAR")
+				atacar(horda, vida, energia, turno);
+
+			else if(comando == "IMPRIMIR_MANO")
 				imprimirMano(mano, contador);
-		}
-		else if(commando == "IMPRIMIR_HORDA")
-		{
-			streamLine >> argumento;
-			if(argumento.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
-				imprimirHorda(horda);
-		}
-		else if(commando == "IMPRIMIR_BESTIARIO")
-		{
-			streamLine >> argumento;
-			if(argumento.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
+
+			else if(comando == "IMPRIMIR_HORDA")
+					imprimirHorda(horda);
+
+			else if(comando == "IMPRIMIR_BESTIARIO")
 				imprimirBestiario(bestiario);
-		}
-		else if(commando == "IMPRIMIR_AVL")
-		{
-			streamLine >> argumento;
-			if(argumento.length() != 0)
-				std::cerr << "Se recibió más argumentos de los necesarios";
-			else
+
+			else if(comando == "IMPRIMIR_AVL")
 				imprimirAVL(grimorio);
 		}
-		else if(commando == "GUARDAR")
+
+		if(comando == "GUARDAR")
 		{
+			if(nArgs == 0) guardar(grimorio, salida);
+			if(nArgs == 1) guardar(grimorio, &argumento);
 
 		}
-		else
-		{
-			std::cerr << "Comando desconocido\n";
-		}
-
-
 	}
 }
 
@@ -425,8 +441,8 @@ int main(int argc, char* argv[])
 	int energia{MAX_ENERGIA};
 	
 	if(!cargarInicio(&inicio, &grimorio, &bestiario, &mazo, &horda)) return 2;
-	if(!cargarComandos(&comandos, &grimorio, &bestiario, &mazo, &descarte, &horda,
-			   mano, &contador, &turno, &vida, &energia)) return 2;
+	cargarComandos(&comandos, &salida , &grimorio, &bestiario, &mazo, &descarte, &horda,
+		       mano, &contador, &turno, &vida, &energia);
 
 	return 0;
 }
