@@ -447,7 +447,8 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 
 int main(int argc, char* argv[])
 {
-	if(argc < 3)
+	
+	if(argc <= 3)
 	{
 		std::cerr
 		<< "ERROR : argumentos faltantes\n"
@@ -456,9 +457,11 @@ int main(int argc, char* argv[])
 		return 1;
 	}
 
+	
 	std::string inicio(argv[1]);
 	std::string comandos(argv[2]);
 	std::string salida(argv[3]);
+	
 	
 	tAVL grimorio;
 	tABB bestiario;

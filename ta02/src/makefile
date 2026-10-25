@@ -25,9 +25,9 @@ Juego.o: Juego.cpp Juego.hpp
 Tipos.o: Tipos.cpp Tipos.hpp
 	$(CXX) $(CPPFLAGS) -c $^
 
-.PHONY: clean runA runB runC runD runE runF compA compB compC compD compE compF
+.PHONY: clean runA runB runC runD runE runF runLL runLR runRL runRR compA compB compC compD compE compF compLL compLR compRL compRR
 clean:
-	rm -f *.o *.swp *.pch *.out *.swp tarea2 *.gch vgcore*
+	rm -f *.o *.swp *.pch *.out *.swp tarea2 *.gch *.txt vgcore*
 
 runA: all
 	./tarea2 ../testCases/suiteA/inicio_A.txt ../testCases/suiteA/partida_A.txt arbol_A.txt > ../testCases/suiteA/salidaAReal.txt
@@ -46,6 +46,19 @@ runE: all
 
 runF: all
 	./tarea2 ../testCases/suiteF/inicio_F.txt ../testCases/suiteF/partida_F.txt arbol_F.txt > ../testCases/suiteF/salidaFReal.txt
+
+runLL: all
+	./tarea2 ../testCases/suiteLL/inicio_AVL_LL.txt ../testCases/suiteLL/partida_AVL_LL.txt arbol_AVL_LL.txt > ../testCases/suiteLL/salidaAVL_LLReal.txt
+
+runLR: all
+	./tarea2 ../testCases/suiteLR/inicio_AVL_LR.txt ../testCases/suiteLR/partida_AVL_LR.txt arbol_AVL_LR.txt > ../testCases/suiteLR/salidaAVL_LRReal.txt
+
+runRL: all
+	./tarea2 ../testCases/suiteRL/inicio_AVL_RL.txt ../testCases/suiteRL/partida_AVL_RL.txt arbol_AVL_RL.txt > ../testCases/suiteRL/salidaAVL_RLReal.txt
+
+runRR: all
+	./tarea2 ../testCases/suiteRR/inicio_AVL_RR.txt ../testCases/suiteRR/partida_AVL_RR.txt arbol_AVL_RR.txt > ../testCases/suiteRR/salidaAVL_RRReal.txt
+
 
 compA: runA
 	@echo "Comparando salida (stdout):\n"
@@ -82,3 +95,27 @@ compF: runF
 	diff -q ../testCases/suiteF/salida_F_esperada.txt ../testCases/suiteF/salidaFReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteF/arbol_F_esperado.txt arbol_F.txt
+
+compLL: runLL
+	@echo "Comparando salida (stdout):\n"
+	diff -q ../testCases/suiteLL/salida_AVL_LL_esperada.txt ../testCases/suiteLL/salidaAVL_LLReal.txt
+	@echo "Comparando árbol:\n"
+	diff -q ../testCases/suiteLL/arbol_AVL_LL_esperado.txt arbol_AVL_LL.txt
+
+compLR: runLR
+	@echo "Comparando salida (stdout):\n"
+	diff -q ../testCases/suiteLR/salida_AVL_LR_esperada.txt ../testCases/suiteLR/salidaAVL_LRReal.txt
+	@echo "Comparando árbol:\n"
+	diff -q ../testCases/suiteLR/arbol_AVL_LR_esperado.txt arbol_AVL_LR.txt
+
+compRL: runRL
+	@echo "Comparando salida (stdout):\n"
+	diff -q ../testCases/suiteRL/salida_AVL_RL_esperada.txt ../testCases/suiteRL/salidaAVL_RLReal.txt
+	@echo "Comparando árbol:\n"
+	diff -q ../testCases/suiteRL/arbol_AVL_RL_esperado.txt arbol_AVL_RL.txt
+
+compRR: runRR
+	@echo "Comparando salida (stdout):\n"
+	diff -q ../testCases/suiteRR/salida_AVL_RR_esperada.txt ../testCases/suiteRR/salidaAVL_RRReal.txt
+	@echo "Comparando árbol:\n"
+	diff -q ../testCases/suiteRR/arbol_AVL_RR_esperado.txt arbol_AVL_RR.txt
