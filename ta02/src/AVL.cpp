@@ -1,14 +1,47 @@
 #include "AVL.hpp"
 
+/*****
+* tAVL
+******
+* Constructor del AVL, inicializa raiz y numNodos
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 tAVL::tAVL(){
     raiz = nullptr;
     numNodos = 0;
 }
 
+/*****
+* tAVL
+******
+* Destructor del AVL, llama a la función clear()
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 tAVL::~tAVL(){
     clear();
 }
 
+/*****
+* bool insertar
+******
+* Inserta una carta al grimorio ordenándolo por id, y rebalancea el arbol llamando a balancear()
+******
+* Input:
+* onst Carta &c: carta a insertar
+******
+* Returns:
+* bool: true si se inserta la carta, false si la carta ya estaba en el grimorio
+*****/
 bool tAVL::insertar(const Carta &c){
     int id = c.id;
     tNodoAVL* curr = raiz;
@@ -19,9 +52,9 @@ bool tAVL::insertar(const Carta &c){
         raiz->izq = nullptr;
         raiz->c = c;
         raiz->id = id;
-        raiz->altura = 1;
+        raiz->altura = 0;
         numNodos++;
-        return false;
+        return true;
     }
 
     while(true){
@@ -34,7 +67,7 @@ bool tAVL::insertar(const Carta &c){
                 curr->izq->der = nullptr;
                 curr->izq->c = c;
                 curr->izq->id = id;
-                curr->izq->altura = 1;
+                curr->izq->altura = 0;
                 numNodos++;
                 tNodoAVL* aux = new tNodoAVL;
                 aux->der = raiz;
@@ -52,7 +85,7 @@ bool tAVL::insertar(const Carta &c){
                 curr->der->der = nullptr;
                 curr->der->c = c;
                 curr->der->id = id;
-                curr->der->altura = 1;
+                curr->der->altura = 0;
                 numNodos++;
                 tNodoAVL* aux = new tNodoAVL;
                 aux->der = raiz;
@@ -67,6 +100,18 @@ bool tAVL::insertar(const Carta &c){
     }
 }
 
+/*****
+* bool buscar
+******
+* Busca una carta por id y se lo asigna a un puntero
+******
+* Input:
+* int id: el id de la carta a buscar
+* Carta* out: puntero inicialmente vacio que termina apuntando a la carta buscada
+******
+* Returns:
+* bool: true si encuentra a la carta, false si no la encuentra
+*****/
 bool tAVL::buscar(int id, Carta* out) const{
     tNodoAVL* curr = raiz;
 
@@ -83,6 +128,17 @@ bool tAVL::buscar(int id, Carta* out) const{
     return false;
 }
 
+/*****
+* void guardarRecorridos
+******
+* Guarda el id de las cartas en recorrido pre-orden e in-orden en un flujo ostream usando helpers
+******
+* Input:
+* ostream &salida: flujo ostream para insertar los id
+******
+* Returns:
+* None
+*****/
 void tAVL::guardarRecorridos(ostream &salida) const{
     preOrdenHelp(salida, 0, raiz);
     salida << "\n";
@@ -91,6 +147,19 @@ void tAVL::guardarRecorridos(ostream &salida) const{
     salida << "\n";
 }
 
+/*****
+* void preOrdenHelp
+******
+* Helper que va guardando el id de las cartas y su profundidad en recorrido pre-orden en un flujo ostream usando recurción
+******
+* Input:
+* ostream &salida: flujo ostream para insertar los id y las profundidades
+* int profundidad: profundidad del nodo actual, empieza en 0 y va aumentando en cada paso recursivo
+* tNodoAVL* n: nodo actual, inicialmente es la raiz y va cambiando en cada paso recursivo
+******
+* Returns:
+* None
+*****/
 void tAVL::preOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n) const{
     if(n == nullptr) return;
     if(profundidad == 0){
@@ -103,6 +172,20 @@ void tAVL::preOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n) const{
     preOrdenHelp(salida, profundidad+1, n->der);
 }
 
+/*****
+* void inOrdenHelp
+******
+* Helper que va guardando el id de las cartas y su profundidad en recorrido in-orden en un flujo ostream usando recurción
+******
+* Input:
+* ostream &salida: flujo ostream para insertar los id y las profundidades
+* int profundidad: profundidad del nodo actual, empieza en 0 y va aumentando en cada paso recursivo
+* tNodoAVL* n: nodo actual, inicialmente es la raiz y va cambiando en cada paso recursivo
+* bool &flag: usada para diferenciar el primer id en guardarse y que no guarde un espacio de más
+******
+* Returns:
+* None
+*****/
 void tAVL::inOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n, bool &flag) const{
     if(n == nullptr) return;
     
@@ -118,12 +201,34 @@ void tAVL::inOrdenHelp(ostream &salida, int profundidad, tNodoAVL* n, bool &flag
     inOrdenHelp(salida, profundidad+1,n->der, flag);
 }
 
+/*****
+* void clear
+******
+* Vacia el grimorio usando un helper e inicializa raiz y numNodos
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 void tAVL::clear(){
     clearHelp(raiz);
     numNodos = 0;
     raiz = nullptr;
 }
 
+/*****
+* void clearHelp
+******
+* Helper para vaciar el grimorio, usa recurción para recorrer el árbol en postorden y va liberando la memoria
+******
+* Input:
+* tNodoAVL* n: nodo actual, inicialmente es la raiz y va cambiando en cada paso recursivo
+******
+* Returns:
+* None
+*****/
 void tAVL::clearHelp(tNodoAVL* n){
         if(n == nullptr){
         return;
@@ -134,7 +239,18 @@ void tAVL::clearHelp(tNodoAVL* n){
     delete n;
 }
 
-
+/*****
+* void balancear
+******
+* Balancea el árbol en la rama en la que se añadió una nueva carta, busca con recurción la hoja y se va devolviendo hasta la raiz
+******
+* Input:
+* tNodoAVL* inicio: nodo desde el cual se revisan los desvalances, al inicio es un nodo auxiliar anterior a la raiz va avanzando en cada paso recursivo
+* tNodoAVL* fin: nodo hoja que acaba de ser insertado
+******
+* Returns:
+* None
+*****/
 void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin){
     if(((inicio->der)?(inicio->der->id == fin->id):false) || ((inicio->izq)?(inicio->izq->id == fin->id):false)){
         return;
@@ -143,7 +259,7 @@ void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin){
     if(inicio->der == raiz || fin->id > inicio->id){
         balancear(inicio->der, fin);
         tNodoAVL* temp = inicio->der;
-        temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
+        temp->altura = std::max(((temp->der)?(temp->der->altura):(-1)), ((temp->izq)?(temp->izq->altura):(-1))) +1;
         if(factorBalance(temp) == -2){
             if(factorBalance(temp->izq) == -1){
                 inicio->der = rotDer(temp);
@@ -160,7 +276,7 @@ void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin){
     }else{
         balancear(inicio->izq, fin);
         tNodoAVL* temp = inicio->izq;
-        temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
+        temp->altura = std::max(((temp->der)?(temp->der->altura):(-1)), ((temp->izq)?(temp->izq->altura):(-1))) +1;
         if(factorBalance(temp) == -2){
             if(factorBalance(temp->izq) == -1){
                 inicio->izq = rotDer(temp);
@@ -177,14 +293,47 @@ void tAVL::balancear(tNodoAVL* inicio, tNodoAVL* fin){
     }
 }
 
+/*****
+* int altura
+******
+* Retorna la altura de un nodo dado
+******
+* Input:
+* tNodoAVL *n: nodo del cual se quiere saber la altura
+******
+* Returns:
+* int: la altura del nodo
+*****/
 int tAVL::altura(tNodoAVL *n) const{
     return n->altura;
 }
 
+/*****
+* int factorBalance
+******
+* Retorna el factor de balance de un nodo como altura del hijo derecho menos altura del hijo izquierdo
+******
+* Input:
+* tNodoAVL *n: nodo del cual se quiere saber su factor de balance
+******
+* Returns:
+* int: el factor de balance del nodo
+*****/
 int tAVL::factorBalance(tNodoAVL *n) const{
-    return ((n->der)?(n->der->altura):(0)) - ((n->izq)?(n->izq->altura):(0));
+    return ((n->der)?(n->der->altura):(-1)) - ((n->izq)?(n->izq->altura):(-1));
 }
 
+/*****
+* tNodoAVL* rotDer
+******
+* Hace una rotación simple a la derecha en un nodo dado y actualiza las alturas de los nodos afectados
+******
+* Input:
+* tNodoAVL *n: nodo al cual aplicarle la rotación
+******
+* Returns:
+* tNodoAVL*: el nodo que quedó en donde estaba n
+*****/
 tNodoAVL* tAVL::rotDer(tNodoAVL *n){
     tNodoAVL *temp = n->izq;
     n->izq = temp->der;
@@ -192,11 +341,22 @@ tNodoAVL* tAVL::rotDer(tNodoAVL *n){
     if(raiz == n){
         raiz = temp;
     }
-    n->altura = std::max(((n->der)?(n->der->altura):(0)), ((n->izq)?(n->izq->altura):(0))) +1;
-    temp->altura = std::max(((temp->der)?(temp->der->altura):(0)), ((temp->izq)?(temp->izq->altura):(0))) +1;
+    n->altura = std::max(((n->der)?(n->der->altura):(-1)), ((n->izq)?(n->izq->altura):(-1))) +1;
+    temp->altura = std::max(((temp->der)?(temp->der->altura):(-1)), ((temp->izq)?(temp->izq->altura):(-1))) +1;
     return temp;
 }
 
+/*****
+* tNodoAVL* rotDIzq
+******
+* Hace una rotación simple a la derecha en un nodo dado y actualiza las alturas de los nodos afectados
+******
+* Input:
+* tNodoAVL *n: nodo al cual aplicarle la rotación
+******
+* Returns:
+* tNodoAVL*: el nodo que quedó en donde estaba n
+*****/
 tNodoAVL* tAVL::rotIzq(tNodoAVL *n){
     tNodoAVL *temp = n->der;
     n->der = temp->izq;
@@ -209,20 +369,64 @@ tNodoAVL* tAVL::rotIzq(tNodoAVL *n){
     return temp;
 }
 
+/*****
+* tAVL
+******
+* Constructor del AVL, inicializa raiz y numNodos
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 tNodoAVL* tAVL::rotIzqDer(tNodoAVL *n){
     n->izq = rotIzq(n->izq);
     return rotDer(n);
 }
 
+/*****
+* tAVL
+******
+* Constructor del AVL, inicializa raiz y numNodos
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 tNodoAVL* tAVL::rotDerIzq(tNodoAVL *n){
     n->der = rotDer(n->der);
     return rotIzq(n);
 }
 
+/*****
+* tAVL
+******
+* Constructor del AVL, inicializa raiz y numNodos
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 void tAVL::print(){
     printHelp(raiz, 0);
 }
 
+/*****
+* tAVL
+******
+* Constructor del AVL, inicializa raiz y numNodos
+******
+* Input:
+* None
+******
+* Returns:
+* None
+*****/
 void tAVL::printHelp(tNodoAVL* n, int nivel){
     if(n == nullptr) return;
     printHelp(n->der, nivel+1);

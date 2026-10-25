@@ -61,61 +61,73 @@ runRR: all
 
 
 compA: runA
-	@echo "Comparando salida (stdout):\n"
+	@echo "A----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteA/salida_A_esperada.txt ../testCases/suiteA/salidaAReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteA/arbol_A_esperado.txt arbol_A.txt
+	@echo "----------------------------------"
 
 compB: runB
-	@echo "Comparando salida (stdout):\n"
+	@echo "B----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteB/salida_B_esperada.txt ../testCases/suiteB/salidaBReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteB/arbol_B_esperado.txt arbol_B.txt
+	@echo "----------------------------------"
 
 compC: runC
-	@echo "Comparando salida (stdout):\n"
+	@echo "C----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteC/salida_C_esperada.txt ../testCases/suiteC/salidaCReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteC/arbol_C_esperado.txt arbol_C.txt
+	@echo "----------------------------------"
 
 compD: runD
-	@echo "Comparando salida (stdout):\n"
+	@echo "D----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteD/salida_D_esperada.txt ../testCases/suiteD/salidaDReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteD/arbol_D_esperado.txt arbol_D.txt
+	@echo "----------------------------------"
 
 compE: runE
-	@echo "Comparando salida (stdout):\n"
+	@echo "E----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteE/salida_E_esperada.txt ../testCases/suiteE/salidaEReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteE/arbol_E_esperado.txt arbol_E.txt
+	@echo "----------------------------------"
 
 compF: runF
-	@echo "Comparando salida (stdout):\n"
+	@echo "F----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteF/salida_F_esperada.txt ../testCases/suiteF/salidaFReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteF/arbol_F_esperado.txt arbol_F.txt
+	@echo "----------------------------------"
 
 compLL: runLL
-	@echo "Comparando salida (stdout):\n"
+	@echo "LL----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteLL/salida_AVL_LL_esperada.txt ../testCases/suiteLL/salidaAVL_LLReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteLL/arbol_AVL_LL_esperado.txt arbol_AVL_LL.txt
+	@echo "----------------------------------"
 
 compLR: runLR
-	@echo "Comparando salida (stdout):\n"
+	@echo "LR----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteLR/salida_AVL_LR_esperada.txt ../testCases/suiteLR/salidaAVL_LRReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteLR/arbol_AVL_LR_esperado.txt arbol_AVL_LR.txt
+	@echo "----------------------------------"
 
 compRL: runRL
-	@echo "Comparando salida (stdout):\n"
+	@echo "RL----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteRL/salida_AVL_RL_esperada.txt ../testCases/suiteRL/salidaAVL_RLReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteRL/arbol_AVL_RL_esperado.txt arbol_AVL_RL.txt
+	@echo "----------------------------------"
 
 compRR: runRR
-	@echo "Comparando salida (stdout):\n"
+	@echo "RR----------Comparando salida (stdout):\n"
 	diff -q ../testCases/suiteRR/salida_AVL_RR_esperada.txt ../testCases/suiteRR/salidaAVL_RRReal.txt
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteRR/arbol_AVL_RR_esperado.txt arbol_AVL_RR.txt
+	@echo "----------------------------------"
+
+compAll: compA compB compC compD compE compF compLL compLR compRL compRR
