@@ -335,7 +335,8 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 			seccion = transformar(&input);
 			if(seccion == -1) return error(i);
 	
-			if(order[seccion] == true) return error(i); if(seccion >= 2 && !(order[0] && order[1])) return error(i);
+			if(order[seccion] == true
+			||(seccion >= 2 && !(order[0] && order[1]))) return error(i); 
 			order[seccion] = true;
 
 			header = true;
