@@ -25,7 +25,7 @@ Juego.o: Juego.cpp Juego.hpp
 Tipos.o: Tipos.cpp Tipos.hpp
 	$(CXX) $(CPPFLAGS) -c $^
 
-.PHONY: clean runA runB runC runD runE runF runLL runLR runRL runRR compA compB compC compD compE compF compLL compLR compRL compRR
+.PHONY: clean runA runB runC runD runE runF runLL runLR runRL runRR compA compB compC compD compE compF compLL compLR compRL compRR valA valB valC valD valE valF valLL valLR valRL valRR 
 clean:
 	rm -f *.o *.swp *.pch *.out *.swp tarea2 *.gch *.txt vgcore*
 
@@ -129,5 +129,36 @@ compRR: runRR
 	@echo "Comparando árbol:\n"
 	diff -q ../testCases/suiteRR/arbol_AVL_RR_esperado.txt arbol_AVL_RR.txt
 	@echo "----------------------------------"
+
+valA: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteA/inicio_A.txt ../testCases/suiteA/partida_A.txt arbol_A.txt
+
+valB: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteB/inicio_B.txt ../testCases/suiteB/partida_B.txt arbol_B.txt
+
+valC: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteC/inicio_C.txt ../testCases/suiteC/partida_C.txt arbol_C.txt
+
+valD: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteD/inicio_D.txt ../testCases/suiteD/partida_D.txt arbol_D.txt
+
+valE: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteE/inicio_E.txt ../testCases/suiteE/partida_E.txt arbol_E.txt
+
+valF: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteF/inicio_F.txt ../testCases/suiteF/partida_F.txt arbol_F.txt
+
+valLL: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteLL/inicio_AVL_LL.txt ../testCases/suiteLL/partida_AVL_LL.txt arbol_AVL_LL.txt
+
+valLR: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteLR/inicio_AVL_LR.txt ../testCases/suiteLR/partida_AVL_LR.txt arbol_AVL_LR.txt
+
+valRL: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteRL/inicio_AVL_RL.txt ../testCases/suiteRL/partida_AVL_RL.txt arbol_AVL_RL.txt
+
+valRR: all
+	valgrind --track-origins=yes ./tarea2 ../testCases/suiteRR/inicio_AVL_RR.txt ../testCases/suiteRR/partida_AVL_RR.txt arbol_AVL_RR.txt
+
 
 compAll: compA compB compC compD compE compF compLL compLR compRL compRR
