@@ -768,7 +768,7 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 				atacar(horda, vida, energia, turno, &avisoVictoria, &derrota);
 
 			else if(comando == "IMPRIMIR_MANO")
-				imprimirMano(mano, contador);
+				imprimirMano(mano, *contador);
 
 			else if(comando == "IMPRIMIR_HORDA")
 					imprimirHorda(horda);
