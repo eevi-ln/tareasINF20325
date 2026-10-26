@@ -1,6 +1,5 @@
 #include "ABB.hpp"
 
-
 /*****
 * tABB
 ******
@@ -17,7 +16,6 @@ tABB::tABB(){
     numNodos = 0;
 }
 
-
 /*****
 * ~tABB
 ******
@@ -32,7 +30,6 @@ tABB::tABB(){
 tABB::~tABB(){
     clear();
 }
-
 
 /*****
 * bool insertar
@@ -89,7 +86,6 @@ bool tABB::insertar(const Enemigo &dato){
         }
     }
 }
-
 
 /*****
 * bool buscar

@@ -9,7 +9,8 @@
 # Funcionamiento de nuestro código
 
 Nuestro código sigue el flujo lógico mencionado en el enunciado de la tarea.  
-Al ejecutar `./tarea2` con los argumentos necesarios lo primero que se hace es importar las estructuras presentes en el archivo binario dado, leyendo cada chunk y extrayendo el contenido de las lineas, populando los parrafos adecuados y agregando estos al objeto documento.  
+Al ejecutar `./tarea2` con los argumentos necesarios lo primero que se hace es 
+
 Posteriormente se procesan los comandos de edición de texto linea por linea. Estos comandos trabajan directamente sobre las estructuras de linea en sus parrafos correspondientes. Los comandos que modifican la cantidad de caracteres en una linea llaman al reflow correspondiente; este mismo tiene integrada la revisión de si es necesario o no aplicar su funcionalidad. Finalmente nuestro código termina con el procesamiento del comando de `"GUARDAR"`, imprimiento el contenido de todos los tNodoLinea en orden en un archivo de salida (de ruta dada o default).
 
 ## Espicificaciones de compilación

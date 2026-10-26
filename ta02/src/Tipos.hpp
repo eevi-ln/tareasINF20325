@@ -18,11 +18,6 @@ struct Carta{
 	int coste;
 	int ataque;
 	efecto fx;
-	
-
-    Carta() : id{0} {}
-
-    Carta(int i) : id{i} {}
 };
 
 struct Enemigo{

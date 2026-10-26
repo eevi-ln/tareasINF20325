@@ -349,7 +349,7 @@ tNodoAVL* tAVL::rotDer(tNodoAVL *n){
 /*****
 * tNodoAVL* rotDIzq
 ******
-* Hace una rotación simple a la derecha en un nodo dado y actualiza las alturas de los nodos afectados
+* Hace una rotación simple a la izquierda en un nodo dado y actualiza las alturas de los nodos afectados
 ******
 * Input:
 * tNodoAVL *n: nodo al cual aplicarle la rotación
@@ -370,15 +370,15 @@ tNodoAVL* tAVL::rotIzq(tNodoAVL *n){
 }
 
 /*****
-* tAVL
+* tNodoAVL* rotIzqDer
 ******
-* Constructor del AVL, inicializa raiz y numNodos
+* Hace una rotación doble a la izquierda y a la derecha en un nodo dado y actualiza las alturas de los nodos afectados
 ******
 * Input:
-* None
+* tNodoAVL *n: nodo al cual aplicarle la rotación
 ******
 * Returns:
-* None
+* tNodoAVL*: el nodo que quedó en donde estaba n
 *****/
 tNodoAVL* tAVL::rotIzqDer(tNodoAVL *n){
     n->izq = rotIzq(n->izq);
@@ -386,15 +386,15 @@ tNodoAVL* tAVL::rotIzqDer(tNodoAVL *n){
 }
 
 /*****
-* tAVL
+* tNodoAVL* rotDerIzq
 ******
-* Constructor del AVL, inicializa raiz y numNodos
+* Hace una rotación doble a la derecha y a la izquierda en un nodo dado y actualiza las alturas de los nodos afectados
 ******
 * Input:
-* None
+* tNodoAVL *n: nodo al cual aplicarle la rotación
 ******
 * Returns:
-* None
+* tNodoAVL*: el nodo que quedó en donde estaba n
 *****/
 tNodoAVL* tAVL::rotDerIzq(tNodoAVL *n){
     n->der = rotDer(n->der);
@@ -402,9 +402,9 @@ tNodoAVL* tAVL::rotDerIzq(tNodoAVL *n){
 }
 
 /*****
-* tAVL
+* void print
 ******
-* Constructor del AVL, inicializa raiz y numNodos
+* Función para debugear, dibuja el arbol por consola usando un helper
 ******
 * Input:
 * None
@@ -417,12 +417,13 @@ void tAVL::print(){
 }
 
 /*****
-* tAVL
+* void printHelp
 ******
-* Constructor del AVL, inicializa raiz y numNodos
+* Hace un in-orden para dibujar el arbol recursivamente con "-" para  diferenciar niveles y "<", "↗" y "↘" para los hijos
 ******
 * Input:
-* None
+* tNodoAVL* n: nodo actual, inicialmente es la raiz
+* int nivel: la profundidad del nodo actual para saber cuantos "-" imprimir, empieza en 0
 ******
 * Returns:
 * None
