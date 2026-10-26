@@ -74,7 +74,7 @@ size_t count(const std::string* s, char c)
 *	columna de un string dado.
 * Input:
 * 	std::string*
-* 	s : Puntero al string que es truncado.
+* 	const s : Puntero al string que es truncado.
 * Output:
 *	None.
 */
@@ -126,7 +126,7 @@ void truncarEspacios(std::string* s)
 *	reciban números negativos en la tarea.
 * Input:
 * 	std::string*
-* 	s : puntero al string que es revisado.
+* 	const s : puntero al string que es revisado.
 * Output:
 *	true : el string dado es un número.
 *	false : el string no es un número.
@@ -150,22 +150,35 @@ bool isNumeric(const std::string* s)
 *	revisión de la línea.
 * Input:
 * 	std::string*
-* 	s : puntero de la línea que es revisada, contiene "|"
-* 	que limitan las columnas donde se está leyendo los
-* 	números.
+* 	const s : puntero de la línea que es revisada, 
+* 	contiene "|" que limitan las columnas donde se está
+* 	leyendo los números.
+*
 * 	int*
 * 	l : posición donde inica la columna en la línea dada.
 * 	r : posición donde termina la columna en la línea dada.
 *	Estos son entregados como punteros para ser editados y
 *	facilitar la lectura de la próxima columna (ver
 *	funciones de procesarX más adelante)
+*
 *	int
 *	minim : mínimo número permitido para la variable que
 *	se está leyendo.
 *	maxim: máximo número permitido para la variable que
 *	se está leyendo.
+*	Por ejemplo para la VIDA en el bestiario minim = 1,
+*	maxim = 9999.
+*
+*	bool*
+*	interrupt : Puntero a variable que controla si seguir
+*	la lectura o no. Se cambia su valor a false si hubo
+*	algun error al intentar leer número y corta la lectura.
 * Output:
-*	
+*	int:
+*	Número entero leido, no es necesario que sea long pues
+*	nunca se pide recibir uno en la tarea. Se hace la
+*	revisión igualmente de si cabe el número dado en un
+*	int con signo de 32 bits.
 */
 int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* interrupt)
 {	
@@ -202,6 +215,23 @@ int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* in
 	return (int)num;
 }
 
+/*
+* Resumen:
+*	Lee por partes una linea dentro del contexto de un
+*	archivo partida.txt, separa comando y encuentra cuantos
+*	argumentos son dados para posteriormente facilitar la
+*	revisión de falta argumentos o argumentos sobrantes.
+* Input:
+*	std::string*
+*	const line : Puntero al string que contiene una línea
+*	entera dentro del contexto de un archivo partida.txt.
+*	comando : Puntero al string donde guardar el comando
+*	leido en la línea actual.
+*	argumento : Puntero al string donde guardar el argumento 
+*	leido en la línea actual.
+* Output:
+*	int : cantidad de argumentos leídos.
+*/
 int leerArgumentos(const std::string* line, std::string* comando, std::string* argumento)
 {
 	short argNum = 0;
@@ -231,6 +261,20 @@ int leerArgumentos(const std::string* line, std::string* comando, std::string* a
 	return argNum;
 }
 
+/*
+* Resumen:
+*	Función shortcut para poder convertir un string nombre
+*	de una sección a su indice correspondiente utilizado
+*	en distintas ocasiones en el código (ver por ejemplo
+*	arreglo HEADERS)
+*
+* Input:
+*	std::string*
+*	const s: puntero al string que es transformado
+* Output:
+*	short : identificador del string nombre de la sección
+*	convertido al indice adecuado.
+*/
 short transformar(const std::string* s)
 {
 	if(*s == "@GRIMORIO") 			return 0;
@@ -240,6 +284,16 @@ short transformar(const std::string* s)
 	return -1;
 }
 
+/*
+* Resumen:
+*	Función shortcut para verificar cantidad de argumentos
+*	que necesita un comando.
+* Input:
+*	std::string*
+*	s : Puntero al string del comando que se quiere revisar
+* Output:
+*	short : Cantidad de argumentos que espera el comando.
+*/
 short argCount(const std::string* s)
 {
 	if(*s == "ROBAR") 			return 0;
@@ -254,6 +308,31 @@ short argCount(const std::string* s)
 	return -1;
 }
 
+/*
+* Resumen:
+*	Función destinada a procesar una línea dentro del
+*	contexto de un archivo inicio.txt, sabiendo que la
+*	línea correspone a una de un grimorio. Hace uso de la
+*	función leerNum mencionada antes.
+*	Lee todas las variables del struct Carta y forma
+*	la carta correctamente para luego agregarla al grimorio.
+* Input:
+*	std::string*
+*	const s : Puntero al string con la línea del archivo 
+*	inicio.txt
+*
+*	tAVL*
+*	grimorio : Puntero al grimorio donde agregar la carta
+*	leída.
+*
+*	bool*
+*	interrupt : Puntero a variable que controla si seguir
+*	la lectura o no. Se cambia su valor a false si hubo
+* 	cualquier tipo de error durante la lectura, por ejemplo
+* 	si se encuentra algun problema al leer un número.
+* Output:
+*	None.
+*/
 void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 {
 	Carta c;
@@ -321,6 +400,32 @@ void procesarGrimorio(const std::string* s, tAVL* grimorio, bool* interrupt)
 	return;
 }
 
+/*
+* Resumen:
+*	Función destinada a procesar una línea dentro del
+*	contexto de un archivo inicio.txt, sabiendo que la
+*	línea correspone a una de un bestiario. Hace uso de la
+*	función leerNum mencionada antes.
+*	Lee todas las variables del struct Enemigo y forma
+*	al enemigo correctamente para luego agregarla al
+*	bestiario.
+* Input:
+*	std::string*
+*	const s : Puntero al string con la línea del archivo 
+*	inicio.txt
+*
+*	tABB*
+*	bestiario : Puntero al bestiario donde agregar al enemigo
+*	leído.
+*
+*	bool*
+*	interrupt : Puntero a variable que controla si seguir
+*	la lectura o no. Se cambia su valor a false si hubo
+* 	cualquier tipo de error durante la lectura, por ejemplo
+* 	si se encuentra algun problema al leer un número.
+* Output:
+*	None.
+*/
 void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
 {
 	Enemigo e;
@@ -377,6 +482,32 @@ void procesarBestiario(const std::string* s, tABB* bestiario, bool* interrupt)
 	return;
 }
 
+/*
+* Resumen:
+*	Función destinada a procesar una línea dentro del
+*	contexto de un archivo inicio.txt, sabiendo que la
+*	línea correspone a una de un mazo. Hace uso de la
+*	función isNumeric mencionada antes. Se busca si el ID 
+*	recibido está dentro del grimorio.
+* Input:
+*	std::string*
+*	const s : Puntero al string con la línea del archivo 
+*	inicio.txt
+*
+*	tAVL*
+*	grimorio : Puntero al grimorio donde buscar el ID.
+*
+*	tPila*
+*	mazo : Puntero a la pila donde agregar la nueva carta.
+*
+*	bool*
+*	interrupt : Puntero a variable que controla si seguir
+*	la lectura o no. Se cambia su valor a false si hubo
+* 	cualquier tipo de error durante la lectura, por ejemplo
+* 	si se encuentra algun problema al leer un número.
+* Output:
+*	None.
+*/
 void procesarMazo(const std::string* s, const tAVL* grimorio, tPila* mazo, bool* interrupt)
 { 
 	if(!isNumeric(s)){ *interrupt = true; return; }
@@ -390,6 +521,33 @@ void procesarMazo(const std::string* s, const tAVL* grimorio, tPila* mazo, bool*
 	return;
 }
 
+/*
+* Resumen:
+*	Función destinada a procesar una línea dentro del
+*	contexto de un archivo inicio.txt, sabiendo que la
+*	línea correspone a una de una horda. Hace uso de la
+*	función isNumeric mencionada antes. Se busca si el ID
+*	recibido está dentro del bestiario.
+* Input:
+*	std::string*
+*	const s : Puntero al string con la línea del archivo 
+*	inicio.txt
+*
+*	tABB*
+*	bestiario : Puntero al bestiario donde buscar el ID.
+*
+*	tPila*
+*	horda : Puntero a la horda donde agregar al nuevo
+*	enemigo.
+*
+*	bool*
+*	interrupt : Puntero a variable que controla si seguir
+*	la lectura o no. Se cambia su valor a false si hubo
+* 	cualquier tipo de error durante la lectura, por ejemplo
+* 	si se encuentra algun problema al leer un número.
+* Output:
+*	None.
+*/
 void procesarHorda(const std::string* s, const tABB* bestiario, tCola* horda, bool* interrupt)
 { 
 	if(!isNumeric(s)){ *interrupt = true; return; }
@@ -403,6 +561,48 @@ void procesarHorda(const std::string* s, const tABB* bestiario, tCola* horda, bo
 	return;
 }
 
+/*
+* Resumen:
+*	Se encarga de todo el procesado del archivo inicio. 
+*	Recibe el nombre del archivo a cargar, si el archivo no
+*	se puede abrir se detecta el error y termina la 
+*	ejecución de la tarea.
+*	Lee correctamente todas las líneas del archivo, 
+*	identificando cuando comienza una seccion, cuando hay
+*	comentarios o líneas vacias por ignorar, entre otros.
+*	Al entrar en el caso de la lectura de una sección 
+*	maneja el procesamiento de la línea a través de 
+*	las funciones particulares procesarX detalladas antes.
+*	Estas funciones están implementadas con el parametro
+*	booleano interrumptir que corta toda la lectura de 
+*	inicio si hay algún error. Cargar inicio crea todas las
+*	estructuras de la tarea.
+* Input:
+*	std::string*
+*	const path : Puntero al string que almacena la ruta
+*	donce encontrar el archivo inicio.
+*
+*	tAVL*
+*	grimorio : Puntero al grimorio que será poblado con la
+*	información del archivo inicio.txt
+*
+*	tABB*
+*	bestiario : Puntero al bestiario que será poblado con la
+*	información del archivo inicio.txt
+*
+*	tPila*
+*	mazo : Puntero al mazo que será poblado con la
+*	información del archivo inicio.txt
+*
+*	tCola*
+*	horda : Puntero a la horda que será poblada con la
+*	información del archivo inicio.txt
+* Output:
+*	true : Se completa la lectura del archivo entero sin
+*	problemas.
+*	false : Ocurrió algún error que interrumpió la
+*	lectura del archivo.
+*/
 bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPila* mazo, tCola* horda)
 {	
 	std::fstream inicio(*path, std::ios::in);
@@ -418,7 +618,7 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 
 	std::string input;
 	bool header = false;
-	bool interrupt;
+	bool interrupt = false;
 	while(!inicio.eof())
 	{
 		std::getline(inicio, input, '\n');
@@ -463,6 +663,56 @@ bool cargarInicio(const std::string* path, tAVL* grimorio, tABB* bestiario, tPil
 	return true;
 }
 
+/*
+* Resumen:
+*	Se encarga de todo el procesado del archivo partida. 
+*	Recibe el nombre del archivo a cargar, si el archivo no
+*	se puede abrir se detecta el error y termina la 
+*	ejecución de la tarea.
+*	Lee correctamente todas las líneas del archivo, 
+*	básicamente maneja el flujo del juego con la ejecución
+*	de los comandos correctos. Lee los comandos, lee sus
+*	argumentos y luego simplemente delega la lógica a la
+*	función correspondiente al comando.
+*	Se trabaja con punteros de las variables que engloban
+*	el funcionamiento del juego, tales como la vida y 
+*	energía para mantenerlas actualizadas a través de las
+*	llamadas de las funciones.
+* Input:
+*	std::string*
+*	const path : Puntero al string que almacena la ruta
+*	donce encontrar el archivo partida.
+*	const salida : Puntero al string que almacena la ruta
+*	default donde guardar el árbol en caso que de al llamar
+*	al comando GUARDAR este no tenga argumento.
+*
+*	tAVL*
+*	grimorio : Puntero al grimorio
+*
+*	tABB*
+*	bestiario : Puntero al bestiario.
+*
+*	tPila*
+*	mazo : Puntero al mazo.
+*	descarte : Puntero al descarte.
+*
+*	tCola*
+*	horda : Puntero a la horda.
+*
+*	Carta*
+*	mano : Puntero a la primera posición del arreglo
+*	estático mano.
+*
+*	int*
+*	contador : Variable contador usada en los comandos.
+*	turno : Variable turno usada en los comandos.
+*	vida : Variable vida usada en los comandos, es la vida  
+*	del jugador.
+*	energia : Variable energía usada en los comandos. Es
+*	la energía del jugador.
+* Output:
+* 	None.
+*/
 void cargarComandos(const std::string* path, const std::string* salida, tAVL* grimorio, tABB* bestiario, tPila* mazo, tPila* descarte, tCola* horda,
 		    Carta* mano, int* contador, int* turno, int* vida, int* energia)
 {
@@ -539,6 +789,25 @@ void cargarComandos(const std::string* path, const std::string* salida, tAVL* gr
 	}
 }
 
+/*
+* Resumen:
+* 	Punto de partida de la tarea, literalmente no pasa nada
+* 	si no existe esta función xd.
+* Input:
+*	int
+*	argc : cantidad de argumentos recibidos.
+*	
+*	char**
+*	argv : los argumentos recibidos en forma de arreglo de
+*	caracteres.
+* Output:
+*	int : 
+*	Código de salida 2 si hubo algún error en la lectura
+*	del archivo inicio.txt.
+*	Código de salida 1 si se recibió menos argumentos de
+*	los necesarios.
+*	Código de salida 0 si todo funcionó como corresponde.
+*/
 int main(int argc, char* argv[])
 {
 	
@@ -550,12 +819,10 @@ int main(int argc, char* argv[])
 		<< "<archivo_inicio.txt>, <archivo_comandos.txt> y <archivo_salida.txt>\n";
 		return 1;
 	}
-
 	
 	std::string inicio(argv[1]);
 	std::string comandos(argv[2]);
 	std::string salida(argv[3]);
-	
 	
 	tAVL grimorio;
 	tABB bestiario;
