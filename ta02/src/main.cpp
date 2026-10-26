@@ -2,6 +2,19 @@
 
 const unsigned char DEBUG = 0;
 
+/* 
+* Resumen:
+*	Función shortcut para avisar errores sin repetir 
+*       de manera tediosa el cout en el código.
+*
+* Input:
+*	int
+*	linea : número de la línea en la que ocurrió el error.
+*
+* Output:
+*	false : siempre retorna false, corta la carga del
+*	archivo inicio.txt
+*/
 bool error(int linea)
 {
 	std::cout << '[' << linea << "] ERROR\n";
@@ -13,12 +26,39 @@ const std::string HEADERS[] 	= { "ID|NOMBRE|COSTE|ATAQUE|EFECTO",
 				    "ID",
 				    "ID"};
 
+/*
+* Resumen:
+* 	Dado un puntero de string lo convierte a mayúsculas
+* 	se utiliza para en la revisión de coincidencia de 
+* 	comandos dado que estos son insensibles a mayúsculas.
+* Input:
+* 	std::string*
+* 	s : puntero al string que es convertido a mayúsculas.
+*
+* Output:
+* 	None.
+*/
 void toMayus(std::string* s)
 {
 	for(size_t i = 0; i < s->length(); i++)
 		s->at(i) -= ((s->at(i) >= 'a' && s->at(i) <= 'z') ? ('a'-'A') : 0);
 }
 
+/*
+* Resumen:
+* 	Dado un puntero a string cuenta la cantidad de 
+* 	apariencias de un char en él.
+* Input:
+* 	std::string*
+* 	s : puntero al string en el que se cuentan las
+* 	apariencias.
+*
+* 	char
+* 	c : caracter que será contado
+* Output:
+* 	size_t : cantidad de apariencias del char en el
+* 	string.
+*/
 size_t count(const std::string* s, char c)
 {
 	size_t result = 0;
@@ -28,6 +68,16 @@ size_t count(const std::string* s, char c)
 	return result;
 }
 
+/*
+* Resumen:
+*	Trunca los espacios al comienzo y el final de cada
+*	columna de un string dado.
+* Input:
+* 	std::string*
+* 	s : Puntero al string que es truncado.
+* Output:
+*	None.
+*/
 void truncarEspacios(std::string* s)
 {
 	std::string result;
@@ -65,6 +115,22 @@ void truncarEspacios(std::string* s)
 //	while(i--) s->pop_back();
 //}
 
+/*
+* Resumen:
+*	Revisa si un string dado es un número. Utilizado antes
+*	de intentar convertir a número con std::strtol y para
+*	saber si se entregó un argumento del tipo esperado.
+*	La función falla si se entrega un número negativo,
+*	pues el "-" mata la verificación, pero da lo mismo ya
+*	que de por si no hay ninguna ocasión en la que se 
+*	reciban números negativos en la tarea.
+* Input:
+* 	std::string*
+* 	s : puntero al string que es revisado.
+* Output:
+*	true : el string dado es un número.
+*	false : el string no es un número.
+*/
 bool isNumeric(const std::string* s)
 {
 	for(size_t i = 0; i < s->length(); i++) 
@@ -74,6 +140,33 @@ bool isNumeric(const std::string* s)
 	return true;
 }
 
+/*
+* Resumen:
+*	Lee un número en el contexto de lectura de un archivo
+*	inicio.txt. Revisa que sea número (ver isNumeric),
+*	luego revisa que esté dentro del rango esperado
+*	entregado. Avanza los cursores limitantes de la columna
+*	revisada al próximo para de "|" para facilitar la
+*	revisión de la línea.
+* Input:
+* 	std::string*
+* 	s : puntero de la línea que es revisada, contiene "|"
+* 	que limitan las columnas donde se está leyendo los
+* 	números.
+* 	int*
+* 	l : posición donde inica la columna en la línea dada.
+* 	r : posición donde termina la columna en la línea dada.
+*	Estos son entregados como punteros para ser editados y
+*	facilitar la lectura de la próxima columna (ver
+*	funciones de procesarX más adelante)
+*	int
+*	minim : mínimo número permitido para la variable que
+*	se está leyendo.
+*	maxim: máximo número permitido para la variable que
+*	se está leyendo.
+* Output:
+*	
+*/
 int leerNum(const std::string* s, int* l, int* r, int minim, int maxim, bool* interrupt)
 {	
 	long num;
