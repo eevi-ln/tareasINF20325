@@ -19,7 +19,7 @@ void robar(tPila*, tPila*, Carta*, int*, bool);				/*x*/
 void jugar(tCola*, tPila*, Carta*, int*, int*, int*, int, bool*, bool);	/*x*/
 void descartar(tPila*, Carta*, int*, int, bool);			/*x*/
 void atacar(tCola*, int*, int*, int*, bool*, bool*);			/*x*/
-void imprimirMano(Carta*, int*);					/*x*/
+void imprimirMano(const Carta*, int);					/*x*/
 
 //									HORDA
 void imprimirHorda(tCola*);						/*x*/
