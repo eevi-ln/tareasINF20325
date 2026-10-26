@@ -9,9 +9,7 @@
 # Funcionamiento de nuestro código
 
 Nuestro código sigue el flujo lógico mencionado en el enunciado de la tarea.  
-Al ejecutar `./tarea2` con los argumentos necesarios lo primero que se hace es 
-
-Posteriormente se procesan los comandos de edición de texto linea por linea. Estos comandos trabajan directamente sobre las estructuras de linea en sus parrafos correspondientes. Los comandos que modifican la cantidad de caracteres en una linea llaman al reflow correspondiente; este mismo tiene integrada la revisión de si es necesario o no aplicar su funcionalidad. Finalmente nuestro código termina con el procesamiento del comando de `"GUARDAR"`, imprimiento el contenido de todos los tNodoLinea en orden en un archivo de salida (de ruta dada o default).
+Al ejecutar `./tarea2` con los argumentos necesarios lo primero que se hace es revisar que el formato de entrada del archivo de inicio sea correcto para luego crear todas las estructuras necesarias de la tarea, la mayoría de las estructuras están hechas con tipos de datos abstractos como pilas, colas y arboles de búsqueda. Después revisa el archivo partida para poder procesar todos los comandos solicitados uno por uno usando las funciones de `juego.cpp` y los métodos públicos de las estructuras. Al encontrar en comando "guardar" guarda el AVL del grimorio recorrido en pre-orden y en in-orden en un archivo.
 
 ## Espicificaciones de compilación
 
@@ -26,5 +24,5 @@ Compilamos esta tarea con el `makefile` que se encuentra en la carpeta `src/`. 
 
 Se puede correr todos los testcases dados en el `.zip` presente en AULA con `make run<X>`, estos redirigen el
 output de `stdout` a un archivo `salida<X>Real.txt` para facilitar la posterior comparación con la salida
-esperada. Se puede manualmente comparar las salidas de nuestro código, o se puede hacer automáticamente con
-`make comp<X>`.
+esperada. Se puede manualmente comparar las salidas de nuestro código, se puede hacer automáticamente con
+`make comp<X>`, o también se pueden comparar todos los testcases juntos con `make compAll` y luego `./verificar.sh`, esto dirá por consola cuantos testcases resultan en la salida esperada. Se puede limpiar el ambiente de trabajo con `make clean`que eliminará todos los archivos creados al compilar y correr la tarea.
