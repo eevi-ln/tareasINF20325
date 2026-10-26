@@ -20,7 +20,7 @@ Compilamos esta tarea con el `makefile` que se encuentra en la carpeta `src/`. 
 | MacBook Neo | macOS Tahoe 26.6.2 | g++ Apple clang 21.0.0 | No funciona valgrind |
 | MacBook Air 2020 | macOS Sonoma 14.8.7 | g++ Apple clang 16.0.0 | No funciona valgrind |
 | PC Torre | Debian por wsl en Windows 10 | g++ Debian 14.2.0-19 | None |
-| MacBook Pro Core 2 Duo 2019 | Elementary Linux | g++ Ubuntu 7.5.0-3 | None |
+| labcompsanfrancisco | Fedora Linux | g++ 15.2.1 (Red Hat) | None |
 
 Se puede correr todos los testcases dados en el `.zip` presente en AULA con `make run<X>`, estos redirigen el
 output de `stdout` a un archivo `salida<X>Real.txt` para facilitar la posterior comparación con la salida
