@@ -1,0 +1,27 @@
+ROBAR -> 70 (mano=1)
+ROBAR -> 30 (mano=2)
+ROBAR -> 50 (mano=3)
+ROBAR -> 80 (mano=4)
+ROBAR -> 60 (mano=5)
+MANO: 70 30 50 80 60
+HORDA: 201(vida=6) 202(vida=9) 203(vida=12) 204(vida=15)
+JUGAR 1 -> 70 (energia=2)
+JUGAR 3 -> 80 (energia=0) MATA 201
+ATACAR -> dmg=4 turno=1 CONTRAATAQUE -2 (hp=28)
+ROBAR -> 40 (mano=4)
+ROBAR -> 20 (mano=5)
+JUGAR 1 -> 30 (energia=1) MATA 202
+JUGAR 3 -> 40 (energia=0) CURA +2
+ATACAR -> dmg=4 turno=2 CONTRAATAQUE -3 (hp=27)
+ROBAR -> 70 (mano=4)
+ROBAR -> 30 (mano=5)
+JUGAR 1 -> 50 (energia=2)
+JUGAR 4 -> 30 (energia=0) MATA 203
+ATACAR -> dmg=4 turno=3 CONTRAATAQUE -4 (hp=23)
+HORDA: 204(vida=11)
+BESTIARIO (in-orden):
+  201 Rata vida=6 atk=1
+  202 Slime vida=9 atk=2
+  203 Esqueleto vida=12 atk=3
+  204 Gargola vida=15 atk=4
+GUARDADO arbol_A.txt

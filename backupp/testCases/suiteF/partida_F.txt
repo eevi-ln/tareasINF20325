@@ -1,0 +1,13 @@
+# --- Robar: el mazo es fondo->tope 10,20, por lo que el tope 20 se roba primero
+ROBAR
+ROBAR
+IMPRIMIR_MANO
+# --- El ataque basico (4) no mata a la Rata (vida 8) y esta contraataca (3)
+ATACAR
+# --- Sagrado (ataque 5) mata a la Rata y cura 3 (hp=27 -> 30): MATA antes que CURA
+JUGAR 1
+IMPRIMIR_HORDA
+# --- JUGAR de ataque con la horda vacia: descuenta energia y solo se pierde el dano
+JUGAR 1
+IMPRIMIR_MANO
+GUARDAR arbol_F.txt

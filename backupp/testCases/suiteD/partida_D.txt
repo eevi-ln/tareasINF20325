@@ -1,0 +1,10 @@
+# Enemigo con ataque 0: el contraataque SI se imprime ("-0")
+ATACAR
+ATACAR
+IMPRIMIR_HORDA
+ATACAR
+# Al matar al ultimo enemigo con ATACAR se imprime VICTORIA
+ATACAR
+# Sin @MAZO el mazo parte vacio
+ROBAR
+GUARDAR arbol_D.txt
