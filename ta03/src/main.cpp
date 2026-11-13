@@ -1,0 +1,49 @@
+#include <iostream>
+#include "Logistica.hpp"
+
+using namespace std;
+
+int main(){
+    int n;
+    cout << "cantidad de nodos: ";
+    cin >> n;
+
+    grafo g(n);
+
+    int a, b;
+    cin >> a >> b;
+    
+    while(a >= 0 && b >= 0){
+        g.insertarArco(a,b);
+        g.print();
+        cout << endl;
+        cin >> a >> b;
+    }
+
+    cout << "----------Grados----------" << endl;
+
+    cin >> a;
+    while(a != -1){
+        cout << "δ("<< a << ") = " << g.grado(a) << endl;
+        cin >> a; 
+    }
+
+    cout << "----------cosulta de arcos----------" << endl;
+
+    cin >> a >> b;
+    while(a != -1 && b != -1){
+        if(g.arco(a,b)){
+            cout << "existe acro entre " << a << " y " << b << endl;
+        }else{
+            cout << "no existe acro entre " << a << " y " << b << endl;
+        }
+        cin >> a >> b;
+    }
+
+    cout << "----------nodo con más grado----------" << endl;
+    cout << hub(g) << " Con grado " << g.grado(hub(g))  << endl;
+
+    cout << "----------zonas conexas----------" << endl;
+    cout << zonas(g) << endl;
+    return 0;
+}

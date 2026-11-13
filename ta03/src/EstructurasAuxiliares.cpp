@@ -1,122 +1,177 @@
 #include "EstructurasAuxiliares.hpp"
+#include <iostream>
 //Lista enlazada
 
+using namespace std;
 
-tLista::tLista() {
-    head = tail = curr = new tNodo;
-    listSize = 0; pos = 0;
+nodoLista::nodoLista(){
+    sig = nullptr;
+    info = -1;
 }
 
-void tLista::clear() {
-    tNodo* aux = head;
-    tNodo* temp;
-    while (aux != NULL) {
+lista::lista() {
+    head = tail = new nodoLista;
+    tam = 0;
+    visitado = no;
+}
+
+void lista::clear() {
+    nodoLista* aux = head;
+    nodoLista* temp;
+    while (aux != nullptr) {
         temp = aux;
         aux = aux->sig;
         delete temp;
     }
-    listSize = 0;
-    pos = 0;
-    head = tail = curr = NULL;
+    tam = 0;
+    head = tail = nullptr;
+    visitado = no;
 }
 
-// inserta un elemento en la posición actual de la lista
-int tLista::insert(tElemLista item) {
-    tNodo* aux = curr->sig; //Nodo despues del curr
-    curr->sig = new tNodo;
-    curr->sig->info = item;
-    curr->sig->sig = aux;
-    if (curr == tail) tail = curr->sig;
-    listSize++;
-    return pos;
-}
+int lista::append(elem item) {
+    nodoLista* nuevonodoLista = new nodoLista;
+    nuevonodoLista->info = item;
+    nuevonodoLista->sig = tail->sig;
 
-tElemLista tLista::erase() {
-    if (curr == tail) {
-        return -1;
-    }
-    tNodo* aux = curr->sig;
-    curr->sig = aux->sig;
-    tElemLista valor = aux->info;
-    if (tail == aux) {
-        tail = curr;
-    }
-    delete aux;
-    listSize--;
-    return valor;
-}
-
-int tLista::append(tElemLista item) {
-    tNodo* nuevoNodo = new tNodo;
-    nuevoNodo->info = item;
-    nuevoNodo->sig = tail->sig;
-
-    tail->sig = nuevoNodo;
-    //nuevoNodo->sig = NULL;
-    tail = nuevoNodo;
-    listSize++;
+    tail->sig = nuevonodoLista;
+    tail = nuevonodoLista;
+    tam++;
     return 1;
 }
 
-void tLista::moveToStart() { 
-    curr = head; 
-    pos = 0; 
-}
-void tLista::moveToEnd() { 
-    curr = tail; 
-    pos = listSize; 
-}
-void tLista::prev() {
-    tNodo* temp;
-    if (curr == head) return;
-    temp = head;
-    while (temp->sig != curr) temp = temp->sig;
-    curr = temp;
-    pos--;
-}
+elem lista::erase(elem item) {
+    nodoLista* aux = head;
+    while(aux->sig != nullptr){
+        if(aux->sig->info == item){
+            nodoLista* temp = aux->sig;
 
-void tLista::next() { if (curr != tail) { curr = curr->sig; pos++; } }
-// destructor, libera la memoria asociada
-tLista::~tLista() { 
-    clear();
-}
-
-int tLista::length() {
-    return listSize;
-}
-
-int tLista::currPos() {
-    return pos;
-}
-
-void tLista::moveToPos(int position) {
-    if (position >= 0 && position <= listSize) {
-        curr = head;
-        for(int i = 0; i < position; i++) {
-            curr = curr->sig;
+            if(temp == tail){
+                tail = aux;
+                aux->sig = nullptr;
+                delete temp;
+            }else{
+                aux->sig = temp->sig;
+                delete temp;
+            }
+            tam--;
+            return item;
         }
-        pos = position;
     }
-}
-
-tElemLista tLista::getValue() {
-    if (curr->sig != NULL)
-        return curr->sig->info;
     return -1;
 }
 
-void tLista::print() {
-    tNodo* aux = head;
-    while (aux->sig != NULL) {
-        if (aux == curr) {
-            cout << "["<< aux->sig->info << "] "; 
-        } else {
-            cout << aux->sig->info << " "; 
+bool lista::find(elem item){
+    nodoLista* aux = head;
+    while(aux->sig != nullptr){
+        if(aux->sig->info == item){
+            return true;
         }
         aux = aux->sig;
     }
-    if (curr == tail) {
-        cout << "[] ";
+    return false;
+}
+
+
+// destructor, libera la memoria asociada
+lista::~lista() { 
+    clear();
+}
+
+int lista::size() {
+    return tam;
+}
+
+elem lista::getValue(unsigned int i) {
+    if(i<0 || i>=tam){
+        return -1;
+    }
+    nodoLista* aux = head;
+    while(i--){
+        aux = aux->sig;
+    }
+    return aux->sig->info;
+}
+
+void lista::print() {
+    nodoLista* aux = head;
+    while (aux->sig != nullptr) {
+        cout << "[" << aux->sig->info << "]";
+        if(aux->sig != tail){
+            cout << "->";
+        }
+        aux = aux->sig;
     }
     cout << endl;
 } 
+
+void lista::visitar(){
+    visitado = true;
+}
+
+void lista::desvisitar(){
+    visitado = false;
+}
+
+bool lista::estaVisitado(){
+    return visitado;
+}
+
+nodoCola::nodoCola(){
+    sig = nullptr;
+    info = -1;
+}
+
+cola::cola(){
+    frente = fin = nullptr;
+    tam = 0;
+}
+cola::~cola(){
+    clear();
+}
+
+void cola::encolar(elem a){
+    if(tam == 0){
+        frente = new nodoCola;
+        fin = frente;
+        frente->info = a;
+        frente->sig = nullptr;
+    }else{
+        nodoCola* temp = new nodoCola;
+        temp->info = a;
+        temp->sig = nullptr;
+        fin->sig = temp;
+        fin = temp;
+    }
+    tam++;
+}
+
+elem cola::desencolar(){
+    if(tam){
+        nodoCola* temp = frente;
+        frente = frente->sig;
+        elem t = temp->info;
+        delete temp;
+        tam--;
+        return t;
+    }
+    return -1;
+}
+elem cola::get(){
+    return (!tam?-1:frente->info);
+}
+
+bool cola::empty(){
+    return tam == 0;
+}
+
+void cola::clear(){
+    nodoCola* temp = frente;
+    nodoCola* aux;
+
+    while(tam--){
+        aux = temp->sig;
+        delete temp;
+        temp = aux;
+    }
+    tam = 0;
+}

@@ -1,36 +1,65 @@
 #ifndef ESTRUCTURASAUXILIARES_HPP
 #define ESTRUCTURASAUXILIARES_HPP
 
-typedef int tElemLista;
+typedef int elem;
 
-struct tNodo{
-    tElemLista info;
-    tNodo* sig;
+#define no 0
+#define si 1
+
+struct nodoLista{
+    elem info;
+    nodoLista* sig;
+
+    nodoLista();
 };
 
-class tLista {
+class lista {
 private:
-    tNodo* head;
-    tNodo* tail;
-    tNodo* curr;
-    unsigned int listSize;
-    unsigned int pos; // posicion actual en la lista
+    nodoLista* head;
+    nodoLista* tail;
+    unsigned int tam;
+    bool visitado;
 public:
-    tLista();
-    ~tLista();
+    lista();
+    ~lista();
     void clear();
-    int insert(tElemLista item);
-    int append(tElemLista item);
-    tElemLista erase();
-    void moveToStart();
-    void moveToEnd();
-    void prev();
-    void next();
-    int length();
-    int currPos();
-    void moveToPos(int pos);
-    tElemLista getValue();
+    
+    int append(elem item);
+    elem erase(elem);
+    bool find(elem);
+
+    int size();
+
+    elem getValue(unsigned int);
     void print();
+
+    void visitar();
+    void desvisitar();
+    bool estaVisitado();
 };
 
+struct nodoCola{
+    elem info;
+    nodoCola* sig;
+
+    nodoCola();
+};
+
+class cola{
+    private:
+    nodoCola* frente;
+    nodoCola* fin;
+    int tam;
+
+    public:
+    cola();
+    ~cola();
+
+    void encolar(elem);
+    elem desencolar();
+    elem get();
+
+    bool empty();
+    void clear();
+};
 #endif
