@@ -1,4 +1,5 @@
 #include <iostream>
+#include "Digrafo.hpp"
 #include "Grafo.hpp"
 #include "Logistica.hpp"
 

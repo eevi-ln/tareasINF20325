@@ -7,12 +7,18 @@ using namespace std;
 nodoLista::nodoLista(){
     sig = nullptr;
     info = -1;
+    peso = 0;
 }
 
 lista::lista() {
     head = tail = new nodoLista;
     tam = 0;
-    visitado = no;
+    visitado = false;
+}
+
+// destructor, libera la memoria asociada
+lista::~lista() { 
+    clear();
 }
 
 void lista::clear() {
@@ -25,10 +31,10 @@ void lista::clear() {
     }
     tam = 0;
     head = tail = nullptr;
-    visitado = no;
+    visitado = false;
 }
 
-int lista::append(elem item) {
+void lista::append(elem item) {
     nodoLista* nuevonodoLista = new nodoLista;
     nuevonodoLista->info = item;
     nuevonodoLista->sig = tail->sig;
@@ -36,7 +42,17 @@ int lista::append(elem item) {
     tail->sig = nuevonodoLista;
     tail = nuevonodoLista;
     tam++;
-    return 1;
+}
+
+void lista::append(elem item, int p){
+    nodoLista* nuevonodoLista = new nodoLista;
+    nuevonodoLista->info = item;
+    nuevonodoLista->sig = tail->sig;
+    nuevonodoLista->peso = p;
+
+    tail->sig = nuevonodoLista;
+    tail = nuevonodoLista;
+    tam++;
 }
 
 elem lista::erase(elem item) {
@@ -69,12 +85,6 @@ bool lista::find(elem item){
         aux = aux->sig;
     }
     return false;
-}
-
-
-// destructor, libera la memoria asociada
-lista::~lista() { 
-    clear();
 }
 
 int lista::size() {
@@ -110,6 +120,48 @@ void lista::print() {
     }
     cout << endl;
 } 
+
+void lista::printDigrafo(){
+    nodoLista* aux = head;
+
+    if(visitado){
+        cout << "\033[32m";
+    }
+    while (aux->sig != nullptr) {
+        cout << "[" << aux->sig->info << "]";
+        if(aux->sig != tail){
+            cout << "-" << aux->sig->sig->peso << "->";
+        }
+        aux = aux->sig;
+    }
+    if(visitado){
+        cout << "\033[0m";
+    }
+    cout << endl;
+}
+
+void lista::setPeso(elem a, int p){
+    nodoLista* aux = head;
+    while(aux->sig != nullptr){
+        if(aux->sig->info == a){
+            aux->sig->peso = p;
+            return;
+        }
+        aux = aux->sig;
+    }
+    return;
+}
+
+int lista::getPeso(elem a){
+    nodoLista* aux = head;
+    while(aux->sig != nullptr){
+        if(aux->sig->info == a){
+            return aux->sig->peso;
+        }
+        aux = aux->sig;
+    }
+    return -1;
+}
 
 void lista::visitar(){
     visitado = true;

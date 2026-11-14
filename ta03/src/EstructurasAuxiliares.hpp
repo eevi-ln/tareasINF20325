@@ -3,13 +3,10 @@
 
 typedef int elem;
 
-#define no 0
-#define si 1
-
 struct nodoLista{
     elem info;
     nodoLista* sig;
-
+    int peso;
     nodoLista();
 };
 
@@ -24,7 +21,8 @@ public:
     ~lista();
     void clear();
     
-    int append(elem item);
+    void append(elem);
+    void append(elem, int);
     elem erase(elem);
     bool find(elem);
 
@@ -32,6 +30,10 @@ public:
 
     elem getValue(unsigned int);
     void print();
+    void printDigrafo();
+
+    void setPeso(elem, int);
+    int getPeso(elem);
 
     void visitar();
     void desvisitar();

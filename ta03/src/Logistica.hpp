@@ -1,6 +1,7 @@
 #ifndef LOGISTICA_HPP
 #define LOGISTICA_HPP   
 
+#include "Digrafo.hpp"
 #include "Grafo.hpp"
 
 //using namespace std;

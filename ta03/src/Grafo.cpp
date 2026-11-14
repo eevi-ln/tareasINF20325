@@ -2,9 +2,6 @@
 #include <iostream>
 using namespace std;
 
-
-//using namespace std;
-
 grafo::grafo(int n){
     Nodos = new lista[n];
     cantNodos = n;
@@ -41,8 +38,6 @@ void grafo::eliminarArco(elem a, elem b){
     }
 }
 
-//int grafo::peso(elem, elem);
-
 void grafo::print(){
     for(int i = 0; i<cantNodos; i++){
         Nodos[i].print();
@@ -50,7 +45,7 @@ void grafo::print(){
 }
 
 bool grafo::arco(elem a, elem b){
-    if(a == b){
+    if(a == b || a < 0 || b < 0 || a >= cantNodos || b >= cantNodos){
         return false;
     }
     return Nodos[a].find(b);
@@ -133,9 +128,3 @@ lista* grafo::sugerirHelp(elem a){
     }
     return L;
 }
-
-//elem* grafo::sugerir_rutas_alternativas(int id_centro);
-//elem grafo::centro_mas_conectado();
-//int grafo::contar_zonas_logisticas();
-//int grafo::calcular_cobertura(int id_centro);
-//elem* grafo::centros_criticos();
