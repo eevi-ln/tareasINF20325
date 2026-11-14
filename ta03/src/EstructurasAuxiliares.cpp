@@ -94,12 +94,19 @@ elem lista::getValue(unsigned int i) {
 
 void lista::print() {
     nodoLista* aux = head;
+
+    if(visitado){
+        cout << "\033[32m";
+    }
     while (aux->sig != nullptr) {
         cout << "[" << aux->sig->info << "]";
         if(aux->sig != tail){
             cout << "->";
         }
         aux = aux->sig;
+    }
+    if(visitado){
+        cout << "\033[0m";
     }
     cout << endl;
 } 
@@ -158,6 +165,10 @@ elem cola::desencolar(){
 }
 elem cola::get(){
     return (!tam?-1:frente->info);
+}
+
+int cola::size(){
+    return tam;
 }
 
 bool cola::empty(){

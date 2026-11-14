@@ -58,6 +58,7 @@ class cola{
     void encolar(elem);
     elem desencolar();
     elem get();
+    int size();
 
     bool empty();
     void clear();

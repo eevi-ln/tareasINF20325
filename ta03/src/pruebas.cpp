@@ -45,5 +45,32 @@ int main(){
 
     cout << "----------zonas conexas----------" << endl;
     cout << zonas(g) << endl;
+
+    cout << "----------nodos criticos----------" << endl;
+    lista* L;
+    L = criticos(g);
+    L->print();
+
+    cout << endl;
+
+    cout << "----------sugerir----------" << endl;
+    cin >> a;
+    
+    while(a != -1){
+        cout << "nodo " << a << endl;
+        L = sugerir(g, a);
+        L->print();
+        cin >> a;
+    }
+
+    cout << "----------cobertura----------" << endl;
+    cin >> a;
+    
+    while(a != -1){
+        cout << "nodo " << a << endl;
+        cout << cobertura(g,a) << endl;
+        cin >> a;
+    }
+    
     return 0;
 }

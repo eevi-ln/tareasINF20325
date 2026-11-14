@@ -4,7 +4,9 @@
 
 using namespace std;
 
-//elem* sugerir(grafo&, elem);
+lista* sugerir(grafo& g, elem a){
+    return g.sugerirHelp(a);
+}
 
 elem hub(grafo& g){
     int max;
@@ -24,7 +26,6 @@ elem hub(grafo& g){
 }
 
 int zonas(grafo& g){
-    g.desvisitarTodo();
     int zonas = 0;
     for(int i = 0; i<g.numeroNodos(); i++){
         //cout << "nodo " << i << endl;
@@ -37,6 +38,26 @@ int zonas(grafo& g){
     return zonas;
 }
 
-//int cobertura(grafo&, elem);
+int cobertura(grafo& g, elem a){
+    lista* L = sugerir(g,a);
+    
+    return L->size() + g.grado(a);
+}
 
-//elem* criticos(grafo&);
+
+lista* criticos(grafo& g){
+    g.desvisitarTodo();
+    int zonasActual = zonas(g);
+    lista* L = new lista;
+    g.desvisitarTodo();
+
+    for(int i = 0; i<g.numeroNodos(); i++){
+        g.visitar(i);
+        if(zonas(g) > zonasActual){
+            L->append(i);
+        }
+        g.desvisitarTodo();
+    }
+    return L;
+
+}

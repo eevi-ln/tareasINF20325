@@ -5,7 +5,7 @@
 
 //using namespace std;
 
-elem* sugerir(grafo&, elem);
+lista* sugerir(grafo&, elem);
 
 elem hub(grafo&);
 
@@ -13,6 +13,6 @@ int zonas(grafo&);
 
 int cobertura(grafo&, elem);
 
-elem* criticos(grafo&);
+lista* criticos(grafo&);
 
 #endif

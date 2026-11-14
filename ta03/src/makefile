@@ -1,7 +1,7 @@
 CXX = g++
 CPPFLAGS = -Wall -Wextra -std=c++11
 
-all: main.cpp Grafo.o EstructurasAuxiliares.o Logistica.o
+all: pruebas.cpp Grafo.o EstructurasAuxiliares.o Logistica.o
 	$(CXX) $(CPPFLAGS) $^ -o tarea3
 
 Grafo.o: Grafo.cpp Grafo.hpp

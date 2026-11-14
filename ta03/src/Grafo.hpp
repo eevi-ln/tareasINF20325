@@ -33,11 +33,7 @@ class grafo{
     elem* profundidad(elem);
     elem* ancho(elem);
 
-    elem* sugerir_rutas_alternativas(int id_centro);
-    elem centro_mas_conectado();
-    int contar_zonas_logisticas();
-    int calcular_cobertura(int id_centro);
-    elem* centros_criticos();
+    lista* sugerirHelp(elem);
 };
 
 

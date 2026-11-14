@@ -85,8 +85,6 @@ void grafo::desvisitarTodo(){
 
 
 elem* grafo::ancho(elem a){
-    //desvisitarTodo();
-    //cout << "----------Recorrido a lo ancho en " << a << endl;
     cola q;
     elem* l = new elem[cantNodos];
     int c = 0;
@@ -110,7 +108,30 @@ elem* grafo::ancho(elem a){
     }
     //cout << endl;
     return l;
+}
 
+lista* grafo::sugerirHelp(elem a){
+    desvisitarTodo();
+    visitar(a);
+
+    cola q;
+    for(int i = 1; i<Nodos[a].size(); i++){
+        visitar(Nodos[a].getValue(i));
+        q.encolar(Nodos[a].getValue(i));
+    }
+
+    lista* L = new lista;
+    while(q.size()){
+        elem b = q.desencolar();
+
+        for(int i = 1; i<Nodos[b].size(); i++){
+            if(!estaVisitado(Nodos[b].getValue(i))){
+                L->append(Nodos[b].getValue(i));
+                visitar(Nodos[b].getValue(i));
+            }
+        }
+    }
+    return L;
 }
 
 //elem* grafo::sugerir_rutas_alternativas(int id_centro);
