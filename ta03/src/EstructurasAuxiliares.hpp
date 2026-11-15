@@ -2,99 +2,108 @@
 #define ESTRUCTURASAUXILIARES_HPP
 
 #define DEBUG 1
+
 #include <iostream>
+
+using namespace std;
 
 typedef int elem;
 
-struct nodoLista{
-    elem info;
-    nodoLista* sig;
-    int peso;
-    nodoLista();
+struct nodoLista
+{
+	elem info;
+	nodoLista* sig;
+	int peso;
+	nodoLista();
 };
 
-class lista {
-private:
-    nodoLista* head;
-    nodoLista* tail;
-    unsigned int tam;
-    bool visitado;
-public:
-    lista();
-    ~lista();
-    void clear();
-    
-    void append(elem);
-    void append(elem, int);
-    elem erase(elem);
-    bool find(elem);
+class lista
+{
+	private:
+	nodoLista* head;
+	nodoLista* tail;
+	unsigned int tam;
+	bool visitado;
 
-    int size();
-
-    elem getValue(unsigned int);
-    void print(std::ostream&);
-    void printDigrafo(std::ostream&);
-
-    void setPeso(elem, int);
-    int getPeso(elem);
-
-    void visitar();
-    void desvisitar();
-    bool estaVisitado();
+	public:
+	lista();
+	~lista();
+	void clear();
+	
+	void append(elem);
+	void append(elem, int);
+	elem erase(elem);
+	bool find(elem);
+	
+	int size();
+	
+	elem getValue(unsigned int);
+	void print(std::ostream&);
+	void printDigrafo(std::ostream&);
+	
+	void setPeso(elem, int);
+	int getPeso(elem);
+	
+	void visitar();
+	void desvisitar();
+	bool estaVisitado();
 };
 
-struct nodoCola{
-    elem info;
-    nodoCola* sig;
-
-    nodoCola();
+struct nodoCola
+{
+	elem info;
+	nodoCola* sig;
+	
+	nodoCola();
 };
 
-class cola{
-    private:
-    nodoCola* frente;
-    nodoCola* fin;
-    int tam;
-
-    public:
-    cola();
-    ~cola();
-
-    void encolar(elem);
-    elem desencolar();
-    elem get();
-    int size();
-
-    bool empty();
-    void clear();
+class cola
+{
+	private:
+	nodoCola* frente;
+	nodoCola* fin;
+	int tam;
+	
+	public:
+	cola();
+	~cola();
+	
+	void encolar(elem);
+	elem desencolar();
+	elem get();
+	int size();
+	
+	bool empty();
+	void clear();
 };
 
-struct nodoHeap{
-    elem nodo;
-    int distancia;
-
-    nodoHeap();
-    //void operator=(nodoHeap);
+struct nodoHeap
+{
+	elem nodo;
+	int distancia;
+	
+	nodoHeap();
+	//void operator=(nodoHeap);
 };
 
-class minHeap{
-    private:
-    nodoHeap* arr;
-    int cantNodos;
-
-    public:
-
-    minHeap(int);
-    ~minHeap();
-
-    void insertar(elem, int);
-    elem max();
-    elem eliminarMax();
-
-    void flotar(int);
-    void hundir(int);
-
-    void print(std::ostream&);
-    void clear();
+class minHeap
+{
+	private:
+	nodoHeap* arr;
+	int cantNodos;
+	
+	public:
+	minHeap(int);
+	~minHeap();
+	
+	void insertar(elem, int);
+	elem max();
+	elem eliminarMax();
+	
+	void flotar(int);
+	void hundir(int);
+	
+	void print(std::ostream&);
+	void clear();
 };
 #endif

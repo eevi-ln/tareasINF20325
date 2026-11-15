@@ -63,11 +63,11 @@ lista* criticos(grafo& g){
 
 }
 
-lista* ruta(grafo& g, elem origen, elem destino, int* costo) //falta implementar
+lista* ruta(digrafo& /*g*/, elem /*origen*/, elem /*destino*/, int* /*costo*/) //falta implementar
 {
-	std::cout "xd";
-	lista temp;
-	return &temp;
+	std::cout << "xd";
+	lista* temp = new lista;
+	return temp;
 }
 
 lista* congestion(digrafo& g){

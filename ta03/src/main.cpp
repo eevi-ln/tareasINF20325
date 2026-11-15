@@ -8,6 +8,8 @@
 #include "Logistica.hpp"
 #include "Tipos.hpp"
 
+#define TODOCOUT 1
+
 /*
 * Resumen:
 *	Función para leer el archivo de consultas y
@@ -36,14 +38,16 @@
 *	dado.
 *	true : si funciona adecuadamente la función
 */
-bool leerConsultas(const std::string* pathConsultas, const std::string *pathSalida, grafo* topologia, digrafo* ruas)
+bool leerConsultas(const std::string* pathConsultas, const std::string *pathSalida, grafo* topologia, digrafo* rutas)
 {
 	std::fstream consultas(*pathConsultas, std::ios::in);
 	std::fstream salida(*pathSalida, std::ios::out);
 
 	if(!consultas.is_open() || !salida.is_open()) return false;
 
-	std::ostream output = salida;
+	std::ostream output(salida.rdbuf());
+	if(!TODOCOUT) output.rdbuf(salida.rdbuf());
+
 	int nConsultas;
 	consultas >> nConsultas;
 
@@ -62,7 +66,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			lista* result = sugerir(*topologia, id);
 
 			if(!result->size()) output << "NINGUNO";
-			else lista->print(output);
+			else result->print(output);
 			output << "\n";
 		}
 
@@ -86,13 +90,15 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 
 			output << ": ";
 			if(!result->size()) output << "NINGUNO";
-			else lista->print(output);
+			else result->print(output);
 			output << "\n";
 		}
 
 		else if(comando == "RUTA")
       		{
       			elem origen, destino;
+
+			consultas >> origen >> destino;
 
 			int costo = 0;
 			lista* result = ruta(*rutas, origen, destino, &costo);
@@ -178,7 +184,7 @@ int main()
 
 	digrafo rutas(nNodos);
 
-	elem origen, destin;
+	elem origen, destino;
 	int peso;
 
 	while(nArcos--)
@@ -195,3 +201,12 @@ int main()
 
 	return 0;
 }
+
+/*
+* Resumen:
+*
+* Input:
+*
+* Output:
+*
+*/

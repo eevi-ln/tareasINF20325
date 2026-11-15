@@ -1,251 +1,520 @@
 #include "EstructurasAuxiliares.hpp"
-#include <iostream>
-//Lista enlazada
 
-using namespace std;
+//=-=-=-LISTA ENLAZADA=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
 
-nodoLista::nodoLista(){
-    sig = nullptr;
-    info = -1;
-    peso = 0;
+/*
+* Resumen:
+*	Constructor de nodoLista, no tiene ningún sig asociado.
+* Input:
+*	None.
+* Output:
+*	None.
+*/
+nodoLista::nodoLista()
+{
+	sig = nullptr;
+	info = -1;
+	peso = 0;
 }
 
-lista::lista() {
-    head = tail = new nodoLista;
-    tam = 0;
-    visitado = false;
+/*
+* Resumen:
+*	Constructor de lista simplemente enlazada de nodos. Inicia
+*	con tamaño 0 y se marca como no visitado.
+* Input:
+*	None.
+* Output:
+*	None.
+*/
+lista::lista()
+{
+	head = tail = new nodoLista;
+	tam = 0;
+	visitado = false;
 }
 
-// destructor, libera la memoria asociada
-lista::~lista() { 
+/*
+* Resumen:
+*	Destructor de la lista simplemente enlazada. Llama al método
+*	clear(), este se encarga de la liberación de memoria.
+* Input:
+*	None.
+* Output:
+*	None.
+*/
+lista::~lista()
+{
 	if(DEBUG>=1) std::cout << "\t\tantes ~lista";
 	clear();
 	if(DEBUG>=1) std::cout << "\t\tdespués ~lista";
 }
 
-void lista::clear() {
-    nodoLista* aux = head;
-    nodoLista* temp;
-    while (aux != nullptr) {
-        temp = aux;
-        aux = aux->sig;
-        delete temp;
-    }
-    tam = 0;
-    head = tail = nullptr;
-    visitado = false;
+/*
+* Resumen:
+*	Recorre todos los nodos de la lista simplemente enlazada
+*	partiendo desde la head. Avanza y borra el nodo anterior.
+* Input:
+*	None.
+* Output:
+*	None.
+*/
+void lista::clear()
+{
+	nodoLista* aux = head;
+	nodoLista* temp;
+
+	while (aux != nullptr)
+	{
+		temp = aux;
+		aux = aux->sig;
+		delete temp;
+	}
+
+	tam = 0;
+	head = tail = nullptr;
+	visitado = false;
 }
 
-void lista::append(elem item) {
-    nodoLista* nuevonodoLista = new nodoLista;
-    nuevonodoLista->info = item;
-    nuevonodoLista->sig = tail->sig;
-
-    tail->sig = nuevonodoLista;
-    tail = nuevonodoLista;
-    tam++;
+/*
+* Resumen:
+*	Agrega un elemento al final de la lista. Osea lo agrega
+* 	como el siguiente a la tail, y luego lo establece como
+*	la tail. Esta implementación es para una lista utilizada
+*	en un grafo no digrafo, y por lo tanto no recibe peso.
+* Input:
+*	elem
+*	item : elemento para el cual se crea un nodo para poder
+*	agregarlo a la lista.
+* Output:
+*	None.
+*/
+void lista::append(elem item)
+{
+	nodoLista* nuevonodoLista = new nodoLista;
+	nuevonodoLista->info = item;
+	nuevonodoLista->sig = tail->sig;
+	
+	tail->sig = nuevonodoLista;
+	tail = nuevonodoLista;
+	tam++;
 }
 
-void lista::append(elem item, int p){
-    nodoLista* nuevonodoLista = new nodoLista;
-    nuevonodoLista->info = item;
-    nuevonodoLista->sig = tail->sig;
-    nuevonodoLista->peso = p;
-
-    tail->sig = nuevonodoLista;
-    tail = nuevonodoLista;
-    tam++;
+/*
+* Resumen:
+*	Agrega un elemento al final de la lista. Osea lo agrega
+* 	como el siguiente a la tail, y luego lo establece como
+*	la tail. Esta implementación es para una lista utilizada
+*	en un digrafo y por lo tanto recibe peso.
+*	
+* Input:
+*	elem
+*	item : elemento para el cual se crea un nodo para poder
+*	agregarlo a la lista.
+*	
+*	int
+*	p : peso a asignarle al nodo creado para lista.
+* Output:
+*	None.
+*/
+void lista::append(elem item, int p)
+{
+	nodoLista* nuevonodoLista = new nodoLista;
+	nuevonodoLista->info = item;
+	nuevonodoLista->sig = tail->sig;
+	nuevonodoLista->peso = p;
+	
+	tail->sig = nuevonodoLista;
+	tail = nuevonodoLista;
+	tam++;
 }
 
-elem lista::erase(elem item) {
-    nodoLista* aux = head;
-    while(aux->sig != nullptr){
-        if(aux->sig->info == item){
-            nodoLista* temp = aux->sig;
-
-            if(temp == tail){
-                tail = aux;
-                aux->sig = nullptr;
-                delete temp;
-            }else{
-                aux->sig = temp->sig;
-                delete temp;
-            }
-            tam--;
-            return item;
-        }
-    }
-    return -1;
+/*
+* Resumen:
+*	Borra el nodo con el atributo info igual al entregado.
+*	Redirige el sig del nodo que venía antes al que estaba
+*	después del nodo eliminado.
+*	Si no existe un nodo con el atributo info igual al
+*	elemento a borrar, simplemente no pasa nada.
+* Input:
+*	elem
+*	item : Elemento a eliminar de la lista.
+* Output:
+*	elem
+*	Retorna -1 si no se encontró el elemento a borrar.
+*	Retorna el mismo item entregado si se borra
+*	satisfactoriamente.
+*/
+elem lista::erase(elem item)
+{
+	nodoLista* aux = head;
+	while(aux->sig != nullptr){
+		if(aux->sig->info == item)
+		{
+			nodoLista* temp = aux->sig;
+			
+			if(temp == tail)
+			{
+				tail = aux;
+				aux->sig = nullptr;
+				delete temp;
+			}
+			else
+			{
+				aux->sig = temp->sig;
+				delete temp;
+			}
+			tam--;
+			return item;
+		}
+	}
+	return -1;
 }
 
-bool lista::find(elem item){
-    nodoLista* aux = head;
-    while(aux->sig != nullptr){
-        if(aux->sig->info == item){
-            return true;
-        }
-        aux = aux->sig;
-    }
-    return false;
+/*
+* Resumen:
+*	Recorre la lista desde el head hasta encontrar un 
+*	nodo con el atributo info igual al item entregado.
+* Input:
+*	elem
+*	item : Valor de info que se busca encontrar como
+*	atributo en alguno de los nodos de la lista.
+* Output:
+*	bool
+*	true : Se encontró el elemento.
+*	false : No se encontró el elemento.
+*/
+bool lista::find(elem item)
+{
+	nodoLista* aux = head;
+	while(aux->sig != nullptr)
+	{
+		if(aux->sig->info == item)
+			return true;
+		aux = aux->sig;
+	}
+	return false;
 }
 
-int lista::size() {
-    return tam;
+/*
+* Resumen:
+*	Entrega el tamaño de la lista.
+* Input:
+*	None.
+* Output:
+*	int
+*	Entrega el valor de tam.
+*/
+int lista::size()
+{
+	return tam;
 }
 
-elem lista::getValue(unsigned int i) {
-    if(i<0 || i>=tam){
-        return -1;
-    }
-    nodoLista* aux = head;
-    while(i--){
-        aux = aux->sig;
-    }
-    return aux->sig->info;
+/*
+* Resumen:
+*	Entrega el valor del atributo info del nodo en la 
+*	posición solicitada. Se considera el orden de los
+*	nodos como 0-indexado. Se valida el indice dado.
+* Input:
+*	unsigned int
+*	i : indice 
+* Output:
+*	elem
+*	El valor del atributo info del nodo en la posición
+*	dada.
+*/
+elem lista::getValue(unsigned int i)
+{
+	if(i<0 || i>=tam)
+	{
+		return -1;
+	}
+	nodoLista* aux = head;
+	while(i--)
+	{
+		aux = aux->sig;
+	}
+	return aux->sig->info;
 }
 
-void lista::print(std::ostream& out) {
-    nodoLista* aux = head;
-
-    if(visitado){
-        out << "\033[32m";
-    }
-    while (aux->sig != nullptr) {
-        out << "[" << aux->sig->info << "]";
-        if(aux->sig != tail){
-            out << "->";
-        }
-        aux = aux->sig;
-    }
-    if(visitado){
-        out << "\033[0m";
-    }
-    out << endl;
+/*
+* Resumen:
+*	Escribe los nodos de la lista por el stream de salida
+*	entregado. En caso de que se esté escribiendo por
+*	stdout (terminal) se imprime con colores para
+*	distinguir los nodos que están marcados como visitados.
+*	Su uso es sólo para debuguear.
+* Input:
+*	std::ostream
+*	&out referencia al stream de salida donde escribir todo.
+* Output:
+*	None.
+*/
+void lista::print(std::ostream& out)
+{
+	nodoLista* aux = head;
+	
+	if(visitado && out.rdbuf() == std::cout.rdbuf())
+	{
+		out << "\033[32m";
+	}
+	while(aux->sig != nullptr)
+	{
+		out << "[" << aux->sig->info << "]";
+		if(aux->sig != tail)
+		{
+			out << "->";
+		}
+		aux = aux->sig;
+	}
+	if(visitado && out.rdbuf() == std::cout.rdbuf())
+	{
+		out << "\033[0m";
+	}
+	out << endl;
 } 
 
-void lista::printDigrafo(std::ostream& out){
-    nodoLista* aux = head;
-
-    if(visitado){
-        out << "\033[32m";
-    }
-    while (aux->sig != nullptr) {
-        out << "[" << aux->sig->info << "]";
-        if(aux->sig != tail){
-            out << "-" << aux->sig->sig->peso << "->";
-        }
-        aux = aux->sig;
-    }
-    if(visitado){
-        out << "\033[0m";
-    }
-    out << endl;
+/*
+* Resumen:
+*	Escribe los nodos de la lista por el stream de salida
+*	entregado. Esta implementación es para una lista que
+*	se esté usando para un digrafo, y por ende tambíen
+*	imprime pesos. En caso de que se esté escribiendo por
+*	stdout (terminal) se imprime con colores para 
+*	distinguir los nodos que están marcados como visitados.
+*	Su uso es sólo para debuguear.
+* Input:
+*	std::ostream
+*	&out referencia al stream de salida donde escribir todo.
+* Output:
+*	None.
+*/
+void lista::printDigrafo(std::ostream& out)
+{
+	nodoLista* aux = head;
+	
+	if(visitado){
+		out << "\033[32m";
+	}
+	while(aux->sig != nullptr)
+	{
+		out << "[" << aux->sig->info << "]";
+		if(aux->sig != tail)
+		{
+			out << "-" << aux->sig->sig->peso << "->";
+		}
+		aux = aux->sig;
+	}
+	if(visitado)
+	{
+	    out << "\033[0m";
+	}
+	out << endl;
 }
 
-void lista::setPeso(elem a, int p){
-    nodoLista* aux = head;
-    while(aux->sig != nullptr){
-        if(aux->sig->info == a){
-            aux->sig->peso = p;
-            return;
-        }
-        aux = aux->sig;
-    }
-    return;
+/*
+* Resumen:
+*	Sea la lista enlazada simple de un nodo v,
+*	se establece el peso del arco del digrafo
+*	pesado (v,a) con un valor p. Se recorre la
+*	lista del nodo v hasta encontrar su elemento 
+*	con valor de info a. Si no lo encuentra no
+*	hace nada. Si no existe el arco (v,a) no
+*	cambia nada.
+* Input:
+*	elem
+*	a : Nodo de destino del arco que es modificado.
+*	int
+*	p : Peso nuevo del arco.
+* Output:
+*	None.
+*/
+void lista::setPeso(elem a, int p)
+{
+	nodoLista* aux = head;
+	while(aux->sig != nullptr)
+	{
+	    if(aux->sig->info == a)
+	    {
+	        aux->sig->peso = p;
+	        return;
+	    }
+	    aux = aux->sig;
+	}
+	return;
 }
 
-int lista::getPeso(elem a){
-    nodoLista* aux = head;
-    while(aux->sig != nullptr){
-        if(aux->sig->info == a){
-            return aux->sig->peso;
-        }
-        aux = aux->sig;
-    }
-    return -1;
+/*
+* Resumen:
+*	Entrega el peso que tiene el arco que parte
+*	desde el nodo del cual es esta lista (v) hasta 
+*	el nodo entregado como parámetro (a).
+* Input:
+*	elem
+*	a : Nodo de interés.
+* Output:
+*	int
+*	Peso del arco (v,a)
+*	-1 si no existe tal arco.
+*/
+int lista::getPeso(elem a)
+{
+	nodoLista* aux = head;
+	while(aux->sig != nullptr)
+	{
+		if(aux->sig->info == a)
+		{
+			return aux->sig->peso;
+		}
+		aux = aux->sig;
+	}
+	return -1;
 }
 
-void lista::visitar(){
-    visitado = true;
+/*
+* Resumen:
+*	Marca como visitado al nodo entregado (osea la lista
+*	que representa todos los adyacentes del nodo).
+*	Si ya está marcado como visitado no pasa nada.
+* Input:
+*	elem
+*	a : Nodo al cual marcar como visitado.
+* Output:
+*	None.
+*/
+void lista::visitar()
+{
+	visitado = true;
 }
 
-void lista::desvisitar(){
-    visitado = false;
+/*
+* Resumen:
+*	Marca como no visitado al nodo entregado. (osea la lista
+*	que representa todos los adyacentes del nodo). Si no está
+*	marcado como visitado no pasa nada.
+* Input:
+*	elem
+*	a : Nodo al cual marcar como no visitado.
+* Output:
+*	None.
+*/
+void lista::desvisitar()
+{
+	visitado = false;
 }
 
-bool lista::estaVisitado(){
-    return visitado;
+/*
+* Resumen:
+*	Indica si el nodo entregado está marcado como visitado.
+*	(osea la lista que representa todos los adyacentes del nodo)
+* Input:
+*	elem
+*	a : Nodo al cual revisar.
+* Output:
+*	bool
+*	true : Está marcado como visitado.
+*	false : No está marcado como visitado.
+*/
+bool lista::estaVisitado()
+{
+	return visitado;
 }
 
-nodoCola::nodoCola(){
+//=-=-=-COLA=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
+
+/*
+* Resumen:
+*
+* Input:
+*
+* Output:
+*
+*/
+nodoCola::nodoCola()
+{
     sig = nullptr;
     info = -1;
 }
 
-cola::cola(){
-    frente = fin = nullptr;
-    tam = 0;
+cola::cola()
+{
+	frente = fin = nullptr;
+	tam = 0;
 }
-cola::~cola(){
+
+cola::~cola()
+{
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~cola";
-    clear();
+	clear();
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~cola";
 }
 
-void cola::encolar(elem a){
-    if(tam == 0){
-        frente = new nodoCola;
-        fin = frente;
-        frente->info = a;
-        frente->sig = nullptr;
-    }else{
-        nodoCola* temp = new nodoCola;
-        temp->info = a;
-        temp->sig = nullptr;
-        fin->sig = temp;
-        fin = temp;
-    }
-    tam++;
+void cola::encolar(elem a)
+{
+	if(tam == 0)
+	{
+		frente = new nodoCola;
+		fin = frente;
+		frente->info = a;
+		frente->sig = nullptr;
+	}
+	else
+	{
+		nodoCola* temp = new nodoCola;
+		temp->info = a;
+		temp->sig = nullptr;
+		fin->sig = temp;
+		fin = temp;
+	}
+	tam++;
 }
 
-elem cola::desencolar(){
-    if(tam){
-        nodoCola* temp = frente;
-        frente = frente->sig;
-        elem t = temp->info;
-        delete temp;
-        tam--;
-        return t;
-    }
-    return -1;
+elem cola::desencolar()
+{
+	if(tam)
+	{
+		nodoCola* temp = frente;
+		frente = frente->sig;
+		elem t = temp->info;
+		delete temp;
+		tam--;
+		return t;
+	}
+	return -1;
 }
-elem cola::get(){
-    return (!tam?-1:frente->info);
-}
-
-int cola::size(){
-    return tam;
-}
-
-bool cola::empty(){
-    return tam == 0;
+elem cola::get()
+{
+	return (!tam?-1:frente->info);
 }
 
-void cola::clear(){
-    nodoCola* temp = frente;
-    nodoCola* aux;
-
-    while(tam--){
-        aux = temp->sig;
-        delete temp;
-        temp = aux;
-    }
-    tam = 0;
+int cola::size()
+{
+	return tam;
 }
 
-nodoHeap::nodoHeap(){
-    nodo = -1;
-    distancia = -1;
+bool cola::empty()
+{
+	return tam == 0;
+}
+
+void cola::clear()
+{
+	nodoCola* temp = frente;
+	nodoCola* aux;
+	
+	while(tam--)
+	{
+		aux = temp->sig;
+		delete temp;
+		temp = aux;
+	}
+	tam = 0;
+}
+
+//=-=-=-MIN HEAP=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
+nodoHeap::nodoHeap()
+{
+	nodo = -1;
+	distancia = -1;
 }
 
 /*
@@ -255,70 +524,86 @@ void nodoHeap::operator=(nodoHeap otro){
 }
     */
 
-minHeap::minHeap(int n){
-    arr = new nodoHeap[n+1];
-    cantNodos = 0;
+minHeap::minHeap(int n)
+{
+	arr = new nodoHeap[n+1];
+	cantNodos = 0;
 }
-minHeap::~minHeap(){
 
+minHeap::~minHeap()
+{
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~minHeap";
-    delete[] arr;
+	delete[] arr;
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~minHeap";
 }
 
-void minHeap::insertar(elem a, int d){
-    arr[cantNodos+1].nodo = a;
-    arr[cantNodos+1].distancia = d;
-    flotar(cantNodos+1);
-    cantNodos++;
-}
-elem minHeap::max(){
-    return arr[1].nodo;
+void minHeap::insertar(elem a, int d)
+{
+	arr[cantNodos+1].nodo = a;
+	arr[cantNodos+1].distancia = d;
+	flotar(cantNodos+1);
+	cantNodos++;
 }
 
-elem minHeap::eliminarMax(){
-    elem max = arr[1].nodo;
-
-    arr[1] = arr[cantNodos+1];
-    arr[cantNodos+1].nodo = -1;
-    arr[cantNodos+1].distancia = -1;
-
-    hundir(1);
-    cantNodos--;
-
-    return max;
+elem minHeap::max()
+{
+	return arr[1].nodo;
 }
 
-void minHeap::flotar(int a){
-    if(a==1){
-        return;
-    }
-    if(arr[a/2].distancia > arr[a].distancia){
-        nodoHeap temp = arr[a/2];
-        arr[a/2] = arr[a];
-        arr[a] = temp;
-        flotar(a/2);
-    }
-}
-void minHeap::hundir(int a){
-    if(arr[a*2].distancia < arr[a].distancia || arr[a*2+1].distancia < arr[a].distancia){
-        if(arr[a*2].distancia < arr[a*2+1].distancia && arr[a*2].nodo != -1){
-            nodoHeap temp = arr[a*2];
-            arr[a*2] = arr[a];
-            arr[a] = temp;
-            hundir(a*2);
-        }else if(arr[a*2+1].distancia < arr[a*2].distancia && arr[a*2+1].nodo != -1){
-            nodoHeap temp = arr[a*2+1];
-            arr[a*2+1] = arr[a];
-            arr[a] = temp;
-            hundir(a*2+1);
-        }
-    }
+elem minHeap::eliminarMax()
+{
+	elem max = arr[1].nodo;
+	
+	arr[1] = arr[cantNodos+1];
+	arr[cantNodos+1].nodo = -1;
+	arr[cantNodos+1].distancia = -1;
+	
+	hundir(1);
+	cantNodos--;
+	
+	return max;
 }
 
-void minHeap::print(std::ostream& out){
-    for(int i = 1; i<cantNodos; i++){
-        out << arr[i].nodo << " ";
-    }
-    out << endl;
+void minHeap::flotar(int a)
+{
+	if(a==1)
+	{
+		return;
+	}
+	if(arr[a/2].distancia > arr[a].distancia)
+	{
+		nodoHeap temp = arr[a/2];
+		arr[a/2] = arr[a];
+		arr[a] = temp;
+		flotar(a/2);
+	}
+}
+void minHeap::hundir(int a)
+{
+	if(arr[a*2].distancia < arr[a].distancia || arr[a*2+1].distancia < arr[a].distancia)
+	{
+		if(arr[a*2].distancia < arr[a*2+1].distancia && arr[a*2].nodo != -1)
+		{
+			nodoHeap temp = arr[a*2];
+			arr[a*2] = arr[a];
+			arr[a] = temp;
+			hundir(a*2);
+		}
+		else if(arr[a*2+1].distancia < arr[a*2].distancia && arr[a*2+1].nodo != -1)
+		{
+			nodoHeap temp = arr[a*2+1];
+			arr[a*2+1] = arr[a];
+			arr[a] = temp;
+			hundir(a*2+1);
+		}
+	}
+}
+
+void minHeap::print(std::ostream& out)
+{
+	for(int i = 1; i<cantNodos; i++)
+	{
+		out << arr[i].nodo << " ";
+	}
+	out << endl;
 }
