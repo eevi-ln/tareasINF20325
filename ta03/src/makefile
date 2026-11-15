@@ -1,7 +1,10 @@
 CXX = g++
 CPPFLAGS = -Wall -Wextra -std=c++11
 
-all: pruebas.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
+all: main.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
+	$(CXX) $(CPPFLAGS) $^ -o tarea3
+
+pruebas: pruebas.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
 	$(CXX) $(CPPFLAGS) $^ -o tarea3
 
 heap: pruebasHeap.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
@@ -23,4 +26,3 @@ Logistica.o: Logistica.cpp Logistica.hpp
 
 clean:
 	rm -f *.o *.swp *.pch *.out *.swp tarea3 *.gch *.txt vgcore*
-

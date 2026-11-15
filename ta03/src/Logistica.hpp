@@ -16,6 +16,8 @@ int cobertura(grafo&, elem);
 
 lista* criticos(grafo&);
 
+lista* ruta(grafo&, elem, elem, int*); // falta implementar
+
 lista* congestion(digrafo&);
 
 #endif

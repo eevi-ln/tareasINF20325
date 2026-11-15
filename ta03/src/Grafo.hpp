@@ -20,7 +20,7 @@ class grafo{
     void insertarArco(elem, elem);
     void eliminarArco(elem, elem);
 
-    void print();
+    void print(std::ostream&);
 
     bool arco(elem, elem);
     int grado(elem);
@@ -35,6 +35,5 @@ class grafo{
 
     lista* sugerirHelp(elem);
 };
-
 
 #endif

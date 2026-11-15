@@ -1,6 +1,9 @@
 #ifndef ESTRUCTURASAUXILIARES_HPP
 #define ESTRUCTURASAUXILIARES_HPP
 
+#define DEBUG 1
+#include <iostream>
+
 typedef int elem;
 
 struct nodoLista{
@@ -29,8 +32,8 @@ public:
     int size();
 
     elem getValue(unsigned int);
-    void print();
-    void printDigrafo();
+    void print(std::ostream&);
+    void printDigrafo(std::ostream&);
 
     void setPeso(elem, int);
     int getPeso(elem);
@@ -91,7 +94,7 @@ class minHeap{
     void flotar(int);
     void hundir(int);
 
-    void print();
+    void print(std::ostream&);
     void clear();
 };
 #endif

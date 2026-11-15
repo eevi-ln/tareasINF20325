@@ -18,7 +18,9 @@ lista::lista() {
 
 // destructor, libera la memoria asociada
 lista::~lista() { 
-    clear();
+	if(DEBUG>=1) std::cout << "\t\tantes ~lista";
+	clear();
+	if(DEBUG>=1) std::cout << "\t\tdespués ~lista";
 }
 
 void lista::clear() {
@@ -102,42 +104,42 @@ elem lista::getValue(unsigned int i) {
     return aux->sig->info;
 }
 
-void lista::print() {
+void lista::print(std::ostream& out) {
     nodoLista* aux = head;
 
     if(visitado){
-        cout << "\033[32m";
+        out << "\033[32m";
     }
     while (aux->sig != nullptr) {
-        cout << "[" << aux->sig->info << "]";
+        out << "[" << aux->sig->info << "]";
         if(aux->sig != tail){
-            cout << "->";
+            out << "->";
         }
         aux = aux->sig;
     }
     if(visitado){
-        cout << "\033[0m";
+        out << "\033[0m";
     }
-    cout << endl;
+    out << endl;
 } 
 
-void lista::printDigrafo(){
+void lista::printDigrafo(std::ostream& out){
     nodoLista* aux = head;
 
     if(visitado){
-        cout << "\033[32m";
+        out << "\033[32m";
     }
     while (aux->sig != nullptr) {
-        cout << "[" << aux->sig->info << "]";
+        out << "[" << aux->sig->info << "]";
         if(aux->sig != tail){
-            cout << "-" << aux->sig->sig->peso << "->";
+            out << "-" << aux->sig->sig->peso << "->";
         }
         aux = aux->sig;
     }
     if(visitado){
-        cout << "\033[0m";
+        out << "\033[0m";
     }
-    cout << endl;
+    out << endl;
 }
 
 void lista::setPeso(elem a, int p){
@@ -185,7 +187,9 @@ cola::cola(){
     tam = 0;
 }
 cola::~cola(){
+	if(DEBUG>=1) std::cout << "\t\t\tantes ~cola";
     clear();
+	if(DEBUG>=1) std::cout << "\t\t\tantes ~cola";
 }
 
 void cola::encolar(elem a){
@@ -256,7 +260,10 @@ minHeap::minHeap(int n){
     cantNodos = 0;
 }
 minHeap::~minHeap(){
+
+	if(DEBUG>=1) std::cout << "\t\t\tantes ~minHeap";
     delete[] arr;
+	if(DEBUG>=1) std::cout << "\t\t\tantes ~minHeap";
 }
 
 void minHeap::insertar(elem a, int d){
@@ -309,9 +316,9 @@ void minHeap::hundir(int a){
     }
 }
 
-void minHeap::print(){
+void minHeap::print(std::ostream& out){
     for(int i = 1; i<cantNodos; i++){
-        cout << arr[i].nodo << " ";
+        out << arr[i].nodo << " ";
     }
-    cout << endl;
+    out << endl;
 }

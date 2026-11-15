@@ -11,7 +11,9 @@ grafo::grafo(int n){
     }
 }
 grafo::~grafo(){
+	if(DEBUG>=1) std::cout << "\tantes ~grafo";
     delete Nodos;
+	if(DEBUG>=1) std::cout << "\tdespués ~grafo";
 }
 
 int grafo::numeroNodos(){
@@ -38,9 +40,9 @@ void grafo::eliminarArco(elem a, elem b){
     }
 }
 
-void grafo::print(){
+void grafo::print(std::ostream& out){
     for(int i = 0; i<cantNodos; i++){
-        Nodos[i].print();
+        Nodos[i].print(out);
     }
 }
 

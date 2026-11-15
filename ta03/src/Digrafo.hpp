@@ -20,7 +20,7 @@ class digrafo{
     void insertarArco(elem, elem, int);
     void eliminarArco(elem, elem);
 
-    void print();
+    void print(std::ostream&);
 
     bool arco(elem, elem);
     int grado(elem);

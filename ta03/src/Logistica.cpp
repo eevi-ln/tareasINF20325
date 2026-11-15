@@ -63,6 +63,13 @@ lista* criticos(grafo& g){
 
 }
 
+lista* ruta(grafo& g, elem origen, elem destino, int* costo) //falta implementar
+{
+	std::cout "xd";
+	lista temp;
+	return &temp;
+}
+
 lista* congestion(digrafo& g){
     int* a = new int[g.numeroNodos()];
 
