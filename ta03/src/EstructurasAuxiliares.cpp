@@ -423,11 +423,12 @@ bool lista::estaVisitado()
 
 /*
 * Resumen:
-*
+*	Constructor de nodo de cola, inicializa la info como -1
+*	y deja el sig apuntando a nullptr.
 * Input:
-*
+*	None.
 * Output:
-*
+*	None.
 */
 nodoCola::nodoCola()
 {
@@ -435,12 +436,28 @@ nodoCola::nodoCola()
     info = -1;
 }
 
+/*
+* Resumen:
+*	Constructor de la cola, inicializa frente, fin y tam
+* Input:
+*	None
+* Output:
+*	None
+*/
 cola::cola()
 {
 	frente = fin = nullptr;
 	tam = 0;
 }
 
+/*
+* Resumen:
+*	Destructor de la cola, llama a la función clear()
+* Input:
+*	None
+* Output:
+*	None
+*/
 cola::~cola()
 {
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~cola";
@@ -448,6 +465,16 @@ cola::~cola()
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~cola";
 }
 
+/*
+* Resumen:
+*	Añade un elem al final de la cola. El elem representa
+*	un nodo del grafo.
+* Input:
+*	elem
+*	a : Elemento a agregar a la cola.
+* Output:
+*	None
+*/
 void cola::encolar(elem a)
 {
 	if(tam == 0)
@@ -468,6 +495,15 @@ void cola::encolar(elem a)
 	tam++;
 }
 
+/*
+* Resumen:
+*	Saca un elem de la cola.
+* Input:
+*	None
+* Output:
+*	elem
+*	Retorna el elem quitado.
+*/
 elem cola::desencolar()
 {
 	if(tam)
@@ -481,21 +517,60 @@ elem cola::desencolar()
 	}
 	return -1;
 }
+
+/*
+* Resumen:
+*	Devuelve el elem del frente de la cola.
+*	Incluye una revisíon de si efectivamente
+*	la cola contiene elementos.
+* Input:
+*	None.
+* Output:
+*	elem
+*	-1 si la cola está vacía
+*	info del elem en frente de la cola.
+*/
 elem cola::get()
 {
 	return (!tam?-1:frente->info);
 }
 
+/*
+* Resumen:
+*	Indica el tamaño de la cola.
+* Input:
+*	None.
+* Output:
+*	int: El tamaño de la cola.
+*/
 int cola::size()
 {
 	return tam;
 }
 
+/*
+* Resumen:
+*	Indica si está vacía o no la cola.
+* Input:
+*	None.
+* Output:
+*	bool
+*	true : Está vacía.
+*	false : No está vacía.
+*/
 bool cola::empty()
 {
 	return tam == 0;
 }
 
+/*
+* Resumen:
+*	Vacía la cola iterarivamente liberando la memoria
+* Input:
+*	None.
+* Returns:
+*	None.
+*/
 void cola::clear()
 {
 	nodoCola* temp = frente;

@@ -50,7 +50,7 @@ tCola::~tCola() { clear(); }
 * Returns:
 * None
 *****/
-void tCola:: encolar(const Enemigo &dato)
+void tCola::encolar(const Enemigo &dato)
 {
 	tNodoCola* aux = new tNodoCola(dato);
 
