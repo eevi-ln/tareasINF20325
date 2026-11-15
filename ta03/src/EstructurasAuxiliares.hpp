@@ -65,4 +65,33 @@ class cola{
     bool empty();
     void clear();
 };
+
+struct nodoHeap{
+    elem nodo;
+    int distancia;
+
+    nodoHeap();
+    //void operator=(nodoHeap);
+};
+
+class minHeap{
+    private:
+    nodoHeap* arr;
+    int cantNodos;
+
+    public:
+
+    minHeap(int);
+    ~minHeap();
+
+    void insertar(elem, int);
+    elem max();
+    elem eliminarMax();
+
+    void flotar(int);
+    void hundir(int);
+
+    void print();
+    void clear();
+};
 #endif

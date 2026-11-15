@@ -238,3 +238,80 @@ void cola::clear(){
     }
     tam = 0;
 }
+
+nodoHeap::nodoHeap(){
+    nodo = -1;
+    distancia = -1;
+}
+
+/*
+void nodoHeap::operator=(nodoHeap otro){
+    nodo = otro.nodo;
+    distancia = otro.distancia;
+}
+    */
+
+minHeap::minHeap(int n){
+    arr = new nodoHeap[n+1];
+    cantNodos = 0;
+}
+minHeap::~minHeap(){
+    delete[] arr;
+}
+
+void minHeap::insertar(elem a, int d){
+    arr[cantNodos+1].nodo = a;
+    arr[cantNodos+1].distancia = d;
+    flotar(cantNodos+1);
+    cantNodos++;
+}
+elem minHeap::max(){
+    return arr[1].nodo;
+}
+
+elem minHeap::eliminarMax(){
+    elem max = arr[1].nodo;
+
+    arr[1] = arr[cantNodos+1];
+    arr[cantNodos+1].nodo = -1;
+    arr[cantNodos+1].distancia = -1;
+
+    hundir(1);
+    cantNodos--;
+
+    return max;
+}
+
+void minHeap::flotar(int a){
+    if(a==1){
+        return;
+    }
+    if(arr[a/2].distancia > arr[a].distancia){
+        nodoHeap temp = arr[a/2];
+        arr[a/2] = arr[a];
+        arr[a] = temp;
+        flotar(a/2);
+    }
+}
+void minHeap::hundir(int a){
+    if(arr[a*2].distancia < arr[a].distancia || arr[a*2+1].distancia < arr[a].distancia){
+        if(arr[a*2].distancia < arr[a*2+1].distancia && arr[a*2].nodo != -1){
+            nodoHeap temp = arr[a*2];
+            arr[a*2] = arr[a];
+            arr[a] = temp;
+            hundir(a*2);
+        }else if(arr[a*2+1].distancia < arr[a*2].distancia && arr[a*2+1].nodo != -1){
+            nodoHeap temp = arr[a*2+1];
+            arr[a*2+1] = arr[a];
+            arr[a] = temp;
+            hundir(a*2+1);
+        }
+    }
+}
+
+void minHeap::print(){
+    for(int i = 1; i<cantNodos; i++){
+        cout << arr[i].nodo << " ";
+    }
+    cout << endl;
+}
