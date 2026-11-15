@@ -9,6 +9,8 @@ using namespace std;
 
 typedef int elem;
 
+//=-=-=-LISTA ENLAZADA=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
+
 struct nodoLista
 {
 	elem info;
@@ -49,6 +51,8 @@ class lista
 	bool estaVisitado();
 };
 
+//=-=-=-COLA=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
+
 struct nodoCola
 {
 	elem info;
@@ -77,6 +81,8 @@ class cola
 	void clear();
 };
 
+//=-=-=-MIN HEAP=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
+
 struct nodoHeap
 {
 	elem nodo;
@@ -84,7 +90,10 @@ struct nodoHeap
 	
 	nodoHeap();
 	//void operator=(nodoHeap);
+
+	bool operator>(nodoHeap&);
 };
+
 
 class minHeap
 {

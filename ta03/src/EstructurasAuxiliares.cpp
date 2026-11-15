@@ -586,6 +586,16 @@ void cola::clear()
 }
 
 //=-=-=-MIN HEAP=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
+
+/*
+* Resumen:
+*	Constructor de nodo para el minHeap.
+*	Todo en -1.
+* Input:
+*	None.
+* Output:
+*	None.
+*/
 nodoHeap::nodoHeap()
 {
 	nodo = -1;
@@ -593,18 +603,56 @@ nodoHeap::nodoHeap()
 }
 
 /*
+* Resumen:
+*	Define la comparación de nodos en base al atributo
+*	de distancia, así queda la priorización en base a
+*	este mismo. Un nodo es mayor que otro (tiene mayor
+*	prioridad) si su distancia es menor.
+* Input:
+*	nodoHeap
+*	&o referencia al otro nodoHeap con el que se compara.
+* Output:
+*	bool
+*	true : el nodo lhs tiene menor distancia que el rhs (o).
+*	false : el lhs tiene mayor o igual distancia que el 
+*	rhs (o).
+*/
+bool nodoHeap::operator>(nodoHeap& o)
+{
+	return distancia < o.distancia;
+}
+
+/*
 void nodoHeap::operator=(nodoHeap otro){
     nodo = otro.nodo;
     distancia = otro.distancia;
 }
-    */
+*/
 
+/*
+* Resumen:
+*	Constructor de minHeap, crea el arreglo dinámico
+*	con el tamaño entregado.
+* Input:
+*	int
+*	n : Tamaño del arreglo dinámica.
+* Output:
+*	None.
+*/
 minHeap::minHeap(int n)
 {
 	arr = new nodoHeap[n+1];
 	cantNodos = 0;
 }
 
+/*
+* Resumen:
+*	Libera el arreglo dinámico usado por el minHeap.
+* Input:
+*	None.
+* Output:
+*	None.
+*/
 minHeap::~minHeap()
 {
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~minHeap";
@@ -612,6 +660,20 @@ minHeap::~minHeap()
 	if(DEBUG>=1) std::cout << "\t\t\tantes ~minHeap";
 }
 
+/*
+* Resumen:
+*	Agrega un elemento al minHeap, primero lo agrega
+*	al final y luego se reajusta con el método flotar.
+* Input:
+*	elem
+*	a : elem a agregar al minHeap.
+*
+*	int
+*	d : Distancia del nodo a almacenar. En base a este
+*	atributo se ordena el minHeap.
+* Output:
+*	None.
+*/
 void minHeap::insertar(elem a, int d)
 {
 	arr[cantNodos+1].nodo = a;
@@ -620,11 +682,33 @@ void minHeap::insertar(elem a, int d)
 	cantNodos++;
 }
 
+/*
+* Resumen:
+*	Entrega el atributo elem del nodo con mayor PRIORIDAD,
+* 	NO el con mayor valor de distancia.
+* Input:
+*	None.
+* Output:
+*	elem
+*	Elemento con menor valor de distancia.
+*/
 elem minHeap::max()
 {
 	return arr[1].nodo;
 }
 
+/*
+* Resumen:
+*	Entrega el atributo elem del nodo con mayor PRIORIDAD,
+* 	NO el con mayor valor de distancia. Luego lo elimina
+*	del minHeap, sustituyendolo por el último nodo y luego
+*	hundiendo recursivamente.
+* Input:
+*	None.
+* Output:
+*	elem
+*	Elemento con menor valor de distancia.
+*/
 elem minHeap::eliminarMax()
 {
 	elem max = arr[1].nodo;
@@ -639,13 +723,21 @@ elem minHeap::eliminarMax()
 	return max;
 }
 
+/*
+* Resumen:
+*	Método recursivo para elevar a elementos que
+*	no cumplen con tener menor prioridad que su
+*	padre. 
+* Input:
+*	Indice del elemento considerado en esta llamada
+*	recursiva.
+* Output:
+*	None.
+*/
 void minHeap::flotar(int a)
 {
-	if(a==1)
-	{
-		return;
-	}
-	if(arr[a/2].distancia > arr[a].distancia)
+	if(a==1) return;
+	if(arr[a] > arr[a/2])
 	{
 		nodoHeap temp = arr[a/2];
 		arr[a/2] = arr[a];
@@ -653,18 +745,31 @@ void minHeap::flotar(int a)
 		flotar(a/2);
 	}
 }
+
+/*
+* Resumen:
+*	Método recursivo para bajar en el 'árbol' a 
+*	elementos que no cumplen con tener mayor prioridad
+*	que sus hijos.
+* Input:
+*	Indice del elemento considerado en esta llamada
+*	recursiva.
+* Output:
+*	None.
+*/
 void minHeap::hundir(int a)
 {
-	if(arr[a*2].distancia < arr[a].distancia || arr[a*2+1].distancia < arr[a].distancia)
+	if(a*2 > cantNodos) return; // no se puede hundir más
+	if(arr[a*2] > arr[a] || arr[a*2+1] > arr[a])
 	{
-		if(arr[a*2].distancia < arr[a*2+1].distancia && arr[a*2].nodo != -1)
+		if(arr[a*2] > arr[a*2+1])
 		{
 			nodoHeap temp = arr[a*2];
 			arr[a*2] = arr[a];
 			arr[a] = temp;
 			hundir(a*2);
 		}
-		else if(arr[a*2+1].distancia < arr[a*2].distancia && arr[a*2+1].nodo != -1)
+		else if(arr[a*2+1] > arr[a*2])
 		{
 			nodoHeap temp = arr[a*2+1];
 			arr[a*2+1] = arr[a];
@@ -674,11 +779,20 @@ void minHeap::hundir(int a)
 	}
 }
 
+/*
+* Resumen:
+*	Escribe los nodos del min heap por el stream de salida
+*	entregado. 
+*	Su uso es sólo para debuguear.
+* Input:
+*	std::ostream
+*	&out referencia al stream de salida donde escribir todo.
+* Output:
+*	None.
+*/
 void minHeap::print(std::ostream& out)
 {
 	for(int i = 1; i<cantNodos; i++)
-	{
 		out << arr[i].nodo << " ";
-	}
 	out << endl;
 }
