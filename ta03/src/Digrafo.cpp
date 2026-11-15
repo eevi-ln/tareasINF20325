@@ -2,7 +2,6 @@
 #include <iostream>
 using namespace std;
 
-
 digrafo::digrafo(int n){
     Nodos = new lista[n];
     cantNodos = n;
@@ -106,4 +105,8 @@ elem* digrafo::ancho(elem a){
     }
     //cout << endl;
     return l;
+}
+
+lista* digrafo::conexiones(elem a){
+    return &(Nodos[a]);
 }

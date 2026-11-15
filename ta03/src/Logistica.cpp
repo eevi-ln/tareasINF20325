@@ -62,3 +62,42 @@ lista* criticos(grafo& g){
     return L;
 
 }
+
+lista* congestion(digrafo& g){
+    int* a = new int[g.numeroNodos()];
+
+    for(int i = 0; i<g.numeroNodos(); i++){
+        a[i] = 0;
+    }
+
+    
+
+    for(int i = 0; i<g.numeroNodos(); i++){
+        for(int j = 1; j<(g.conexiones(i))->size(); j++){
+            //(g.conexiones(i))->printDigrafo();
+
+            //cout << "peso a sumar: " << (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j)) << endl;
+
+
+            a[i] += (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j));
+            a[(g.conexiones(i))->getValue(j)] -= (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j));
+
+            /*
+            for(int i = 0; i<g.numeroNodos(); i++){
+                cout << a[i] << " ";
+            }
+            cout << endl;
+            */
+        }
+    }
+
+    lista* L = new lista;
+    for(int i = 0; i<g.numeroNodos(); i++){
+        if(a[i] < 0){
+            L->append(i);
+        }
+    }
+
+    delete[] a;
+    return L;
+}

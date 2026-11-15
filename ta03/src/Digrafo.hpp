@@ -34,6 +34,8 @@ class digrafo{
     elem* profundidad(elem);
     elem* ancho(elem);
 
+    lista* conexiones(elem);
+
     
 };
 

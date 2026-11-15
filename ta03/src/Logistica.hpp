@@ -16,4 +16,6 @@ int cobertura(grafo&, elem);
 
 lista* criticos(grafo&);
 
+lista* congestion(digrafo&);
+
 #endif

@@ -111,6 +111,9 @@ int main(){
             cin >> a >> b;
         }
 
+        cout << "----------Nodos en congestion----------" << endl;
+
+        congestion(g)->print();
     }
     
     return 0;
