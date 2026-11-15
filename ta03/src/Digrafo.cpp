@@ -1,6 +1,4 @@
 #include "Digrafo.hpp"
-#include <iostream>
-using namespace std;
 
 /*
 * Resumen:
@@ -8,7 +6,7 @@ using namespace std;
 *	con la cantidad de nodos dada.
 * Input:
 *	int
-*	n : Cantidad de nodos que tiene el grafo.
+*	n : Cantidad de nodos que tiene el digrafo.
 * Output:
 *	None.
 */
@@ -70,8 +68,8 @@ int digrafo::numeroArcos(){
 *	Se hace revisión de limites de a y b.
 * Input:
 *	elem
-*	a : nodo de origen del nuevo arco.
-*	b : nodo de destin del nuevo arco.
+*	a : Nodo de origen del nuevo arco.
+*	b : Nodo de destino del nuevo arco.
 *
 *	int
 *	p : peso del nuevo arco.
@@ -193,6 +191,7 @@ int digrafo::grado(elem a){
 void digrafo::visitar(elem a){
     Nodos[a].visitar();
 }
+
 /*
 * Resumen:
 *	Marca como no visitado al nodo entregado. Si no está
