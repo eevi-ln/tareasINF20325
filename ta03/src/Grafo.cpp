@@ -32,7 +32,7 @@ grafo::grafo(int n)
 grafo::~grafo()
 {
 	if(DEBUG>=1) std::cout << "\tantes ~grafo";
-	delete Nodos;
+	delete[] Nodos;
 	if(DEBUG>=1) std::cout << "\tdespués ~grafo";
 }
 

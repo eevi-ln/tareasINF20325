@@ -74,6 +74,8 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 				output << "NINGUNO" << endl;
 			else
 				result->print(output);
+
+			delete[] result;
 		}
 
 		else if(comando == "HUB")
@@ -99,6 +101,8 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 				output << "NINGUNO" << endl;
 			else
 				result->print(output);
+
+			delete[] result;
 		}
 
 		else if(comando == "RUTA")
@@ -118,6 +122,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 				output << "costo: " << costo << ", camino ";
 				result->print(output);
 			}
+			delete[] result;
 			
       		}
 
@@ -127,6 +132,8 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			lista* result = congestion(*rutas);
 			if(!result->size()) output << "NINGUNO" << endl;
 			else result->print(output);
+
+			delete[] result;
 		}
 	}
 

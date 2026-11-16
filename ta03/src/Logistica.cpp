@@ -227,9 +227,9 @@ lista* ruta(digrafo& g, elem origen, elem destino, int* costo)
         }
 
         delete[] caminoInv;
-        delete[] D;
-        delete[] padres;
     }
+    delete[] D;
+    delete[] padres;
     return camino;
 }
 

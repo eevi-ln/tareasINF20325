@@ -33,7 +33,7 @@ digrafo::digrafo(int n)
 digrafo::~digrafo()
 {
 	if(DEBUG>=1) std::cout << "\tantes ~digrafo";
-	delete Nodos;
+	delete[] Nodos;
 	if(DEBUG>=1) std::cout << "\tdespués ~digrafo";
 }
 
