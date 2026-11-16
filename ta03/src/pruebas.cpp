@@ -124,6 +124,8 @@ int main(){
             cout << "costo: " << *costo << endl;
             cin >> a >> b;
         }
+
+        
     }
     
     return 0;

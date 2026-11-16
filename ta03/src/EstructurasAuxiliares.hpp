@@ -1,7 +1,7 @@
 #ifndef ESTRUCTURASAUXILIARES_HPP
 #define ESTRUCTURASAUXILIARES_HPP
 
-#define DEBUG 1
+#define DEBUG 0
 
 #include <iostream>
 
@@ -24,7 +24,7 @@ class lista
 	private:
 	nodoLista* head;
 	nodoLista* tail;
-	unsigned int tam;
+	int tam;
 	bool visitado;
 
 	public:
@@ -39,7 +39,7 @@ class lista
 	
 	int size();
 	
-	elem getValue(unsigned int);
+	elem getValue(int);
 	void print(std::ostream&);
 	void printDigrafo(std::ostream&);
 	

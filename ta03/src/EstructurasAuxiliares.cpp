@@ -214,14 +214,14 @@ int lista::size()
 *	posición solicitada. Se considera el orden de los
 *	nodos como 0-indexado. Se valida el indice dado.
 * Input:
-*	unsigned int
+*	int
 *	i : indice 
 * Output:
 *	elem
 *	El valor del atributo info del nodo en la posición
 *	dada.
 */
-elem lista::getValue(unsigned int i)
+elem lista::getValue(int i)
 {
 	if(i<0 || i>=tam)
 		return -1;
