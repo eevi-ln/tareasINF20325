@@ -174,25 +174,25 @@ lista* ruta(digrafo& g, elem origen, elem destino, int* costo)
             D[i] = 0;
         }
     }
-    cout << "prueba 1" << endl;
+    //cout << "prueba 1" << endl;
 
     m.insert(origen, 0);
 
-    cout << "prueba 2" << endl;
+    //cout << "prueba 2" << endl;
     bool flag = false;
 
-    while(m.size() || !flag){
-        m.print(cout);
+    while(m.size() && !flag){
+        //m.print(cout);
         elem menor = m.eliminarMax();
 
         if(g.estaVisitado(menor)){
             continue;
         }
         g.visitar(menor);
-        cout <<  "__________menor: " << menor << endl;
+        //cout <<  "__________menor: " << menor << endl;
 
         for(int i = 1; i<g.conexiones(menor)->size(); i++){
-            cout << "prueba 3" << endl;
+            //cout << "prueba 3" << endl;
 
             elem u = g.conexiones(menor)->getValue(i);
             if(g.peso(menor, u) + D[menor] < D[u] || D[u] == -1){
@@ -204,9 +204,9 @@ lista* ruta(digrafo& g, elem origen, elem destino, int* costo)
                     flag = true;
                 }
             }
-            cout << "prueba 4" << endl;
+            //cout << "prueba 4" << endl;
         }
-        cout << "prueba 5" << endl;
+        //cout << "prueba 5" << endl;
     }
     
     *costo = D[destino];

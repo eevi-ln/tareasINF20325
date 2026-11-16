@@ -9,7 +9,7 @@
 #include "Tipos.hpp"
 
 #define TODOCOUT 1
-#define output std::cout
+//#define output std::cout
 
 /*
 * Resumen:
@@ -42,9 +42,9 @@
 bool leerConsultas(const std::string* pathConsultas, const std::string *pathSalida, grafo* topologia, digrafo* rutas)
 {
 	std::fstream consultas(*pathConsultas, std::ios::in);
-	std::fstream salida(*pathSalida, std::ios::out);
+	std::fstream output(*pathSalida, std::ios::out);
 
-	if(!consultas.is_open() || !salida.is_open())
+	if(!consultas.is_open() || !output.is_open())
 		return false;
 
 //	no me funcionó xd
@@ -71,10 +71,9 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			lista* result = sugerir(*topologia, id);
 
 			if(!result->size())
-				output << "NINGUNO";
+				output << "NINGUNO" << endl;
 			else
 				result->print(output);
-			output << "\n";
 		}
 
 		else if(comando == "HUB")
@@ -97,10 +96,9 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 
 			output << ": ";
 			if(!result->size())
-				output << "NINGUNO";
+				output << "NINGUNO" << endl;
 			else
 				result->print(output);
-			output << "\n";
 		}
 
 		else if(comando == "RUTA")
@@ -108,29 +106,32 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
       			elem origen, destino;
 
 			consultas >> origen >> destino;
-			rutas->print(std::cout);
+			
+			//rutas->print(std::cout);
 
 			int costo = 0;
 			lista* result = ruta(*rutas, origen, destino, &costo);
 			output << " " << origen << " " << destino << ": ";
 			if(costo == -1)
-				output << "INALCANZABLE";
-			else
-				 result->print(output);
-			output << "\n";
+				output << "INALCANZABLE" << endl;
+			else{
+				output << "costo: " << costo << ", camino ";
+				result->print(output);
+			}
+			
       		}
 
 		else if(comando == "CONGESTION")
 		{
 			output << ": ";
 			lista* result = congestion(*rutas);
-			if(!result->size()) output << "NINGUNO";
+			if(!result->size()) output << "NINGUNO" << endl;
 			else result->print(output);
 		}
 	}
 
 	consultas.close();
-	salida.close();
+	output.close();
 
 	return true;
 }
@@ -185,8 +186,8 @@ int main()
 		datos >> a >> b;
 		topologia.insertarArco(a, b);
 	}
-	topologia.print(std::cout);
-	std::cout << "\n";
+	//topologia.print(std::cout);
+	//std::cout << "\n";
 	datos.close();
 
 //=-=-=-FLUJOS=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
@@ -201,12 +202,13 @@ int main()
 
 	while(nArcos--)
 	{
-		datos >> origen >> destino >> peso;
+		flujos >> origen >> destino >> peso;
 		rutas.insertarArco(origen, destino, peso);
 	}
-	rutas.print(std::cout);
+	//rutas.print(std::cout);
 
-	std::cout << "\n";
+	//std::cout << "\n";
+	flujos.close();
 
 //=-=-=-CONSULTAS Y SALIDA=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
 	leerConsultas(&pathConsultas, &pathSalida, &topologia, &rutas);

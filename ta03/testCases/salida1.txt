@@ -1,6 +1,0 @@
-SUGERIR 9: [7]->[5]->[11]->[12]->[14]
-
-HUB: 1
-ZONAS: 1
-COBERTURA 1: 8
-CRITICOS: [1]->[8]->[9]

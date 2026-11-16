@@ -1,0 +1,4 @@
+../testCases/test4/datos4.txt
+../testCases/test4/flujos4.txt
+../testCases/test4/consultas4.txt
+../testCases/test4/salida4.txt

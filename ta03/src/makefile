@@ -1,5 +1,6 @@
 CXX = g++
 CPPFLAGS = -Wall -Wextra -std=c++11
+ARCHIVOS = 1 2 3 4 5
 
 all: main.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
 	$(CXX) $(CPPFLAGS) $^ -o tarea3
@@ -22,7 +23,28 @@ EstructurasAuxiliares.o: EstructurasAuxiliares.cpp EstructurasAuxiliares.hpp
 Logistica.o: Logistica.cpp Logistica.hpp
 	$(CXX) $(CPPFLAGS) -c $^
 
-.PHONY: clean
+.PHONY: clean run1 run2 run3 run4 run5
 
 clean:
 	rm -f *.o *.swp *.pch *.out *.swp tarea3 *.gch *.txt vgcore*
+	rm -f ../testCases/test[1-5]/salida*.txt
+
+run1: all
+	./tarea3 < ../testCases/test1/test1.txt
+
+run2: all
+	./tarea3 < ../testCases/test2/test2.txt
+
+run3: all
+	./tarea3 < ../testCases/test3/test3.txt
+
+run4: all
+	./tarea3 < ../testCases/test4/test4.txt
+
+run5: all
+	./tarea3 < ../testCases/test5/test5.txt
+
+run: all
+	for i in $(ARCHIVOS); do \
+		./tarea3 < ../testCases/test$$i/test$$i.txt; \
+	done
