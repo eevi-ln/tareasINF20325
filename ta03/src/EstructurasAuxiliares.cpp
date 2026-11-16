@@ -250,20 +250,11 @@ void lista::print(std::ostream& out)
 {
 	nodoLista* aux = head;
 	
-	if(visitado && out.rdbuf() == std::cout.rdbuf())
-		out << "\033[32m";
-
 	while(aux->sig != nullptr)
 	{
-		out << "[" << aux->sig->info << "]";
-		if(aux->sig != tail)
-			out << "->";
-
+		out << aux->sig->info << " ";
 		aux = aux->sig;
 	}
-
-	if(visitado && out.rdbuf() == std::cout.rdbuf())
-		out << "\033[0m";
 
 	out << endl;
 } 
