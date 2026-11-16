@@ -362,6 +362,17 @@ int lista::getPeso(elem a)
 	return -1;
 }
 
+int lista::getPesoPos(int i){
+    if(i<0 || i>=tam)
+		return -1;
+
+	nodoLista* aux = head;
+	while(i--)
+		aux = aux->sig;
+
+	return aux->sig->peso;
+}
+
 /*
 * Resumen:
 *	Marca como visitado al nodo entregado (osea la lista
@@ -652,7 +663,7 @@ minHeap::~minHeap()
 * Output:
 *	None.
 */
-void minHeap::insertar(elem a, int d)
+void minHeap::insert(elem a, int d)
 {
 	arr[cantNodos+1].nodo = a;
 	arr[cantNodos+1].distancia = d;

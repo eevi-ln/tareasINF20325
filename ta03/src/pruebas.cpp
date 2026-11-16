@@ -18,7 +18,7 @@ int main(){
         
         while(a >= 0 && b >= 0){
             g.insertarArco(a,b);
-            g.print();
+            g.print(cout);
             cout << endl;
             cin >> a >> b;
         }
@@ -52,7 +52,7 @@ int main(){
         cout << "----------nodos criticos----------" << endl;
         lista* L;
         L = criticos(g);
-        L->print();
+        L->print(cout);
 
         cout << endl;
 
@@ -62,7 +62,7 @@ int main(){
         while(a != -1){
             cout << "nodo " << a << endl;
             L = sugerir(g, a);
-            L->print();
+            L->print(cout);
             cin >> a;
         }
 
@@ -86,7 +86,7 @@ int main(){
         
         while(a >= 0 && b >= 0){
             g.insertarArco(a,b, p);
-            g.print();
+            g.print(cout);
             cout << endl;
             cin >> a >> b >> p;
         }
@@ -113,7 +113,17 @@ int main(){
 
         cout << "----------Nodos en congestion----------" << endl;
 
-        congestion(g)->print();
+        congestion(g)->print(cout);
+
+        cout << "----------Rutas optimas----------" << endl;
+
+        cin >> a >> b;
+        while(a != -1 && b != -1){
+            int* costo = new int;
+            ruta(g,a,b,costo)->print(cout);
+            cout << "costo: " << *costo << endl;
+            cin >> a >> b;
+        }
     }
     
     return 0;

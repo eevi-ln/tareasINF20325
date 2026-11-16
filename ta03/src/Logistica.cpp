@@ -156,7 +156,7 @@ lista* criticos(grafo& g)
 *
 */
 
-/*
+
 lista* ruta(digrafo& g, elem origen, elem destino, int* costo) //falta implementar
 {
     g.desvisitarTodo();
@@ -164,35 +164,66 @@ lista* ruta(digrafo& g, elem origen, elem destino, int* costo) //falta implement
 	minHeap m((n*(n+1)/2)+1);
     int* D = new int[n];
     elem* padres = new elem[n];
+
     lista* camino = new lista;
 
     for(int i = 0; i<n; i++){
         if(i != origen){
-            D[i] = -1
+            D[i] = -1;
         }else{
             D[i] = 0;
         }
     }
 
-    nodoHeap a;
-    a.nodo = origen;
-    a.distancia = 0;
-    m.insert(a);
+    m.insert(origen, 0);
 
-    while(m.size()){
-        nodoHeap menor = m.eliminarMax();
-        if(g.estaVisitado(menor.nodo)){
+    bool flag = false;
+
+    while(m.size() || flag){
+        elem menor = m.eliminarMax();
+        if(g.estaVisitado(menor)){
             continue;
         }
-        g.visitar(menor.nodo);
+        g.visitar(menor);
 
         for(int i = 1; i<g.conexiones(menor)->size(); i++){
-            g.conexiones(menor)->getValue(i)
+            elem u = g.conexiones(menor)->getValue(i);
+            if(g.peso(menor, u) + D[menor] < D[u] || D[u] == -1){
+                D[u] = g.peso(menor, u) + D[menor];
+                m.insert(u, D[u]);
+                padres[u] = menor;
+
+                if(u == destino){
+                    flag = true;
+                }
+            }
             
         }
     }
+    *costo = D[destino];
+
+    if(flag){
+        elem u = destino;
+        elem* caminoInv = new elem[n];
+        int c = 0;
+        while(u != origen){
+            caminoInv[c] = u;
+            u = padres[u];
+            c++;
+        }
+        caminoInv[c] = u;
+
+        for(int i = c; i>-1; i--){
+            camino->append(caminoInv[i]);
+        }
+
+        delete[] caminoInv;
+        delete[] D;
+        delete[] padres;
+    }
+    return camino;
 }
-    */
+
 
 
 /*

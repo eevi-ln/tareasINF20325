@@ -45,6 +45,7 @@ class lista
 	
 	void setPeso(elem, int);
 	int getPeso(elem);
+    int getPesoPos(int);
 	
 	void visitar();
 	void desvisitar();
@@ -105,7 +106,7 @@ class minHeap
 	minHeap(int);
 	~minHeap();
 	
-	void insertar(elem, int);
+	void insert(elem, int);
 	elem max();
 	elem eliminarMax();
 	
