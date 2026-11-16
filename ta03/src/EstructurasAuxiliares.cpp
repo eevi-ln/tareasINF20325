@@ -147,7 +147,8 @@ void lista::append(elem item, int p)
 elem lista::erase(elem item)
 {
 	nodoLista* aux = head;
-	while(aux->sig != nullptr){
+	while(aux->sig != nullptr)
+	{
 		if(aux->sig->info == item)
 		{
 			nodoLista* temp = aux->sig;
@@ -205,9 +206,7 @@ bool lista::find(elem item)
 *	Entrega el valor de tam.
 */
 int lista::size()
-{
-	return tam;
-}
+{ return tam; }
 
 /*
 * Resumen:
@@ -230,9 +229,8 @@ elem lista::getValue(unsigned int i)
 	}
 	nodoLista* aux = head;
 	while(i--)
-	{
 		aux = aux->sig;
-	}
+
 	return aux->sig->info;
 }
 
@@ -254,22 +252,20 @@ void lista::print(std::ostream& out)
 	nodoLista* aux = head;
 	
 	if(visitado && out.rdbuf() == std::cout.rdbuf())
-	{
 		out << "\033[32m";
-	}
+
 	while(aux->sig != nullptr)
 	{
 		out << "[" << aux->sig->info << "]";
 		if(aux->sig != tail)
-		{
 			out << "->";
-		}
+
 		aux = aux->sig;
 	}
+
 	if(visitado && out.rdbuf() == std::cout.rdbuf())
-	{
 		out << "\033[0m";
-	}
+
 	out << endl;
 } 
 
@@ -292,22 +288,20 @@ void lista::printDigrafo(std::ostream& out)
 {
 	nodoLista* aux = head;
 	
-	if(visitado){
+	if(visitado)
 		out << "\033[32m";
-	}
+
 	while(aux->sig != nullptr)
 	{
 		out << "[" << aux->sig->info << "]";
 		if(aux->sig != tail)
-		{
 			out << "-" << aux->sig->sig->peso << "->";
-		}
+
 		aux = aux->sig;
 	}
 	if(visitado)
-	{
 	    out << "\033[0m";
-	}
+
 	out << endl;
 }
 
@@ -333,12 +327,12 @@ void lista::setPeso(elem a, int p)
 	nodoLista* aux = head;
 	while(aux->sig != nullptr)
 	{
-	    if(aux->sig->info == a)
-	    {
-	        aux->sig->peso = p;
-	        return;
-	    }
-	    aux = aux->sig;
+		if(aux->sig->info == a)
+		{
+			aux->sig->peso = p;
+			return;
+		}
+		aux = aux->sig;
 	}
 	return;
 }
@@ -362,9 +356,8 @@ int lista::getPeso(elem a)
 	while(aux->sig != nullptr)
 	{
 		if(aux->sig->info == a)
-		{
 			return aux->sig->peso;
-		}
+
 		aux = aux->sig;
 	}
 	return -1;
@@ -382,9 +375,7 @@ int lista::getPeso(elem a)
 *	None.
 */
 void lista::visitar()
-{
-	visitado = true;
-}
+{ visitado = true; }
 
 /*
 * Resumen:
@@ -398,9 +389,7 @@ void lista::visitar()
 *	None.
 */
 void lista::desvisitar()
-{
-	visitado = false;
-}
+{ visitado = false; }
 
 /*
 * Resumen:
@@ -415,9 +404,7 @@ void lista::desvisitar()
 *	false : No está marcado como visitado.
 */
 bool lista::estaVisitado()
-{
-	return visitado;
-}
+{ return visitado; }
 
 //=-=-=-COLA=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=//
 
@@ -432,8 +419,8 @@ bool lista::estaVisitado()
 */
 nodoCola::nodoCola()
 {
-    sig = nullptr;
-    info = -1;
+	sig = nullptr;
+	info = -1;
 }
 
 /*
@@ -531,9 +518,7 @@ elem cola::desencolar()
 *	info del elem en frente de la cola.
 */
 elem cola::get()
-{
-	return (!tam?-1:frente->info);
-}
+{ return (!tam?-1:frente->info); }
 
 /*
 * Resumen:
@@ -544,9 +529,7 @@ elem cola::get()
 *	int: El tamaño de la cola.
 */
 int cola::size()
-{
-	return tam;
-}
+{ return tam; }
 
 /*
 * Resumen:
@@ -559,9 +542,7 @@ int cola::size()
 *	false : No está vacía.
 */
 bool cola::empty()
-{
-	return tam == 0;
-}
+{ return tam == 0; }
 
 /*
 * Resumen:

@@ -10,13 +10,13 @@
 * Output:
 *	None.
 */
-grafo::grafo(int n){
-    Nodos = new lista[n];
-    cantNodos = n;
-    cantArcos = 0;
-    for(int i = 0; i<n; i++){
-        Nodos[i].append(i);
-    }
+grafo::grafo(int n)
+{
+	Nodos = new lista[n];
+	cantNodos = n;
+	cantArcos = 0;
+	for(int i = 0; i<n; i++)
+		Nodos[i].append(i);
 }
 
 /*
@@ -29,9 +29,10 @@ grafo::grafo(int n){
 * Output:
 *	None.
 */
-grafo::~grafo(){
+grafo::~grafo()
+{
 	if(DEBUG>=1) std::cout << "\tantes ~grafo";
-    delete Nodos;
+	delete Nodos;
 	if(DEBUG>=1) std::cout << "\tdespués ~grafo";
 }
 
@@ -44,9 +45,8 @@ grafo::~grafo(){
 *	int
 *	Cantidad de nodos que tiene el grafo.
 */
-int grafo::numeroNodos(){
-    return cantNodos;
-}
+int grafo::numeroNodos()
+{ return cantNodos; }
 
 /*
 * Resumen:
@@ -57,9 +57,8 @@ int grafo::numeroNodos(){
 *	int:
 *	Cantidad de arcos que tiene el grafo.
 */
-int grafo::numeroArcos(){
-    return cantArcos;
-}
+int grafo::numeroArcos()
+{ return cantArcos; }
 
 /*
 * Resumen:
@@ -74,12 +73,14 @@ int grafo::numeroArcos(){
 * Output:
 *	None.
 */
-void grafo::insertarArco(elem a, elem b){
-    if(!(a<0 || b<0 || a >= cantNodos || b >= cantNodos)){
-        Nodos[a].append(b);
-        Nodos[b].append(a);
-        cantArcos++;
-    }
+void grafo::insertarArco(elem a, elem b)
+{
+	if(!(a<0 || b<0 || a >= cantNodos || b >= cantNodos))
+	{
+		Nodos[a].append(b);
+		Nodos[b].append(a);
+		cantArcos++;
+	}
 }
 
 /*
@@ -99,11 +100,13 @@ void grafo::insertarArco(elem a, elem b){
 * Output:
 *	None.
 */
-void grafo::eliminarArco(elem a, elem b){
-    if(!(a<0 || b<0 || a >= cantNodos || b >= cantNodos)){
-        if(Nodos[a].erase(b) != -1 && Nodos[b].erase(a) != -1)
-	        cantArcos--;
-    }
+void grafo::eliminarArco(elem a, elem b)
+{
+	if(!(a<0 || b<0 || a >= cantNodos || b >= cantNodos))
+	{
+		if(Nodos[a].erase(b) != -1 && Nodos[b].erase(a) != -1)
+			cantArcos--;
+	}
 }
 
 /*
@@ -119,10 +122,10 @@ void grafo::eliminarArco(elem a, elem b){
 * Output:
 *	None.
 */
-void grafo::print(std::ostream& out){
-    for(int i = 0; i<cantNodos; i++){
-        Nodos[i].print(out);
-    }
+void grafo::print(std::ostream& out)
+{
+	for(int i = 0; i<cantNodos; i++)
+		Nodos[i].print(out);
 }
 
 /*
@@ -137,11 +140,11 @@ void grafo::print(std::ostream& out){
 *	true : Sí existe el arco especificado.
 *	false : No existe el arco.
 */
-bool grafo::arco(elem a, elem b){
-    if(a == b || a < 0 || b < 0 || a >= cantNodos || b >= cantNodos){
-        return false;
-    }
-    return Nodos[a].find(b);
+bool grafo::arco(elem a, elem b)
+{
+	if(a == b || a < 0 || b < 0 || a >= cantNodos || b >= cantNodos)
+		return false;
+	return Nodos[a].find(b);
 }
 
 /*
@@ -155,11 +158,11 @@ bool grafo::arco(elem a, elem b){
 *	int
 *	Grado del nodo indicado.
 */
-int grafo::grado(elem a){
-    if(a < 0 || a >= cantNodos){
-        return -1;
-    }
-    return Nodos[a].size() - 1;
+int grafo::grado(elem a)
+{
+	if(a < 0 || a >= cantNodos)
+		return -1;
+	return Nodos[a].size() - 1;
 }
 
 /*
@@ -172,9 +175,8 @@ int grafo::grado(elem a){
 * Output:
 *	None.
 */
-void grafo::visitar(elem a){
-    Nodos[a].visitar();
-}
+void grafo::visitar(elem a)
+{ Nodos[a].visitar(); }
 
 /*
 * Resumen:
@@ -186,9 +188,8 @@ void grafo::visitar(elem a){
 * Output:
 *	None.
 */
-void grafo::desvisitar(elem a){
-    Nodos[a].desvisitar();
-}
+void grafo::desvisitar(elem a)
+{ Nodos[a].desvisitar(); }
 
 /*
 * Resumen:
@@ -201,9 +202,8 @@ void grafo::desvisitar(elem a){
 *	true : Está marcado como visitado.
 *	false : No está marcado como visitado.
 */
-bool grafo::estaVisitado(elem a){
-    return Nodos[a].estaVisitado();
-}
+bool grafo::estaVisitado(elem a)
+{ return Nodos[a].estaVisitado(); }
 
 /*
 * Resumen:
@@ -213,10 +213,10 @@ bool grafo::estaVisitado(elem a){
 * Output:
 *	None.
 */
-void grafo::desvisitarTodo(){
-    for(int i = 0; i<cantNodos; i++){
-        Nodos[i].desvisitar();
-    }
+void grafo::desvisitarTodo()
+{
+	for(int i = 0; i<cantNodos; i++)
+		Nodos[i].desvisitar();
 }
 
 //elem* grafo::profundidad(elem);
@@ -235,30 +235,33 @@ void grafo::desvisitarTodo(){
 *	elem*
 *	arreglo dinámico donde está el recorrido resultante.
 */
-elem* grafo::ancho(elem a){
-    cola q;
-    elem* l = new elem[cantNodos];
-    int c = 0;
-    elem t;
-
-    q.encolar(a);
-    while(!q.empty()){
-        l[c] = q.get();
-        //cout << l[c] << ", ";
-        c++;
-        t = q.desencolar();
-        Nodos[t].visitar();
-
-        for(int i = 1; i<Nodos[t].size(); i++){
-
-            if(!Nodos[Nodos[t].getValue(i)].estaVisitado()){
-                q.encolar(Nodos[t].getValue(i));
-                Nodos[Nodos[t].getValue(i)].visitar();
-            }
-        }
-    }
-    //cout << endl;
-    return l;
+elem* grafo::ancho(elem a)
+{
+	cola q;
+	elem* l = new elem[cantNodos];
+	int c = 0;
+	elem t;
+	
+	q.encolar(a);
+	while(!q.empty())
+	{
+		l[c] = q.get();
+		//cout << l[c] << ", ";
+		c++;
+		t = q.desencolar();
+		Nodos[t].visitar();
+		
+		for(int i = 1; i<Nodos[t].size(); i++)
+		{
+			if(!Nodos[Nodos[t].getValue(i)].estaVisitado())
+			{
+				q.encolar(Nodos[t].getValue(i));
+				Nodos[Nodos[t].getValue(i)].visitar();
+			}
+		}
+	}
+	//cout << endl;
+	return l;
 }
 
 /*
@@ -280,26 +283,31 @@ elem* grafo::ancho(elem a){
 *	Puntero a la lista que fue llenada con los nodos que cumplen
 *	la condición.
 */
-lista* grafo::sugerirHelp(elem a){
-    desvisitarTodo();
-    visitar(a);
-
-    cola q;
-    for(int i = 1; i<Nodos[a].size(); i++){
-        visitar(Nodos[a].getValue(i));
-        q.encolar(Nodos[a].getValue(i));
-    }
-
-    lista* L = new lista;
-    while(q.size()){
-        elem b = q.desencolar();
-
-        for(int i = 1; i<Nodos[b].size(); i++){
-            if(!estaVisitado(Nodos[b].getValue(i))){
-                L->append(Nodos[b].getValue(i));
-                visitar(Nodos[b].getValue(i));
-            }
-        }
-    }
-    return L;
+lista* grafo::sugerirHelp(elem a)
+{
+	desvisitarTodo();
+	visitar(a);
+	
+	cola q;
+	for(int i = 1; i<Nodos[a].size(); i++)
+	{
+		visitar(Nodos[a].getValue(i));
+		q.encolar(Nodos[a].getValue(i));
+	}
+	
+	lista* L = new lista;
+	while(q.size())
+	{
+		elem b = q.desencolar();
+		
+		for(int i = 1; i<Nodos[b].size(); i++)
+		{
+			if(!estaVisitado(Nodos[b].getValue(i)))
+			{
+				L->append(Nodos[b].getValue(i));
+				visitar(Nodos[b].getValue(i));
+			}
+		}
+	}
+	return L;
 }

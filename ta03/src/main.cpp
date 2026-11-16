@@ -43,10 +43,12 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 	std::fstream consultas(*pathConsultas, std::ios::in);
 	std::fstream salida(*pathSalida, std::ios::out);
 
-	if(!consultas.is_open() || !salida.is_open()) return false;
+	if(!consultas.is_open() || !salida.is_open())
+		return false;
 
 	std::ostream output(salida.rdbuf());
-	if(!TODOCOUT) output.rdbuf(salida.rdbuf());
+	if(!TODOCOUT)
+		output.rdbuf(salida.rdbuf());
 
 	int nConsultas;
 	consultas >> nConsultas;
@@ -65,8 +67,10 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			output << " " << id << ": ";
 			lista* result = sugerir(*topologia, id);
 
-			if(!result->size()) output << "NINGUNO";
-			else result->print(output);
+			if(!result->size())
+				output << "NINGUNO";
+			else
+				result->print(output);
 			output << "\n";
 		}
 
@@ -89,8 +93,10 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			lista* result = criticos(*topologia);
 
 			output << ": ";
-			if(!result->size()) output << "NINGUNO";
-			else result->print(output);
+			if(!result->size())
+				output << "NINGUNO";
+			else
+				result->print(output);
 			output << "\n";
 		}
 
@@ -103,8 +109,10 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			int costo = 0;
 			lista* result = ruta(*rutas, origen, destino, &costo);
 			output << " " << origen << " " << destino << ": ";
-			if(costo == -1) output << "INALCANZABLE";
-			else result->print(output);
+			if(costo == -1)
+				output << "INALCANZABLE";
+			else
+				 result->print(output);
 			output << "\n";
       		}
 
