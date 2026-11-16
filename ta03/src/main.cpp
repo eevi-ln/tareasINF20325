@@ -9,6 +9,7 @@
 #include "Tipos.hpp"
 
 #define TODOCOUT 1
+#define output std::cout
 
 /*
 * Resumen:
@@ -46,14 +47,16 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 	if(!consultas.is_open() || !salida.is_open())
 		return false;
 
-	std::ostream output(salida.rdbuf());
-	if(!TODOCOUT)
-		output.rdbuf(salida.rdbuf());
+//	no me funcionó xd
+//	std::ostream output(salida.rdbuf());
+//	if(!TODOCOUT)
+//		output.rdbuf(salida.rdbuf());
 
 	int nConsultas;
 	consultas >> nConsultas;
 
-	std::string  comando;
+	std::string comando;
+
 	while(nConsultas--)
 	{
 		consultas >> comando;
@@ -105,6 +108,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
       			elem origen, destino;
 
 			consultas >> origen >> destino;
+			rutas->print(std::cout);
 
 			int costo = 0;
 			lista* result = ruta(*rutas, origen, destino, &costo);

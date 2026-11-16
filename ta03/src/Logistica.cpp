@@ -157,7 +157,7 @@ lista* criticos(grafo& g)
 */
 
 
-lista* ruta(digrafo& g, elem origen, elem destino, int* costo) //falta implementar
+lista* ruta(digrafo& g, elem origen, elem destino, int* costo)
 {
     g.desvisitarTodo();
     int n = g.numeroNodos();
