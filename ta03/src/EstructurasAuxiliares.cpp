@@ -224,9 +224,8 @@ int lista::size()
 elem lista::getValue(unsigned int i)
 {
 	if(i<0 || i>=tam)
-	{
 		return -1;
-	}
+
 	nodoLista* aux = head;
 	while(i--)
 		aux = aux->sig;
@@ -599,9 +598,7 @@ nodoHeap::nodoHeap()
 *	rhs (o).
 */
 bool nodoHeap::operator>(nodoHeap& o)
-{
-	return distancia < o.distancia;
-}
+{ return distancia < o.distancia; }
 
 /*
 void nodoHeap::operator=(nodoHeap otro){

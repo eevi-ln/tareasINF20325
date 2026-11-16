@@ -3,13 +3,40 @@
 #include "Grafo.hpp"
 #include "Logistica.hpp"
 
-using namespace std;
-
+/*
+* Resumen:
+*	Encuentra los nodos que están a una distancia
+*	mínima de exáctamente dos arcos.
+*	Solo llama a sugerirHelp, este se encarga de la
+*	lógica de buscar los nodos que cumplen con la
+* 	condición. 
+* Input:
+*	grafo
+*	&g : grafo sobre el cual aplicar la función.
+*	
+*	elem
+*	a : Centro en el cual partir. Sobre este se
+*	buscan los nodos que tienen distancia de dos 
+*	arcos.
+* Output:
+*	lista*
+*	Puntero a la lista que contiene los nodos
+*	que cumplen con el criterio.
+*/
 lista* sugerir(grafo& g, elem a)
-{
-	return g.sugerirHelp(a);
-}
+{ return g.sugerirHelp(a); }
 
+/*
+* Resumen:
+*	Encuentra y retorna el nodo con el mayor
+*	grado.
+* Input:
+*	grafo
+*	&g : grafo sobre el cual aplicar la función.
+* Output:
+*	elem
+*	Nodo el cual tiene el grado mayor.
+*/
 elem hub(grafo& g)
 {
 	int max;
@@ -33,6 +60,20 @@ elem hub(grafo& g)
 	return maxNodo;
 }
 
+/*
+* Resumen:
+*	Entrega la cantidad de componentes conexos
+*	que tiene el grafo dado. Para esto se hace
+*	recorrido a lo ancho a partir de cada nodo
+*	que no ha sido visitado antes, contando cada
+*	vez que se hace una busqueda nueva.
+* Input:
+*	grafo
+*	&g : grafo sobre el cual aplicar la función.
+* Output:
+*	int
+*	Número de zonas conexas.
+*/
 int zonas(grafo& g)
 {
 	int zonas = 0;
@@ -49,12 +90,46 @@ int zonas(grafo& g)
 	return zonas;
 }
 
+/*
+* Resumen:
+*	Entrega la cantidad total de nodos
+*	alcanzables en en uno o dos arcos.
+*	El grado del nodo nos dice cuantos
+*	están a un salto, mientras que la lista
+*	de nodos a dos saltos nos la da la
+*	función sugerir.
+* Input:
+*	grafo
+*	&g : grafo sobre el cual aplicar la función.
+*
+*	elem
+*	a : nodo de interés sobre el cual calcular
+* Output:
+*	int
+*	cantidad de centros alcanzables desde
+*	el nodo a con dos saltos como máximo.
+*/
 int cobertura(grafo& g, elem a)
 {
 	lista* L = sugerir(g,a);
 	return L->size() + g.grado(a);
 }
 
+/*
+* Resumen:
+*	Encuentra todos los nodos que al ser removidos
+*	separan el grafo en una mayor cantidad de componentes
+*	conexas. Para esto calcula cuantas zonas tiene
+*	inicialmente el grafo (componentes conexas) y luego
+*	revisa si esta cantidad aumenta al quitar cada nodo.
+* Input:
+*	grafo
+*	&g : grafo sobre el cual aplicar la función.
+* Output:
+*	lista*
+*	Puntero a la lista generada que contiene los nodos
+*	que cumplen con la condición.
+*/
 lista* criticos(grafo& g)
 {
 	g.desvisitarTodo();
@@ -72,6 +147,14 @@ lista* criticos(grafo& g)
 	return L;
 }
 
+/*
+* Resumen:
+*
+* Input:
+*
+* Output:
+*
+*/
 lista* ruta(digrafo& /*g*/, elem /*origen*/, elem /*destino*/, int* /*costo*/) //falta implementar
 {
 	std::cout << "xd";
@@ -79,6 +162,26 @@ lista* ruta(digrafo& /*g*/, elem /*origen*/, elem /*destino*/, int* /*costo*/) /
 	return temp;
 }
 
+/*
+* Resumen:
+*	Entrega una lista con los nodos que tienen
+*	una mayor suma de pesos entrantes que salientes.
+*	Para lograr esto se crea un arreglo arr con tamaño
+*	igual a la cantidad de nodos. Luego se recorre
+*	la lista de todos los arcos vecinos de cada nodo, 
+*	para cada arco (v,u) de peso p se hacen dos operaciones
+*	en el arreglo arr:
+*	arr[v] -= p & arr[u] +=p
+-	luego entonces quedarán con peso total positivo 
+*	los que tienen mayor peso entrante que saliente.
+* Input:
+*	digrafo
+*	&g : digrafo sobre el cual aplicar la función.
+* Output:
+*	lista*
+*	puntero a la lista generada que contiene
+*	los nodos que cumplen con la condición.
+*/
 lista* congestion(digrafo& g)
 {
 	int* a = new int[g.numeroNodos()];
@@ -93,8 +196,8 @@ lista* congestion(digrafo& g)
 			//(g.conexiones(i))->printDigrafo();
 			//cout << "peso a sumar: " << (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j)) << endl;
 			
-			a[i] += (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j));
-			a[(g.conexiones(i))->getValue(j)] -= (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j));
+			a[i] -= (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j));
+			a[(g.conexiones(i))->getValue(j)] += (g.conexiones(i))->getPeso(g.conexiones(i)->getValue(j));
 			
 			/*
 			for(int i = 0; i<g.numeroNodos(); i++){
@@ -108,7 +211,7 @@ lista* congestion(digrafo& g)
 	lista* L = new lista;
 	for(int i = 0; i<g.numeroNodos(); i++)
 	{
-		if(a[i] < 0)
+		if(a[i] > 0)
 			L->append(i);
 	}
 	
