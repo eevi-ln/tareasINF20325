@@ -75,7 +75,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			else
 				result->print(output);
 
-			delete[] result;
+			delete result;
 		}
 
 		else if(comando == "HUB")
@@ -102,7 +102,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			else
 				result->print(output);
 
-			delete[] result;
+			delete result;
 		}
 
 		else if(comando == "RUTA")
@@ -122,7 +122,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 				output << "costo: " << costo << ", camino ";
 				result->print(output);
 			}
-			delete[] result;
+			delete result;
 			
       		}
 
@@ -133,7 +133,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			if(!result->size()) output << "NINGUNO" << endl;
 			else result->print(output);
 
-			delete[] result;
+			delete result;
 		}
 	}
 
