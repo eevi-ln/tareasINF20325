@@ -155,12 +155,45 @@ lista* criticos(grafo& g)
 * Output:
 *
 */
-lista* ruta(digrafo& /*g*/, elem /*origen*/, elem /*destino*/, int* /*costo*/) //falta implementar
+
+/*
+lista* ruta(digrafo& g, elem origen, elem destino, int* costo) //falta implementar
 {
-	std::cout << "xd";
-	lista* temp = new lista;
-	return temp;
+    g.desvisitarTodo();
+    int n = g.numeroNodos();
+	minHeap m((n*(n+1)/2)+1);
+    int* D = new int[n];
+    elem* padres = new elem[n];
+    lista* camino = new lista;
+
+    for(int i = 0; i<n; i++){
+        if(i != origen){
+            D[i] = -1
+        }else{
+            D[i] = 0;
+        }
+    }
+
+    nodoHeap a;
+    a.nodo = origen;
+    a.distancia = 0;
+    m.insert(a);
+
+    while(m.size()){
+        nodoHeap menor = m.eliminarMax();
+        if(g.estaVisitado(menor.nodo)){
+            continue;
+        }
+        g.visitar(menor.nodo);
+
+        for(int i = 1; i<g.conexiones(menor)->size(); i++){
+            g.conexiones(menor)->getValue(i)
+            
+        }
+    }
 }
+    */
+
 
 /*
 * Resumen:

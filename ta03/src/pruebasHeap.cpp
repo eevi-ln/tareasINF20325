@@ -8,10 +8,17 @@ int main(){
     cin >> n;
     minHeap m(n);
 
-    cin >> n;
-    while(n!=-1){
-        m.insertar(n,n);
-        m.print();
-        cin >> n;
+    int a;
+    cin >> a;
+    while(a!=-1){
+        m.insertar(a,a);
+        m.print(cout);
+        cin >> a;
+    }
+
+    cout << "-----------" << endl;
+    while(n--){
+        m.eliminarMax();
+        m.print(cout);
     }
 }

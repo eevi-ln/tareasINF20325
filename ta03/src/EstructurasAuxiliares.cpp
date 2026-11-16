@@ -691,12 +691,13 @@ elem minHeap::eliminarMax()
 {
 	elem max = arr[1].nodo;
 	
-	arr[1] = arr[cantNodos+1];
-	arr[cantNodos+1].nodo = -1;
-	arr[cantNodos+1].distancia = -1;
-	
-	hundir(1);
+	arr[1] = arr[cantNodos];
+	arr[cantNodos].nodo = -1;
+	arr[cantNodos].distancia = -1;
+    
 	cantNodos--;
+	hundir(1);
+	
 	
 	return max;
 }
@@ -738,23 +739,36 @@ void minHeap::flotar(int a)
 void minHeap::hundir(int a)
 {
 	if(a*2 > cantNodos) return; // no se puede hundir más
-	if(arr[a*2] > arr[a] || arr[a*2+1] > arr[a])
+	if(arr[a*2] > arr[a] || (arr[a*2+1] > arr[a] && arr[a*2+1].nodo != -1))
 	{
-		if(arr[a*2] > arr[a*2+1])
-		{
-			nodoHeap temp = arr[a*2];
-			arr[a*2] = arr[a];
-			arr[a] = temp;
-			hundir(a*2);
-		}
-		else if(arr[a*2+1] > arr[a*2])
+		if(arr[a*2+1] > arr[a*2] && arr[a*2+1].nodo != -1)
 		{
 			nodoHeap temp = arr[a*2+1];
 			arr[a*2+1] = arr[a];
 			arr[a] = temp;
 			hundir(a*2+1);
 		}
+		else
+		{
+			nodoHeap temp = arr[a*2];
+			arr[a*2] = arr[a];
+			arr[a] = temp;
+			hundir(a*2);
+		}
 	}
+}
+
+/*
+* Resumen:
+*	Indica el tamaño del Heap.
+* Input:
+*	None.
+* Output:
+*	int: El tamaño del Heap.
+*/
+int minHeap::size()
+{
+    return cantNodos;
 }
 
 /*
@@ -770,7 +784,7 @@ void minHeap::hundir(int a)
 */
 void minHeap::print(std::ostream& out)
 {
-	for(int i = 1; i<cantNodos; i++)
+	for(int i = 1; i<cantNodos+1; i++)
 		out << arr[i].nodo << " ";
 	out << endl;
 }

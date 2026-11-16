@@ -111,6 +111,7 @@ class minHeap
 	
 	void flotar(int);
 	void hundir(int);
+    int size();
 	
 	void print(std::ostream&);
 	void clear();
