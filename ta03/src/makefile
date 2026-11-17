@@ -44,6 +44,9 @@ run4: all
 run5: all
 	./tarea3 < ../testCases/test5/test5.txt
 
+run6: all
+	./tarea3 < ../testCases/test6/test6.txt
+
 run: all
 	for i in $(ARCHIVOS); do \
 		./tarea3 < ../testCases/test$$i/test$$i.txt; \
@@ -63,6 +66,9 @@ val4: all
 
 val5: all
 	valgrind -s --leak-check=full --show-leak-kinds=all ./tarea3 < ../testCases/test5/test5.txt
+
+val6: all
+	valgrind -s --leak-check=full --show-leak-kinds=all ./tarea3 < ../testCases/test6/test6.txt
 
 val: all
 	for i in $(ARCHIVOS); do \

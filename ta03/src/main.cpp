@@ -119,7 +119,7 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 			if(costo == -1)
 				output << "INALCANZABLE" << endl;
 			else{
-				output << "costo: " << costo << ", camino ";
+				output << "costo " << costo << ", camino ";
 				result->print(output);
 			}
 			delete result;
@@ -222,12 +222,3 @@ int main()
 
 	return 0;
 }
-
-/*
-* Resumen:
-*
-* Input:
-*
-* Output:
-*
-*/
