@@ -5,9 +5,6 @@ ARCHIVOS = 1 2 3 4 5 6
 all: main.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
 	$(CXX) $(CPPFLAGS) $^ -o tarea3
 
-pruebas: pruebas.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
-	$(CXX) $(CPPFLAGS) $^ -o tarea3
-
 heap: pruebasHeap.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
 	$(CXX) $(CPPFLAGS) $^ -o tarea3
 
