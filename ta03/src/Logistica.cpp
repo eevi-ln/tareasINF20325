@@ -194,6 +194,9 @@ lista* ruta(digrafo& g, elem origen, elem destino, int* costo)
         g.visitar(menor);
         //cout <<  "__________menor: " << menor << endl;
 
+		if(menor == destino){
+            flag = true;
+        }
         for(int i = 1; i<g.conexiones(menor)->size(); i++){
             //cout << "prueba 3" << endl;
 
@@ -203,9 +206,7 @@ lista* ruta(digrafo& g, elem origen, elem destino, int* costo)
                 m.insert(u, D[u]);
                 padres[u] = menor;
 
-                if(u == destino){
-                    flag = true;
-                }
+                
             }
             //cout << "prueba 4" << endl;
         }

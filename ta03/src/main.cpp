@@ -81,8 +81,10 @@ bool leerConsultas(const std::string* pathConsultas, const std::string *pathSali
 		else if(comando == "HUB")
 			output << ": " << hub(*topologia) << "\n";
 			
-		else if(comando == "ZONAS")
+		else if(comando == "ZONAS"){
+			topologia->desvisitarTodo();
 			output << ": " << zonas(*topologia) << "\n";
+		}
 
 		else if(comando == "COBERTURA")
 		{

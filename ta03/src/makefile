@@ -1,6 +1,6 @@
 CXX = g++
 CPPFLAGS = -Wall -Wextra -std=c++11
-ARCHIVOS = 1 2 3 4 5
+ARCHIVOS = 1 2 3 4 5 6
 
 all: main.cpp Grafo.o Digrafo.o EstructurasAuxiliares.o Logistica.o
 	$(CXX) $(CPPFLAGS) $^ -o tarea3
@@ -27,7 +27,7 @@ Logistica.o: Logistica.cpp Logistica.hpp
 
 clean:
 	rm -f *.o *.swp *.pch *.out *.swp tarea3 *.gch *.txt vgcore*
-	rm -f ../testCases/test[1-5]/salida*.txt
+	rm -f ../testCases/test[1-6]/salida*.txt
 
 run1: all
 	./tarea3 < ../testCases/test1/test1.txt
