@@ -18,7 +18,7 @@ Sin contar los 2 TDA de grafos que son el core de la tarea, usamos 3 estructuras
 
 2. **Cola:** Utilizamos esta estructura para facilitar el recorrido del grafo, específicamente la usamos para el recorrido a lo ancho y para `sugerir_rutas_alternativas`.
 
-3. **Min Heap:** Usamos esta cola de prioridad para permitir una optimización de nuestra implementación de Dijkstra, al mantener almacenados los nodos con una prioridad determinada por menor valor de distancia, quitando la necesidad de recorrer la lista en O(n).
+3. **Min Heap:** Usamos esta cola de prioridad para permitir una optimización de nuestra implementación de Dijkstra, al mantener almacenados los nodos con una prioridad determinada por menor valor de distancia, quitando la necesidad de recorrer la lista en $O(n)$.
 
 Justificación de complejidad de `centros_en_congestion`: Nuestro método recorre todos los nodos con el primer for $O(|V|)$, luego recorre todos los arcos, recorriendo los vecinos salientes de cada nodo $O(|E|)$, finalmente recorre todos los nodos de nuevo para filtrar $O(|V|)$, esto termina teniendo una complejidad total $O(|V| + |E|)$
 
