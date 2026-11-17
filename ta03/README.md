@@ -20,6 +20,8 @@ Sin contar los 2 TDA de grafos que son el core de la tarea, usamos 3 estructuras
 
 3. **Min Heap:** Usamos esta cola de prioridad para permitir una optimización de nuestra implementación de Dijkstra, al mantener almacenados los nodos con una prioridad determinada por menor valor de distancia, quitando la necesidad de recorrer la lista en O(n).
 
+Justificación de complejidad de `centros_en_congestion`: Nuestro método recorre todos los nodos con el primer for $O(|V|)$, luego recorre todos los arcos, recorriendo los vecinos salientes de cada nodo $O(|E|)$, finalmente recorre todos los nodos de nuevo para filtrar $O(|V|)$, esto termina teniendo una complejidad total $O(|V| + |E|)$
+
 ## Especificaciones de compilación
 
 Compilamos esta tarea con el `makefile` que se encuentra en la carpeta `src/`. Nuestro código fue compilado y testeado con las siguiente configuraciones de máquina:
@@ -32,5 +34,5 @@ Compilamos esta tarea con el `makefile` que se encuentra en la carpeta `src/`. 
 | labcompsanfrancisco | Fedora Linux | g++ 15.2.1 (Red Hat) | None |
 
 
-Se puede testear el funcionamiento de la tarea con los distintos testcases que se encuentran en la carpeta `testCases`. Cada uno de estos se puede ejecutar fácilmente con su respectivo `make run<X>` y además se puede verificar que se maneja adecuadamente la memoria dinámica con `make val<X>`, con X = \{1, 2, 3, 4, 5\}.
+Se puede testear el funcionamiento de la tarea con los distintos testcases que se encuentran en la carpeta `testCases`. Cada uno de estos se puede ejecutar fácilmente con su respectivo `make run<X>` y además se puede verificar que se maneja adecuadamente la memoria dinámica con `make val<X>`, con X = \{1, 2, 3, 4, 5, 6\}.
 
