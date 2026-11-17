@@ -84,7 +84,8 @@ int zonas(grafo& g)
 		{
 			//cout << "no visitado" << endl;
 			zonas++;
-			g.ancho(i);
+			elem* l = g.ancho(i);
+			delete[] l;
 		}
 	}
 	return zonas;
@@ -112,7 +113,9 @@ int zonas(grafo& g)
 int cobertura(grafo& g, elem a)
 {
 	lista* L = sugerir(g,a);
-	return L->size() + g.grado(a);
+	int s = L->size();
+	delete L;
+	return s + g.grado(a);
 }
 
 /*
